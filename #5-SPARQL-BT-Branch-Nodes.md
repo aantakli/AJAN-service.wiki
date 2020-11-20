@@ -11,7 +11,7 @@
 | Selection (bt:selectChild)| Int Value as a SELECT Query (bt:IntValue) |
 | Children (bt:hasChildren) | List of SBT-Nodes (bt:Task) |
 
-**States:** {+SUCCEEDED+} || RUNNING || {-FAILED-} depending on child state.
+**States:** SUCCEEDED || RUNNING || FAILED depending on child state.
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
@@ -80,7 +80,7 @@ _:ExecutorX # Instance URI
 | Times (bt:setTimes)       | \<int\> (\"123\"^^xsd:integer) or URL (bt:IntValue) |
 | Child (bt:hasChild)       | SBT-Node to execute (bt:Task) |
 
-**States:** {+SUCCEEDED+} || RUNNING || {-FAILED-} depending on child state.
+**States:** SUCCEEDED || RUNNING || FAILED depending on child state.
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
@@ -128,7 +128,7 @@ _:RepeaterX # Instance URI
 | Reset (bt:resetBehavior) | boolean (true or false) |
 | Query (bt:behaviorUri)   | Construct query (bt:ConstructQuery) |
 
-**States:** {+SUCCEEDED+} || {-FAILED-} depending on the loaded and executed child state
+**States:** SUCCEEDED || FAILED depending on the loaded and executed child state
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
@@ -175,7 +175,7 @@ Please visit for an node description: [https://github.com/libgdx/gdx-ai/wiki/Beh
 | Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
 | Children (bt:hasChildren) | List of SBT-Nodes (bt:Task) |
 
-**States:** {+SUCCEEDED+} || RUNNING || {-FAILED-} depending on child state.
+**States:** SUCCEEDED || RUNNING || FAILED depending on child state.
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
@@ -209,7 +209,7 @@ Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Beha
 | Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
 | Children (bt:hasChildren) | List of SBT-Nodes (bt:Task) |
 
-**States:** {+SUCCEEDED+} || RUNNING || {-FAILED-} depending on child state.
+**States:** SUCCEEDED || RUNNING || FAILED depending on child state.
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
@@ -244,7 +244,7 @@ Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Beha
 | Prioity (bt:policy)       | URL (bt:PriorityPolicy or bt:SequencePolicy) |
 | Children (bt:hasChildren) | List of SBT-Nodes (bt:Task) |
 
-**States:** {+SUCCEEDED+} || RUNNING || {-FAILED-} depending on child state.
+**States:** SUCCEEDED || RUNNING || FAILED depending on child state.
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
@@ -281,7 +281,7 @@ Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Beha
 | Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
 | Child (bt:hasChild)       | SBT-Node to execute (bt:Task) |
 
-**States:** RUNNING || {-FAILED-} depending on child state.
+**States:** RUNNING || FAILED depending on child state.
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
@@ -310,7 +310,7 @@ Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Beha
 | Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
 | Child (bt:hasChild)       | SBT-Node to execute (bt:Task) |
 
-**States:** {+SUCCEEDED+} || RUNNING depending on child state.
+**States:** SUCCEEDED || RUNNING depending on child state.
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
@@ -339,7 +339,7 @@ Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Beha
 | Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
 | Child (bt:hasChild)       | SBT-Node to execute (bt:Task) |
 
-**States:** {+SUCCEEDED+} || RUNNING || {-FAILED-} depending on child state.
+**States:** SUCCEEDED || RUNNING || FAILED depending on child state.
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
@@ -368,7 +368,7 @@ Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Beha
 | Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
 | Child (bt:hasChild)       | SBT-Node to execute (bt:Task) |
 
-**States:** {+SUCCEEDED+} || RUNNING || {-FAILED-} will be randomly chosen.
+**States:** SUCCEEDED || RUNNING || FAILED will be randomly chosen.
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
@@ -397,7 +397,7 @@ Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Beha
 | Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
 | Child (bt:hasChild)       | SBT-Node to execute (bt:Task) |
 
-**States:** RUNNING || {-FAILED-} depending on child state.
+**States:** RUNNING || FAILED depending on child state.
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
