@@ -1,7 +1,5 @@
 ## SPARQL-BT Executor
 
-<img width="200" alt="SBT_Condition" src="uploads/bcb5a5d63693f3ac4cf4f7618116a75c/Executor.PNG">
-
 *A SBT Executor composite node can have multiple child nodes, where only one child node is executed per Executor call, depending on the agent knowledge. The selection of the next child node to execute is done by a SPARQL 1.1 SELECT query. The complete SPARQL 1.1 language space with regard to SELECT operations can be used for this purpose. Here an integer value representing the position or index of the respective child, starting with 0, is defined through the WHERE clause of the query and bound to a specified SPARQL 1.1 variable (?intValue). If multiple values are bound to this variable, one is selected randomly. A SBT Executor node returns the status of the executed child node (SUCCEEDED, FAILED or RUNNING) or FAILED if the selected child node does not exist.*
 
 | Property (RDF)            | Value (RDF) |
@@ -71,8 +69,6 @@ _:ExecutorX # Instance URI
 
 ## SPARQL-BT Repeater
 
-<img width="200" alt="SBT_Repeater" src="uploads/e8264451cab04941931fd8b84b248443/Repeater.PNG">
-
 *The SBT repeater decorator node can have only one child node. This child node is executed several times per repeater call, depending on the agent knowledge. The definition of the iterations is done by a SPARQL 1.1 SELECT query. The complete SPARQL 1.1 language space with regard to SELECT operations can be used for this purpose. A specified SPARQL 1.1 variable (?intValue) is used to bind a positive integer value, defined by the WHERE clause of the query, that represents the number of rounds, starting with 0. If multiple values are bound to this variable, one is selected randomly. A SBT Repeater node returns three states after execution: SUCCEEDED, if all iterations are executed; FAILED if a malformed iteration number is defined; and RUNNING while the decorator is running.*
 
 | Property (RDF)            | Value (RDF) |
@@ -121,8 +117,6 @@ _:RepeaterX # Instance URI
 
 ## SPARQL-BT Load Behavior
 
-<img width="200" alt="SBT_LoadBehavior" src="uploads/300a21c9e752416e4085175fd5cb3d44/LoadBehavior.PNG">
-
 *A SBT Load Behavior node is a SBT branch node that loads and executes RDF defined SBTs. It returns two states after execution: SUCCEEDED and FAILED. The parameter bt:resetBehavior is used to decide whether the defined SBT is reloaded with each execution of this Load Behavior  node. This node type can be used to execute predefined SBTs but also SBTs generated dynamically by the agent itself (e.g. by a planner). Thereby, it performs one SPARQL 1.1 Construct query on a defined RDF dataset, to get the URI of the SBT (from http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://www.ajan.de/behavior/bt-ns#BehaviorTree) to be loaded. In the constructed graph, the desired URI MUST be marked with the predicate http://www.ajan.de/ajan-ns#bt. The dataset can be a default graph or a named graph and is represented by its SPARQL endpoint URI. To define a SPARQL Construct query, the complete language space of the SPARQL 1.1 language with regard to Construct operations can be used.*
 
 | Property (RDF)           | Value (RDF) |
@@ -170,8 +164,6 @@ _:RepeaterX # Instance URI
 <hr>
 
 ## SPARQL-BT Sequence (StandardBTNodes Plugin)
-
-<img width="200" alt="SBT_Sequence" src="uploads/6fa19a34f62d263260a7ee7c6464f621/Sequence.PNG">
 
 Please visit for an node description: [https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#sequence]
 
@@ -243,8 +235,6 @@ _:PriorityX # Instance URI
 
 ## SPARQL-BT Parallel (StandardBTNodes Plugin)
 
-<img width="200" alt="SBT_Parallel" src="uploads/4a4fb0a6c4fffca21d455a34a04a6e7b/Parallel.PNG">
-
 Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#parallel
 
 | Property (RDF)            | Value (RDF) |
@@ -283,8 +273,6 @@ _:PriorityX # Instance URI
 
 ## SPARQL-BT Until Fail (StandardBTNodes Plugin)
 
-<img width="200" alt="SBT_UntilFail" src="uploads/b290e6d58c2311854cc2c9584531c6fa/UntilFail.PNG">
-
 Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#decorator
 
 | Property (RDF)            | Value (RDF) |
@@ -314,8 +302,6 @@ _:UntilFailX # Instance URI
 
 ## SPARQL-BT Until Success (StandardBTNodes Plugin)
 
-<img width="200" alt="SBT_UntilSuccess" src="uploads/270cc51e1759ca343ae8edb01cb988ff/UntilSuccessPNG.PNG">
-
 Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#decorator
 
 | Property (RDF)            | Value (RDF) |
@@ -344,8 +330,6 @@ _:UntilSuccessX # Instance URI
 <hr>
 
 ## SPARQL-BT Invert (StandardBTNodes Plugin)
-
-<img width="200" alt="SBT_Invert" src="uploads/94cdc392e327bffcc583b78273994305/Invert.PNG">
 
 Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#decorator
 
@@ -405,8 +389,6 @@ _:RandomX # Instance URI
 
 ## SPARQL-BT IsFailing (StandardBTNodes Plugin)
 
-<img width="200" alt="SBT_IsFailing" src="uploads/4e3ab7ff9660bd21e488e6f214c214a1/Fail.PNG">
-
 Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#decorator
 
 | Property (RDF)            | Value (RDF) |
@@ -435,8 +417,6 @@ _:FailX # Instance URI
 <hr>
 
 ## SPARQL-BT IsSucceeding (StandardBTNodes Plugin)
-
-<img width="200" alt="SBT_IsSucceeding" src="uploads/a153fb4d70d1a26434738454d1de30c9/Succeed.PNG">
 
 Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#decorator
 
