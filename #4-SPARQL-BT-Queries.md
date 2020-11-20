@@ -1,0 +1,89 @@
+SPARQL Queries are an essential part of SPARQL-BT, because SBT nodes use them to query or manipulate the agent knowledge or other RDF datasets. To query a repository or RDF dataset a "origin base" has to be selected. In ajan there are five internally defined repositories, which can be selected via the predicate bt:originBase: 
+
+| Repository            | Explanation | URL |
+|-----------------------|-------------|-------------|
+| Agent Knowledge       | Agent knowledge refers to the knowledge base of the respective agent to which every initiated SBT of an agent has access. | http://www.ajan.de/ajan-ns#AgentKnowledge |
+| Execution Knowledge   | Execution Knowledge refers to the knowledge base of the respective SBT to which only this SBT has access.  | http://www.ajan.de/ajan-ns#ExecutionKnowledge |
+| Behavior Templates    | Behavior Templates refers to the repository that contains all Behavior (SBT) templates. All initiated agents have access to this repository. | http://www.ajan.de/ajan-ns#BehaviorKnowledge |
+| Domain Information    | Domain Information refers to the repository that contains domain specific information like ontologies, rules, mapping information. All initiated agents have access to this repository. | http://www.ajan.de/ajan-ns#DomainKnowledge |
+| Service Repository    | Service refers to the repository that contains information about external and internal service actions. All initiated agents have access to this repository. | http://www.ajan.de/ajan-ns#ServiceKnowledge |
+
+Other repositories (not AJAN-specific) can be referenced and used via their SPARQL endpoint URL if it follows the SPARQL standards (https://www.w3.org/TR/sparql11-protocol/). 
+
+All SPARQL 1.1 query types ASK, SELECT, CONSTRUCT and UPDATE are used in AJAN and described in RDF as follows:
+
+## SPARQL ASK Query
+
+| Property (RDF)            | Value (RDF) |
+|---------------------------|-------------|
+| Namespace (@prefix bt:)   | URL (<http://www.ajan.de/behavior/bt-ns#>) |
+| Type (rdf:type)           | Ask Query (bt:AskQuery) |
+| Class (rdfs:subClassOf)   | Query (bt:Query) |
+| Repository (bt:originBase)| URL (e.g. ajan:AgentKnowledge to access the agent KB) |
+| SPARQL Query (bt:sparql)  | \<Query string>" (\"ASK ...\"^^xsd:string)) |
+
+**Result:** boolean
+
+<hr>
+
+## SPARQL CONSTRUCT Query
+
+| Property (RDF)            | Value (RDF) |
+|---------------------------|-------------|
+| Namespace (@prefix bt:)   | URL (<http://www.ajan.de/behavior/bt-ns#>) |
+| Type (rdf:type)           | Construct Query (bt:ConstructQuery) |
+| Class (rdfs:subClassOf)   | Query (bt:Query) |
+| Repository (bt:originBase)| URL (e.g. ajan:AgentKnowledge to access the agent KB) |
+| SPARQL Query (bt:sparql)  | \<Query string>" (\"CONSTRUCT ...\"^^xsd:string)) |
+
+**Result:** RDF Graph
+
+<hr>
+
+## SPARQL SELECT Query
+
+| Property (RDF)            | Value (RDF) |
+|---------------------------|-------------|
+| Namespace (@prefix bt:)   | URL (<http://www.ajan.de/behavior/bt-ns#>) |
+| Type (rdf:type)           | Select Query (bt:SelectQuery) |
+| Class (rdfs:subClassOf)   | Query (bt:Query) |
+| Repository (bt:originBase)| URL (e.g. ajan:AgentKnowledge to access the agent KB) |
+| SPARQL Query (bt:sparql)  | \<Query string>" (\"SELECT ...\"^^xsd:string)) |
+
+**Result:** Table
+
+<hr>
+
+## SPARQL UPDATE Query
+
+| Property (RDF)            | Value (RDF) |
+|---------------------------|-------------|
+| Namespace (@prefix bt:)   | URL (<http://www.ajan.de/behavior/bt-ns#>) |
+| Type (rdf:type)           | Update Query (bt:UpdateQuery) |
+| Class (rdfs:subClassOf)   | Query (bt:Query) |
+| Repository (bt:originBase)| URL (e.g. ajan:AgentKnowledge to access the agent KB) |
+| SPARQL Query (bt:sparql)  | \<Query string>" (\"INSERT ...\"^^xsd:string)) |
+
+**Result:** boolean
+
+## Example ASK Query in [Turtle/RDF]
+
+```rdf
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bt: <http://www.ajan.de/behavior/bt-ns#> .
+@prefix ajan: <http://www.ajan.de/ajan-ns#> .
+
+_:query
+	a bt:AskQuery ;
+	bt:originBase ajan:AgentKnowledge ;
+	bt:sparql """ 
+		PREFIX somePrefix: <some URI>
+		ASK
+		WHERE { ?s ?p ?o } """^^xsd:string .
+```
+
+[1]: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees
+[2]: https://www.w3.org/TR/sparql11-query/
+[Turtle/RDF]: https://en.wikipedia.org/wiki/Turtle_(syntax)
