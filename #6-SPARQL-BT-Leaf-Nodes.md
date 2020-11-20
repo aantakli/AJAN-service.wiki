@@ -146,8 +146,6 @@ _:FailX # Instance URI
 
 ## SPARQL-BT Wait (StandardBTNodes Plugin)
 
-<img width="200" alt="SBT_Fail" src="uploads/a5b4804c94ff520f4dff8eb8f175abf1/Wait.PNG">
-
 Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#leaf-tasks
 
 | Property (RDF)            | Value (RDF) |
