@@ -199,8 +199,6 @@ _:SequenceX # Instance URI
 
 ## SPARQL-BT Priority (StandardBTNodes Plugin)
 
-<img width="200" alt="SBT_Priority" src="uploads/3ef168fe0bc6703943cf9f3cafef459d/Priority.PNG">
-
 Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#selector
 
 | Property (RDF)            | Value (RDF) |
