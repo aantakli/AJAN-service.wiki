@@ -2,7 +2,7 @@
 
 *A SBT Event Producer leaf node creates predefined events with RDF content. To create such content a SPARQL 1.1 CONSTRUCT query is used. The resulting graph is stored in the instantiated event as a named graph with the event URI as graph name. The complete SPARQL 1.1 language space with regard to CONSTRUCT operations can be used for this purpose. A SBT Event Producer node returns two states after execution: SUCCEEDED, if the specified event type is present and the query is valid; and FAILED, if the specified event type is not present or the query is invalid.*
 
-**States:** {+SUCCEEDED+} || RUNNING || {-FAILED-}
+**States:** SUCCEEDED || RUNNING || FAILED
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
@@ -64,7 +64,7 @@ agents:ExampleEvent {
 | Goal (ajan:goal)         | URI of a predefiend AJAN Goal (URI of rdf:type ajan:Goal) |
 | Bindings (ajan:bindings) | URI of a predefiend AJAN Bindings (URI of rdf:type ajan:Bindings) |
 
-**States:** {+SUCCEEDED+} || RUNNING || {-FAILED-}
+**States:** SUCCEEDED || RUNNING || FAILED
 
 ### Bindings Properties
 
@@ -143,7 +143,7 @@ agents:PositionGoal {
 | Context (bt:eventContext)    | URL (URL as base for identifying the stored named graph) |
 | Validate Query (bt:validate) | Construct Query (URI of rdf:type bt:ConstructQuery with target base for storing) |
 
-**States:** {+SUCCEEDED+} || {-FAILED-}
+**States:** SUCCEEDED || FAILED
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
