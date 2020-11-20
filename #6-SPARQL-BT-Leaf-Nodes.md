@@ -10,7 +10,7 @@
 | Label (rdfs:label)      | \<string\> (\"some label\"^^xsd:string) |
 | Query (bt:query)        | ASK Query (bt:AskQuery) |
 
-**States:** {+SUCCEEDED+} || {-FAILED-}
+**States:** SUCCEEDED || FAILED
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
@@ -54,7 +54,7 @@
 | Label (rdfs:label)      | \<string\> (\"some label\"^^xsd:string) |
 | Query (bt:query)        | UPDATE Query (bt:UpdateQuery) |
 
-**States:** {+SUCCEEDED+} || {-FAILED-} 
+**States:** SUCCEEDED || FAILED 
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
@@ -128,7 +128,7 @@ Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Beha
 | Class (rdfs:subClassOf)   | Leaf Node (bt:Leaf) |
 | Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
 
-**States:** {-FAILED-}
+**States:** FAILED
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
@@ -158,7 +158,7 @@ Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Beha
 | Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
 | Time (bt:milliseconds)   | \<integer\> (\"123\"^^xsd:integer) |
 
-**States:** {+SUCCEEDED+}
+**States:** SUCCEEDED
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
