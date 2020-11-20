@@ -1,7 +1,5 @@
 ## SPARQL-BT Condition
 
-<img width="200" alt="SBT_Condition" src="uploads/00f095a2880d51d48d655965943c7f8c/Condition.PNG"> 
-
 *A SBT Condition is a BT leaf node that makes a binary statement about the presence of a graph-pattern in an RDF dataset. It returns two states after execution: SUCCEEDED and FAILED and can be used to formulate state conditions of an agent. Thereby, it performs one SPARQL 1.1 ASK query on a defined RDF dataset. The dataset can be a default graph or a named graph and is represented by its SPARQL endpoint URI. To define a SPARQL ASK query, the complete language space of the SPARQL 1.1 language with regard to ASK operations can be used.*
 
 | Property (RDF)          | Value (RDF) |
@@ -45,8 +43,6 @@
 <hr>
 
 ## SPARQL-BT Update
-
-<img width="200" alt="SBT_Condition" src="uploads/9249188589b6d869124ab001c4b021d4/Update.PNG">
 
 *This leaf node returns two states after execution: SUCCEEDED and FAILED and can be used to create, delete or update RDF data. Thereby, it performs one SPARQL 1.1 UPDATE query on a defined RDF dataset. The dataset can be a default graph or a named graph and is represented by its SPARQL endpoint URI. To define a SPARQL UPDATE query, the complete language space of the SPARQL 1.1 UPDATE language can be used.*
 
