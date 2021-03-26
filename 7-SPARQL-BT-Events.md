@@ -51,7 +51,7 @@ agents:ExampleEvent {
 
 ## SPARQL-BT Goal Producer
 
-*A SBT Goal Producer leaf node initiates a predefined event goal (with the keyword `ajan:goal`) with RDF content. To create such content a SPARQL 1.1 SELECT query is used. The resulting binding set have to match (with names and data types) to the defined variableset in the goal definition (see AJAN Goal chapter in `#2 AJAN Agent Template`). The complete SPARQL 1.1 language space with regard to SELECT operations can be used for this purpose. A SBT Goal Producer node returns three states after execution: RUNNING, if the specified goal type is present, the query result is valid in regard to the goal specification and the triggered SBT is in RUNNING state; SUCCEEDED, if the triggered and already finished SBT produced a agent state which fits to the goal postcondition definition; and FAILED, if the specified goal type is not present or the query result is invalid in regard to the goal specification or the triggered and already finished SBT produced a agent state which doesn't fit to the goal postcondition definition.*
+*A SBT Goal Producer leaf node initiates a predefined event goal (with the keyword `ajan:goal`) with RDF content. To create such content a SPARQL 1.1 SELECT query is used. The resulting binding set have to match (with names and data types) to the defined variableset in the goal definition (see AJAN Goal chapter in [Agent Template](https://github.com/aantakli/AJAN-service/wiki/2-AJAN-Agent-Template)). The complete SPARQL 1.1 language space with regard to SELECT operations can be used for this purpose. A SBT Goal Producer node returns three states after execution: RUNNING, if the specified goal type is present, the query result is valid in regard to the goal specification and the triggered SBT is in RUNNING state; SUCCEEDED, if the triggered and already finished SBT produced a agent state which fits to the goal postcondition definition; and FAILED, if the specified goal type is not present or the query result is invalid in regard to the goal specification or the triggered and already finished SBT produced a agent state which doesn't fit to the goal postcondition definition.*
 
 ### Goal Producer Properties
 
@@ -119,20 +119,18 @@ PREFIX sp: <http://spinrdf.org/sp#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX agents: <http://localhost:8090/rdf4j/repositories/agents#>
 
-agents:PositionGoal {
-        ?part sp:varName "part".
-	?part rdf:value ?partValue .
-	?tool sp:varName "tool".
-	?tool rdf:value ?toolValue .
-	?operation sp:varName "operation".
-	?operation rdf:value ?operationValue .
-}
+?part sp:varName "part".
+?part rdf:value ?partValue .
+?tool sp:varName "tool".
+?tool rdf:value ?toolValue .
+?operation sp:varName "operation".
+?operation rdf:value ?operationValue .
 
 ```
 
 ## SPARQL-BT Handle Event
 
-*A SBT Event Handler leaf node has access to incoming RDF based event information of the SBT in which the Event Handler is executed. To query such information a SPARQL 1.1 CONSTRUCT query is used. The complete SPARQL 1.1 language space with regard to CONSTRUCT operations can be used for this purpose. To read out information from a specific event, the predicate IRI `ajan:event` points to that event (see agent template definition). A SBT Event Handler node returns two states after execution: SUCCEEDED, if the CONSTRUCT query created a RDF graph with at least one statement; and FAILED, if the CONSTRUCT query created an empty RDF graph. The resulting RDF graph is then stored in the specified knowledge base. To store the resulting RDF graph as a Named Graph, two reserved predicates can be used in the resulting Construct Graph: `ajan:rdfContext` and `ajan:rdfUUIDContext` (see [Queries](https://github.com/aantakli/AJAN-service/wiki/4-SPARQL-BT-Queries)).
+*A SBT Event Handler leaf node has access to incoming RDF based event information of the SBT in which the Event Handler is executed. To query such information a SPARQL 1.1 CONSTRUCT query is used. The complete SPARQL 1.1 language space with regard to CONSTRUCT operations can be used for this purpose. To read out information from a specific event, the predicate IRI `ajan:event` points to that event (see agent template definition). A SBT Event Handler node returns two states after execution: SUCCEEDED, if the CONSTRUCT query created a RDF graph with at least one statement; and FAILED, if the CONSTRUCT query created an empty RDF graph. The resulting RDF graph is then stored in the specified knowledge base. To store the resulting RDF graph as a Named Graph, two reserved predicates can be used in the resulting Construct Graph: `ajan:rdfContext` and `ajan:rdfUUIDContext` (see [Queries](https://github.com/aantakli/AJAN-service/wiki/4-SPARQL-BT-Queries)).*
 
 | Property (RDF)               | Value (RDF) |
 |------------------------------|-------------|
@@ -140,7 +138,7 @@ agents:PositionGoal {
 | Type (rdf:type)              | Handle Event Node (bt:HandleEvent) |
 | Class (rdfs:subClassOf)      | Leaf Node (bt:Leaf) |
 | Label (rdfs:label)           | \<string\> (\"some label\"^^xsd:string) |
-| Event(ajan:event)            | URL (URL to point to the event which has to be handeled) |
+| Event (ajan:event)           | URL (URL to point to the event which has to be handeled) |
 | Validate Query (bt:validate) | Construct Query (URI of rdf:type bt:ConstructQuery with target base for storing) |
 
 **States:** SUCCEEDED || FAILED
@@ -161,6 +159,7 @@ agents:PositionGoal {
 	bt:eventContext test:CheckEvent ;
 	bt:validate [
 		a bt:ConstructQuery ;
+		ajan:event <http://localhost:8090/rdf4j/repositories/agents#CheckGoal> ;
 		bt:targetBase ajan:AgentKnowledge ;
 		bt:sparql """
 			PREFIX sp: <http://spinrdf.org/sp#>
@@ -171,8 +170,9 @@ agents:PositionGoal {
 				test:GoalPart rdf:value ?partValue .
 				test:GoalTool rdf:value ?toolValue .
 				test:GoalOperation rdf:value ?operationValue .
+				test:Graph1 ajan:rdfContext test:Graph .
 			}
-			WHERE { GRAPH <http://localhost:8090/rdf4j/repositories/agents#CheckGoal> {
+			WHERE {
 				?part sp:varName "part".
 				?part rdf:value ?partValue .
 
@@ -181,7 +181,6 @@ agents:PositionGoal {
 
 				?operation sp:varName "operation".
 				?operation rdf:value ?operationValue .
-			} 
 		}"""^^xsd:string ;
 	] .
 ```
@@ -191,11 +190,11 @@ agents:PositionGoal {
 ```rdf
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ajan: <http://www.ajan.de/ajan-ns#> .
 @prefix test: <http://test/> .
 
-test:CheckEvent_1 {
-	test:CheckEvent_1 rdf:type test:CheckEvent .
-	test:CheckEvent_1 bt:timeStamp "2020-08-24T10:39:42^^xsd:dateTime .
+test:Graph { 
+	test:Graph rdf:type ajan:Context .
 	test:GoalPart rdf:value ?partValue .
 	test:GoalTool rdf:value ?toolValue .
 	test:GoalOperation rdf:value ?operationValue .
