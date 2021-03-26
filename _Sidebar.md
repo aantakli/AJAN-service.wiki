@@ -6,4 +6,4 @@
   * [Branch Nodes](https://github.com/aantakli/AJAN-service/wiki/5-SPARQL-BT-Branch-Nodes)
   * [Leaf Nodes](https://github.com/aantakli/AJAN-service/wiki/6-SPARQL-BT-Leaf-Nodes)
     * [Events](https://github.com/aantakli/AJAN-service/wiki/7-SPARQL-BT-Events)
-* [AJAN Actions](https://github.com/aantakli/AJAN-editor/wiki/8-AJAN-Actions)
+* [AJAN Actions](https://github.com/aantakli/AJAN-service/wiki/8-AJAN-Actions)
