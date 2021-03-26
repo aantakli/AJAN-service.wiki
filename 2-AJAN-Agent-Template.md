@@ -220,7 +220,7 @@ agents:PositionGoal {
 
 ## Agent Behavior
 
-An AJAN Behavior connects one or more events to a SPARQL-BT using the keyword `ajan:trigger`. Exceptions are Initial (`ajan:InitialBehavior`) and Final (`ajan:FinalBehavior`) Behaviors, which do not need an event to be executed, because they are executed directly after the agent instantiation or termination. The keyword `ajan:trigger` is in those cases not needed.
+An AJAN Behavior connects one or more events to a [SPARQL-BT](https://github.com/aantakli/AJAN-service/wiki/3-SPARQL-Behavior-Tree) using the keyword `ajan:trigger`. Exceptions are Initial (`ajan:InitialBehavior`) and Final (`ajan:FinalBehavior`) Behaviors, which do not need an event to be executed, because they are executed directly after the agent instantiation or termination. The keyword `ajan:trigger` is in those cases not needed.
 
 ### Behavior Parameters
 
