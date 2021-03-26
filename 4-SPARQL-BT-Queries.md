@@ -58,10 +58,10 @@ _:query
 
 To create Named Graphs the predicates `ajan:rdfContext` or `ajan:rdfUUIDContext` are reserved and can be used in the Construct Graph. The statements with these predicates are automatically deleted and do not appear in the generated graph. 
 
-* `<S> ajan:rdfContext <O>`: <br> creates a named graph from the generated graph with the name `<O>`, in the form <br> `<O> { <O> rdf:type ajan:Context .
+* `<S> ajan:rdfContext <O>`: <br>-> creates a named graph from the generated graph with the name `<O>`, in the form of: <br> `<O> { <O> rdf:type ajan:Context .
 <> <> <> .
  }`
-* `<S> ajan:rdfUUIDContext <O>`: <br> creates a named graph from the generated graph with the name `<O+UUID>` where UUID is a Universally Unique Identifier, in the form <br> `<O+UUID> { <O> rdf:type ajan:UUIDContext .
+* `<S> ajan:rdfUUIDContext <O>` <br>-> creates a named graph from the generated graph with the name `<O+UUID>` where UUID is a Universally Unique Identifier, in the form of: <br> `<O+UUID> { <O> rdf:type ajan:UUIDContext .
 <> <> <> .
  }`
 
