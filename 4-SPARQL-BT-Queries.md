@@ -24,6 +24,24 @@ All SPARQL 1.1 query types ASK, SELECT, CONSTRUCT and UPDATE are used in AJAN an
 
 **Result:** boolean
 
+### Example ASK Query in [Turtle/RDF]
+
+```rdf
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bt: <http://www.ajan.de/behavior/bt-ns#> .
+@prefix ajan: <http://www.ajan.de/ajan-ns#> .
+
+_:query
+	a bt:AskQuery ;
+	bt:originBase ajan:AgentKnowledge ;
+	bt:sparql """ 
+		PREFIX somePrefix: <some URI>
+		ASK
+		WHERE { ?s ?p ?o } """^^xsd:string .
+```
+
 <hr>
 
 ## SPARQL CONSTRUCT Query
@@ -37,6 +55,66 @@ All SPARQL 1.1 query types ASK, SELECT, CONSTRUCT and UPDATE are used in AJAN an
 | SPARQL Query (bt:sparql)  | \<Query string>" (\"CONSTRUCT ...\"^^xsd:string)) |
 
 **Result:** RDF Graph
+
+To create Named Graphs the predicates `ajan:rdfContext` or `ajan:rdfUUIDContext` are reserved and can be used in the Construct Graph. The statements with these predicates are automatically deleted and do not appear in the generated graph. 
+
+* `ajan:rdfContext`: <br> creates a named graph from the generated graph with the name <S>, in the form <br> <S> { <S> rdf:type ajan:Context .
+<> <> <> .
+ }
+
+### Construct Query Example in [Turtle/RDF]
+
+```rdf
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bt: <http://www.ajan.de/behavior/bt-ns#> .
+@prefix ajan: <http://www.ajan.de/ajan-ns#> .
+@prefix test: <http://test/> .
+
+:ExampleConstructQuery
+	a bt:ConstructQuery ;
+	bt:targetBase ajan:AgentKnowledge ;
+	bt:sparql """
+		PREFIX sp: <http://spinrdf.org/sp#>
+		PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+		PREFIX test: <http://test/>
+	
+		CONSTRUCT {
+			test:GoalPart rdf:value ?partValue .
+			test:GoalTool rdf:value ?toolValue .
+			test:GoalOperation rdf:value ?operationValue .
+			test:Graph1 ajan:rdfContext test:Graph .
+		}
+		WHERE {
+			?part sp:varName "part".
+			?part rdf:value ?partValue .
+
+			?tool sp:varName "tool".
+			?tool rdf:value ?toolValue .
+
+			?operation sp:varName "operation".
+			?operation rdf:value ?operationValue .
+	}"""^^xsd:string ;
+.
+```
+
+#### Result Example in [TriG/RDF] (Graph will be stored as displayed into the defined bt:targetBase)
+
+```rdf
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ajan: <http://www.ajan.de/ajan-ns#> .
+@prefix test: <http://test/> .
+
+test:Graph { 
+	test:Graph rdf:type ajan:Context .
+	test:GoalPart rdf:value ?partValue .
+	test:GoalTool rdf:value ?toolValue .
+	test:GoalOperation rdf:value ?operationValue .
+}
+
+```
 
 <hr>
 
@@ -65,24 +143,6 @@ All SPARQL 1.1 query types ASK, SELECT, CONSTRUCT and UPDATE are used in AJAN an
 | SPARQL Query (bt:sparql)  | \<Query string>" (\"INSERT ...\"^^xsd:string)) |
 
 **Result:** boolean
-
-## Example ASK Query in [Turtle/RDF]
-
-```rdf
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix bt: <http://www.ajan.de/behavior/bt-ns#> .
-@prefix ajan: <http://www.ajan.de/ajan-ns#> .
-
-_:query
-	a bt:AskQuery ;
-	bt:originBase ajan:AgentKnowledge ;
-	bt:sparql """ 
-		PREFIX somePrefix: <some URI>
-		ASK
-		WHERE { ?s ?p ?o } """^^xsd:string .
-```
 
 [1]: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees
 [2]: https://www.w3.org/TR/sparql11-query/
