@@ -132,7 +132,7 @@ PREFIX agents: <http://localhost:8090/rdf4j/repositories/agents#>
 
 ## SPARQL-BT Handle Event
 
-*A SBT Event Handler leaf node has access to incoming RDF based event information of the SBT in which the Event Handler is executed. To query such information a SPARQL 1.1 CONSTRUCT query is used. The complete SPARQL 1.1 language space with regard to CONSTRUCT operations can be used for this purpose. To read out information from a specific event, the predicate IRI `ajan:event` points to that event (see agent template definition). A SBT Event Handler node returns two states after execution: SUCCEEDED, if the CONSTRUCT query created a RDF graph with at least one statement; and FAILED, if the CONSTRUCT query created an empty RDF graph. The resulting RDF graph is then stored in the specified knowledge base. To store the resulting RDF graph as a Named Graph, two reserved predicates can be used in the resulting Construct Graph: `ajan:rdfContext` and `ajan:rdfUUIDContext` (see [Queries](https://github.com/aantakli/AJAN-service/wiki/4-SPARQL-BT-Queries)).*
+*A SBT Event Handler leaf node has access to incoming RDF based event information of the SBT in which the Event Handler is executed. To query such information a SPARQL 1.1 CONSTRUCT query is used. The complete SPARQL 1.1 language space with regard to CONSTRUCT operations can be used for this purpose. To read out information from a specific event, the predicate IRI `bt:event` points to that event (see agent template definition). A SBT Event Handler node returns two states after execution: SUCCEEDED, if the CONSTRUCT query created a RDF graph with at least one statement; and FAILED, if the CONSTRUCT query created an empty RDF graph. The resulting RDF graph is then stored in the specified knowledge base. To store the resulting RDF graph as a Named Graph, two reserved predicates can be used in the resulting Construct Graph: `ajan:rdfContext` and `ajan:rdfUUIDContext` (see [Queries](https://github.com/aantakli/AJAN-service/wiki/4-SPARQL-BT-Queries)).*
 
 | Property (RDF)               | Value (RDF) |
 |------------------------------|-------------|
@@ -140,7 +140,7 @@ PREFIX agents: <http://localhost:8090/rdf4j/repositories/agents#>
 | Type (rdf:type)              | Handle Event Node (bt:HandleEvent) |
 | Class (rdfs:subClassOf)      | Leaf Node (bt:Leaf) |
 | Label (rdfs:label)           | \<string\> (\"some label\"^^xsd:string) |
-| Event (ajan:event)           | URL (URL to point to the event which has to be handeled) |
+| Event (bt:event)             | URL (URL to point to the event which has to be handeled) |
 | Validate Query (bt:validate) | Construct Query (URI of rdf:type bt:ConstructQuery with target base for storing) |
 
 **States:** SUCCEEDED || FAILED
@@ -158,10 +158,9 @@ PREFIX agents: <http://localhost:8090/rdf4j/repositories/agents#>
 :HandleCheckGoal
 	a bt:HandleEvent;
 	rdfs:label "HandleCheckGoal" ;
-	bt:eventContext test:CheckEvent ;
+	bt:event <http://localhost:8090/rdf4j/repositories/agents#CheckGoal> ;
 	bt:validate [
 		a bt:ConstructQuery ;
-		ajan:event <http://localhost:8090/rdf4j/repositories/agents#CheckGoal> ;
 		bt:targetBase ajan:AgentKnowledge ;
 		bt:sparql """
 			PREFIX sp: <http://spinrdf.org/sp#>
