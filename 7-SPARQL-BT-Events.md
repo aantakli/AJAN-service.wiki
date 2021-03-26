@@ -1,6 +1,6 @@
 ## SPARQL-BT Event Producer
 
-*A SBT Event Producer leaf node creates predefined events with RDF content. To create such content a SPARQL 1.1 CONSTRUCT query is used. The resulting graph is stored in the instantiated event as a named graph with the event URI as graph name. The complete SPARQL 1.1 language space with regard to CONSTRUCT operations can be used for this purpose. A SBT Event Producer node returns two states after execution: SUCCEEDED, if the specified event type is present and the query is valid; and FAILED, if the specified event type is not present or the query is invalid.*
+*A SBT Event Producer leaf node creates predefined events with RDF content. To create such content a SPARQL 1.1 CONSTRUCT query is used. The resulting graph is stored in the instantiated event. The complete SPARQL 1.1 language space with regard to CONSTRUCT operations can be used for this purpose. A SBT Event Producer node returns two states after execution: SUCCEEDED, if the specified event type is present and the query is valid; and FAILED, if the specified event type is not present or the query is invalid.*
 
 **States:** SUCCEEDED || RUNNING || FAILED
 
@@ -119,12 +119,14 @@ PREFIX sp: <http://spinrdf.org/sp#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX agents: <http://localhost:8090/rdf4j/repositories/agents#>
 
-?part sp:varName "part".
-?part rdf:value ?partValue .
-?tool sp:varName "tool".
-?tool rdf:value ?toolValue .
-?operation sp:varName "operation".
-?operation rdf:value ?operationValue .
+{ 
+	?part sp:varName "part".
+	?part rdf:value ?partValue .
+	?tool sp:varName "tool".
+	?tool rdf:value ?toolValue .
+	?operation sp:varName "operation".
+	?operation rdf:value ?operationValue .
+}
 
 ```
 
