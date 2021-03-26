@@ -132,7 +132,7 @@ agents:PositionGoal {
 
 ## SPARQL-BT Handle Event
 
-*A SBT Event Handler leaf node has access to incoming RDF based event information of the SBT in which the Event Handler is executed. To query such information a SPARQL 1.1 CONSTRUCT query is used. The complete SPARQL 1.1 language space with regard to CONSTRUCT operations can be used for this purpose. To read out information from a specific event type, the SPARQL GRAPH keyword with the IRI of that event type can be used (see agent template definition). A SBT Event Handler node returns two states after execution: SUCCEEDED, if the CONSTRUCT query created a RDF graph with at least one statement; and FAILED, if the CONSTRUCT query created an empty RDF graph. The resulting RDF graph is then stored as a named graph with a timestamp (http://www.ajan.de/behavior/bt-ns#timeStamp) statement into the KB or EKB, depending on the node configuration. To identify the new named graph the graph name will be from a user defined RDF type via the predicate: http://www.ajan.de/behavior/bt-ns#eventContext. This name/URL will be extendet with a UUID (Universally Unique Identifier) to dynamically create named graphs.*
+*A SBT Event Handler leaf node has access to incoming RDF based event information of the SBT in which the Event Handler is executed. To query such information a SPARQL 1.1 CONSTRUCT query is used. The complete SPARQL 1.1 language space with regard to CONSTRUCT operations can be used for this purpose. To read out information from a specific event, the predicate IRI `ajan:event` points to that event (see agent template definition). A SBT Event Handler node returns two states after execution: SUCCEEDED, if the CONSTRUCT query created a RDF graph with at least one statement; and FAILED, if the CONSTRUCT query created an empty RDF graph. The resulting RDF graph is then stored as a named graph with a timestamp (http://www.ajan.de/behavior/bt-ns#timeStamp) statement into the KB or EKB, depending on the node configuration. 
 
 | Property (RDF)               | Value (RDF) |
 |------------------------------|-------------|
@@ -140,7 +140,7 @@ agents:PositionGoal {
 | Type (rdf:type)              | Handle Event Node (bt:HandleEvent) |
 | Class (rdfs:subClassOf)      | Leaf Node (bt:Leaf) |
 | Label (rdfs:label)           | \<string\> (\"some label\"^^xsd:string) |
-| Context (bt:eventContext)    | URL (URL as base for identifying the stored named graph) |
+| Event(ajan:event)            | URL (URL to point to the event which has to be handeled) |
 | Validate Query (bt:validate) | Construct Query (URI of rdf:type bt:ConstructQuery with target base for storing) |
 
 **States:** SUCCEEDED || FAILED
