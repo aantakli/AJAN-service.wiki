@@ -61,7 +61,7 @@ To create Named Graphs the predicates `ajan:rdfContext` or `ajan:rdfUUIDContext`
 * `<S> ajan:rdfContext <O>`: <br> creates a named graph from the generated graph with the name `<O>`, in the form <br> `<O> { <O> rdf:type ajan:Context .
 <> <> <> .
  }`
-* `<S> ajan:rdfUUIDContext <O>`: <br> creates a named graph from the generated graph with the name `<O>`, in the form <br> `<O+UUID> { <O> rdf:type ajan:UUIDContext .
+* `<S> ajan:rdfUUIDContext <O>`: <br> creates a named graph from the generated graph with the name `<O+UUID>` where UUID is a Universally Unique Identifier, in the form <br> `<O+UUID> { <O> rdf:type ajan:UUIDContext .
 <> <> <> .
  }`
 
