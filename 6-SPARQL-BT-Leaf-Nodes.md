@@ -2,6 +2,8 @@
 
 *A SBT Condition is a BT leaf node that makes a binary statement about the presence of a graph-pattern in an RDF dataset. It returns two states after execution: SUCCEEDED and FAILED and can be used to formulate state conditions of an agent. Thereby, it performs one SPARQL 1.1 ASK query on a defined RDF dataset. The dataset can be a default graph or a named graph and is represented by its SPARQL endpoint URI. To define a SPARQL ASK query, the complete language space of the SPARQL 1.1 language with regard to ASK operations can be used.*
 
+### Properties
+
 | Property (RDF)          | Value (RDF) |
 |-------------------------|-------------|
 | Namespace (@prefix bt:) | URL (<http://www.ajan.de/behavior/bt-ns#>) |
@@ -45,6 +47,8 @@
 ## SPARQL-BT Update
 
 *This leaf node returns two states after execution: SUCCEEDED and FAILED and can be used to create, delete or update RDF data. Thereby, it performs one SPARQL 1.1 UPDATE query on a defined RDF dataset. The dataset can be a default graph or a named graph and is represented by its SPARQL endpoint URI. To define a SPARQL UPDATE query, the complete language space of the SPARQL 1.1 UPDATE language can be used.*
+
+### Properties
 
 | Property (RDF)          | Value (RDF) |
 |-------------------------|-------------|
@@ -94,6 +98,8 @@
 *When an action is executed, the input dataset and its output dataset, both represented as an RDF graph, are evaluated. This means that before the actual execution of the action and after receiving the action output, it is checked whether the input or output dataset contains all the required information. If one of the listed requirements (which are specified in the selected action definition) does not apply, the action fails, causing the SBT Action Node to return FAILED. This evaluation takes additional time and can be disabled with: 'bt:evaluate' "false"^^xsd:boolean*
 
 For more information about AJAN Actions and Action Definitions, please visit: https://github.com/aantakli/AJAN-service/wiki/8-AJAN-Actions
+
+### Properties
 
 | Property (RDF)          | Value (RDF) |
 |-------------------------|-------------|
@@ -161,6 +167,8 @@ For more information about AJAN Actions and Action Definitions, please visit: ht
 
 *This leaf node copies an RDF graph from one (origin base) repository to another (target base). It produces: SUCCEEDED or FAILED, if the copy operation can be stopped by a wrong query or if no connection to a repository can be established. During execution, it performs one SPARQL 1.1 CONSTRUCT query on a defined RDF dataset and stores this dataset in the specified target repository. The current content of the target repository is not taken into account. Data can become inconsistent accordingly. The dataset can be a default graph or a named graph. To define a SPARQL CONSTRUCT query, the complete language space of the SPARQL 1.1 language can be used.*
 
+### Properties
+
 | Property (RDF)            | Value (RDF) |
 |---------------------------|-------------|
 | Namespace (@prefix bt:)   | URL (<http://www.ajan.de/behavior/bt-ns#>) |
@@ -196,6 +204,8 @@ _:WriteX # Instance URI
 ## SPARQL-BT Evaluate
 
 *This leaf node simulates the further execution of the SPARQL-BT in which this leaf node is executed, from the time of that Evaluate node. For this, a defined RDF dataset ('initialKnowledge') is used to simulate all subsequent SPARQL-BT nodes without affecting the actual KB of the agent or the agent domain. When simulating a SPARQL-BT node, the said dataset is used as OriginBase and this is also used as TargetBase. No events or goals are generated! This node produces: SUCCEEDED or FAILED, due to a wrong query or if no connection to a repository can be established. During the simulation/evaluation, the states of the simulated SPARQL-BT nodes are collected as RDF data and stored as NamedGraph in the specified TargetBase with the context URI specified in the node definition. The execution of the SPARQL-BT after an Evaluate Node was successful is completed as usual. The dataset for the 'initialKnowledge' can be a default graph or a named graph. To define a SPARQL CONSTRUCT query, the complete language space of the SPARQL 1.1 language can be used.*
+
+### Properties
 
 | Property (RDF)            | Value (RDF) |
 |---------------------------|-------------|
@@ -240,6 +250,8 @@ _:EvaluateX # Instance URI
 Debug Step example endpoint: http://localhost:8090/rdf4j/repositories/agents#TestAgent/behaviors/TestBehavior?debug=step
 Debug Resume example endpoint: http://localhost:8090/rdf4j/repositories/agents#TestAgent/behaviors/TestBehavior?debug=resume
 
+### Properties
+
 | Property (RDF)            | Value (RDF) |
 |---------------------------|-------------|
 | Namespace (@prefix bt:)   | URL (<http://www.ajan.de/behavior/bt-ns#>) |
@@ -266,6 +278,8 @@ _:BreakpointX # Instance URI
 ## SPARQL-BT Success (StandardBTNodes Plugin)
 
 Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#leaf-tasks
+
+### Properties
 
 | Property (RDF)            | Value (RDF) |
 |---------------------------|-------------|
@@ -294,6 +308,8 @@ _:SuccessX # Instance URI
 
 Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#leaf-tasks
 
+### Properties
+
 | Property (RDF)            | Value (RDF) |
 |---------------------------|-------------|
 | Namespace (@prefix bt:)   | URL (<http://www.ajan.de/behavior/bt-ns#>) |
@@ -320,6 +336,8 @@ _:FailX # Instance URI
 ## SPARQL-BT Wait (StandardBTNodes Plugin)
 
 Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#leaf-tasks
+
+### Properties
 
 | Property (RDF)            | Value (RDF) |
 |---------------------------|-------------|
