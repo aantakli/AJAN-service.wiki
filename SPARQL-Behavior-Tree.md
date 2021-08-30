@@ -12,12 +12,15 @@ For modeling agent behavior in LD domains, AJAN uses the SPARQL-BT (SBT in short
 
 Basically, BTs are used in AJAN to perform contextual SPARQL queries for state checking, updating, constructing RDF data used for action executions, or to control the internal execution of a AJAN agent behavior. Furthermore, SBTs are defined in RDF, whereby a semantic description of the behaviors they implement is available and to meet the requirements of the LD paradigm. SBTs use standard BT composite and decorator nodes and are processed like typical BTs (used BT lib. [gdx-ai]), but this approach defines multiple new node (see chapters: [SPARQL-BT Branch Nodes](https://github.com/aantakli/AJAN-service/wiki/SPARQL-BT-Branch-Nodes), [SPARQL-BT Leaf Nodes](https://github.com/aantakli/AJAN-service/wiki/SPARQL-BT-Leaf-Nodes) and [SPARQL-BT Events](https://github.com/aantakli/AJAN-service/wiki/SPARQL-BT-Events)) types to work on RDF-based datasets and resources using SPARQL queries. Thus, a SBT can always access one or more triplestores via SPARQL endpoints that follow the [SPARQL protocol].
 
+<hr>
+
 ## SPARQL BT Root
 
 <img width="200" alt="SBT_Root" src="uploads/3629f95687a488840f78b70dc8aeec1b/Root.PNG">
 
-*The root node is the entry point of a BT and has only one child. If this child is successful, the entire BT is successful.*
+**Description:** *The root node is the entry point of a BT and has only one child. If this child is successful, the entire BT is successful.*
 
+###Properties##
 
 | Property (RDF)            | Value (RDF) |
 |---------------------------|-------------|
