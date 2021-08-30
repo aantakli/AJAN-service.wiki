@@ -1,8 +1,19 @@
 ## SPARQL-BT Event Producer
 
-*A SBT Event Producer leaf node creates predefined events with RDF content. To create such content a SPARQL 1.1 CONSTRUCT query is used. The resulting graph is stored in the instantiated event. The complete SPARQL 1.1 language space with regard to CONSTRUCT operations can be used for this purpose. A SBT Event Producer node returns two states after execution: SUCCEEDED, if the specified event type is present and the query is valid; and FAILED, if the specified event type is not present or the query is invalid.*
+*A SBT Event Producer leaf node creates predefined events with RDF content. To create such content (bt:content) a SPARQL 1.1 CONSTRUCT query is used. The resulting graph is stored in the instantiated event. The complete SPARQL 1.1 language space with regard to CONSTRUCT operations can be used for this purpose. A SBT Event Producer node returns two states after execution: SUCCEEDED, if the specified event type is present and the query is valid; and FAILED, if the specified event type is not present or the query is invalid.*
 
-**States:** SUCCEEDED || RUNNING || FAILED
+### Event Producer Properties
+
+| Property (RDF)           | Value (RDF) |
+|--------------------------|-------------|
+| Namespace (@prefix bt:)  | URL (<http://www.ajan.de/behavior/bt-ns#>) |
+| Type (rdf:type)          | Goal Producer Node (bt:GoalProducer) |
+| Class (rdfs:subClassOf)  | Leaf Node (bt:Leaf) |
+| Label (rdfs:label)       | \<string\> (\"some label\"^^xsd:string) |
+| Event (ajan:event)       | URI of a predefiend AJAN Event (URI of rdf:type ajan:Event) |
+| Content (bt:content)     | Construct Query (bt:ConstructQuery) |
+
+**States:** SUCCEEDED || FAILED
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
