@@ -7,7 +7,7 @@
 | Property (RDF)           | Value (RDF) |
 |--------------------------|-------------|
 | Namespace (@prefix bt:)  | URL (<http://www.ajan.de/behavior/bt-ns#>) |
-| Type (rdf:type)          | Goal Producer Node (bt:GoalProducer) |
+| Type (rdf:type)          | Event Producer Node (bt:EventProducer) |
 | Class (rdfs:subClassOf)  | Leaf Node (bt:Leaf) |
 | Label (rdfs:label)       | \<string\> (\"some label\"^^xsd:string) |
 | Event (ajan:event)       | URI of a predefiend AJAN Event (URI of rdf:type ajan:Event) |
