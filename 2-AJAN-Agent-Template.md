@@ -47,6 +47,8 @@ To model agent templates either the AJAN editor (currently not available) or the
 
 ```
 
+<hr>
+
 ## Initial Knowledge
 
 With the predicate `ajan:agentInitKnowledge` in the agent template, information can be given to the instantiated agent in advance. This information must be contained in the RDF repository for agent templates. Alternatively, this information can also be entered in the `agents.ttl`.
@@ -68,6 +70,8 @@ With the predicate `ajan:agentInitKnowledge` in the agent template, information 
 	test:test3 "Hallo3"^^xsd:string .
 
 ```
+
+<hr>
 
 ## Agent Endpoint
 
@@ -107,6 +111,8 @@ Below is an endpoint description for the following HTTP endpoint `http://localho
 	ajan:event :ExecuteEvent .
 
 ```
+
+<hr>
 
 ## Agent Event
 
@@ -217,6 +223,8 @@ agents:PositionGoal {
 }
 
 ```
+
+<hr>
 
 ## Agent Behavior
 
