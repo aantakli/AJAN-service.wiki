@@ -353,7 +353,7 @@ _:FailX # Instance URI
 
 **Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/StandardBTNodes/src/main/java/de/dfki/asr/ajan/pluginsystem/standardbtnodes/extensions/Wait.java
 
-**States:** RUNNING || SUCCEEDED
+**States:** SUCCEEDED || RUNNING
 
 **Description:** Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#leaf-tasks
 
