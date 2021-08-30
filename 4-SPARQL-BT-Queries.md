@@ -12,6 +12,8 @@ Other repositories (not AJAN-specific) can be referenced and used via their SPAR
 
 All SPARQL 1.1 query types ASK, SELECT, CONSTRUCT and UPDATE are used in AJAN and described in RDF as follows:
 
+<hr>
+
 ## SPARQL ASK Query
 
 **Implementation:** https://github.com/aantakli/AJAN-service/blob/master/behaviour/src/main/java/de/dfki/asr/ajan/behaviour/nodes/query/BehaviorAskQuery.java
