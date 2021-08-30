@@ -48,6 +48,8 @@
 	] .
 ```
 
+<hr>
+
 #### Result Example in [TriG/RDF] (Graph will be stored as displayed into the instantiated event)
 
 ```rdf
@@ -77,9 +79,9 @@
 
 **States:** SUCCEEDED || RUNNING || FAILED
 
-### Properties
-
 Bindings are a set of bound variables with a given data type. Which variables must be bound is defined in the selected (`ajan:goal`) AJAN Goal definition. With a SPARQL SELECT query, the BindingSet defined in it must therefore match to the variable names and data types of that AJAN Goal definition. The resulting AJAN Goal event content is a named graph (graph name is the URI of the instantiated AJAN Goal), with statements consisting of the goal variable name (`sp:varName`) and the corresponding value (`rdf:value`). 
+
+### Bindings Properties
 
 | Property (RDF)            | Value (RDF) |
 |---------------------------|-------------|
@@ -140,6 +142,8 @@ PREFIX agents: <http://localhost:8090/rdf4j/repositories/agents#>
 }
 
 ```
+
+<hr>
 
 ## SPARQL-BT Handle Event
 
