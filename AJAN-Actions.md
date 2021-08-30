@@ -3,7 +3,7 @@ As described in chapter [SPARQL BT Leaf Nodes] (https://github.com/aantakli/AJAN
 The general parts of an *Action Definition* are:
 
 * Communication
-* Transfomration
+* Transformation
 * Binding
 
 **Communication:** An action or method can respond synchronously or asynchronously. In the first case, this means that the agent can expect a response from an action immediately after it has been executed. In the second case, the agent may have to wait for an undefined time until an action is completed and thus its result is received. An example could be a navigation action of an avatar in a simulation environment. This action is subject to geometric constraints, so the duration of this action is variable and the action itself is asynchronous. 
