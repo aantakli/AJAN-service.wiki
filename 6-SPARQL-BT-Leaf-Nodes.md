@@ -90,7 +90,43 @@
 
 <hr>
 
-## SPARQL-BT Succeess (StandardBTNodes Plugin)
+## SPARQL-BT Write
+
+*This leaf node copies an RDF graph from one (origin base) repository to another (target base). It produces: SUCCEEDED or FAILED, if the copy operation can be stopped by a wrong query or if no connection to a repository can be established. During execution, it performs one SPARQL 1.1 CONSTRUCT query on a defined RDF dataset and stores this dataset in the specified target repository. The current content of the target repository is not taken into account. Data can become inconsistent accordingly. The dataset can be a default graph or a named graph. To define a SPARQL CONSTRUCT query, the complete language space of the SPARQL 1.1 language can be used.*
+
+| Property (RDF)            | Value (RDF) |
+|---------------------------|-------------|
+| Namespace (@prefix bt:)   | URL (<http://www.ajan.de/behavior/bt-ns#>) |
+| Type (rdf:type)           | Will wait node (bt:Wait) |
+| Class (rdfs:subClassOf)   | Leaf Node (bt:Leaf) |
+| Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
+| Time (bt:query)           | CONSTRUCT Query (bt:ConstructQuery) |
+
+**States:** SUCCEEDED
+
+### Example in [Turtle/RDF] (comments strat with: #)
+
+```rdf
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix bt: <http://www.ajan.de/behavior/bt-ns#> .
+
+_:WriteX # Instance URI
+	a bt:Write ;
+	rdfs:label "some Write"^^xsd:string ;
+	bt:query [
+		a bt:UpdateQuery ;
+		bt:originBase ajan:AgentKnowledge ;
+		bt:targetBase <http://localhost:8090/rdf4j/repositories/dummy_knowledge> ;
+		bt:sparql """
+			CONSTRUCT { ?s ?p ?o . }
+			WHERE { ?s ?p ?o . }"""^^xsd:string ;
+	] .
+```
+
+<hr>
+
+## SPARQL-BT Success (StandardBTNodes Plugin)
 
 Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#leaf-tasks
 
