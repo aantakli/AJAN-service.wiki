@@ -126,6 +126,36 @@ _:WriteX # Instance URI
 
 <hr>
 
+## SPARQL-BT Evaluate
+
+*This leaf node simulates the further execution of the SPARQL-BT in which this leaf node is executed, from the time of that Evaluate node. For this, a defined RDF dataset ('initialKnowledge') is used to simulate all subsequent SPARQL-BT nodes without affecting the actual KB of the agent or the agent domain. When simulating a SPARQL-BT node, the said dataset is used as OriginBase and this is also used as TargetBase. No events or goals are generated! This node produces: SUCCEEDED or FAILED, due to a wrong query or if no connection to a repository can be established. During the simulation/evaluation, the states of the simulated SPARQL-BT nodes are collected as RDF data and stored as NamedGraph in the specified TargetBase with the context URI specified in the node definition. The execution of the SPARQL-BT after an Evaluate Node was successful is completed as usual. The dataset for the 'initialKnowledge' can be a default graph or a named graph. To define a SPARQL CONSTRUCT query, the complete language space of the SPARQL 1.1 language can be used.*
+
+| Property (RDF)            | Value (RDF) |
+|---------------------------|-------------|
+| Namespace (@prefix bt:)   | URL (<http://www.ajan.de/behavior/bt-ns#>) |
+| Type (rdf:type)           | Evaluate node (bt:Evaluate) |
+| Class (rdfs:subClassOf)   | Leaf Node (bt:Leaf) |
+| Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
+| Initial Knowledge (bt:initialKnowledge) | CONSTRUCT Query (bt:ConstructQuery) |
+| Context (bt:context)      | \<URI\> (\"http://...\"^^xsd:anyUri) |
+| Target Base (bt:targetBase) | \<URI\> (\"http://...\"^^xsd:anyUri) |
+
+**States:** SUCCEEDED || FAILED
+
+### Example in [Turtle/RDF] (comments strat with: #)
+
+```rdf
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix bt: <http://www.ajan.de/behavior/bt-ns#> .
+
+_:EvaluateX # Instance URI
+	a bt:Evaluate ;
+	rdfs:label "some Breakpoint"^^xsd:string .
+```
+
+<hr>
+
 ## SPARQL-BT Breakpoint
 
 *This leaf node represents a breakpoint. With this the execution can be stopped at a defined point in the SPARQL-BT. If this is the case, AJAN listens for the HTTP parameter 'debug' on the endpoint of the BT with executed breakpoint. If the parameter 'debug' is set with 'resume' the execution of the said SPARQL-BT is continued. If the parameter 'debug' is set with 'step', the only next node in the execution order in the BT is executed.*
@@ -136,7 +166,7 @@ Debug Resume example endpoint: http://localhost:8090/rdf4j/repositories/agents#T
 | Property (RDF)            | Value (RDF) |
 |---------------------------|-------------|
 | Namespace (@prefix bt:)   | URL (<http://www.ajan.de/behavior/bt-ns#>) |
-| Type (rdf:type)           | Will wait node (bt:Breakpoint) |
+| Type (rdf:type)           | Breakpoint node (bt:Breakpoint) |
 | Class (rdfs:subClassOf)   | Leaf Node (bt:Leaf) |
 | Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
 
@@ -167,7 +197,7 @@ Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Beha
 | Class (rdfs:subClassOf)   | Leaf Node (bt:Leaf) |
 | Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
 
-**States:** {+SUCCEEDED+}
+**States:** SUCCEEDED
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
