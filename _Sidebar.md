@@ -1,6 +1,6 @@
 * [Home](https://github.com/aantakli/AJAN-service/wiki)
+* [AJAN Overview](https://github.com/aantakli/AJAN-service/wiki/AJAN-Overview)
 * [Project Overview](https://github.com/aantakli/AJAN-service/wiki/Project-Overview)
-* [AJAN Overview](https://github.com/aantakli/AJAN-service/wiki/1-AJAN-Overview)
 * [Agent Templates](https://github.com/aantakli/AJAN-service/wiki/AJAN-Agent-Template)
 * [SPARQL BT](https://github.com/aantakli/AJAN-service/wiki/SPARQL-Behavior-Tree)
   * [Queries](https://github.com/aantakli/AJAN-service/wiki/SPARQL-BT-Queries)
