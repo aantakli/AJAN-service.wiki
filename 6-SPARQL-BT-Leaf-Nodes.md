@@ -102,7 +102,7 @@
 | Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
 | Time (bt:query)           | CONSTRUCT Query (bt:ConstructQuery) |
 
-**States:** SUCCEEDED
+**States:** SUCCEEDED || FAILED 
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
@@ -122,6 +122,36 @@ _:WriteX # Instance URI
 			CONSTRUCT { ?s ?p ?o . }
 			WHERE { ?s ?p ?o . }"""^^xsd:string ;
 	] .
+```
+
+<hr>
+
+## SPARQL-BT Breakpoint
+
+*This leaf node represents a breakpoint. With this the execution can be stopped at a defined point in the SPARQL-BT. If this is the case, AJAN listens for the HTTP parameter debug on the endpoint of the BT with executed breakpoint. If the parameter 'debug' is set with 'resume' the execution of the said SPARQL-BT is continued. If the parameter 'debug' is set with 'step', the next node in the BT is executed.
+
+Debug Step example endpoint: http://localhost:8090/rdf4j/repositories/agents#TestAgent/behaviors/TestBehavior?debug=step
+Debug Resume example endpoint: http://localhost:8090/rdf4j/repositories/agents#TestAgent/behaviors/TestBehavior?debug=resume*
+
+| Property (RDF)            | Value (RDF) |
+|---------------------------|-------------|
+| Namespace (@prefix bt:)   | URL (<http://www.ajan.de/behavior/bt-ns#>) |
+| Type (rdf:type)           | Will wait node (bt:Breakpoint) |
+| Class (rdfs:subClassOf)   | Leaf Node (bt:Leaf) |
+| Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
+
+**States:** SUCCEEDED
+
+### Example in [Turtle/RDF] (comments strat with: #)
+
+```rdf
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix bt: <http://www.ajan.de/behavior/bt-ns#> .
+
+_:BreakpointX # Instance URI
+	a bt:Breakpoint ;
+	rdfs:label "some Breakpoint"^^xsd:string .
 ```
 
 <hr>
