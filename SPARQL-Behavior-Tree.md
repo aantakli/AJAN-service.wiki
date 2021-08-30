@@ -10,7 +10,7 @@ A deeper introduction into BTs paradigm can be found under: [gdx-ai].
 
 For modeling agent behavior in LD domains, AJAN uses the SPARQL-BT (SBT in short) approach, an extension of the well known BT paradigm. SBT, as one might expect, is a combination of the BT paradigm with SPARQL. The data model used to describe SBTs is RDF.
 
-Basically, BTs are used in AJAN to perform contextual SPARQL queries for state checking, updating, constructing RDF data used for action executions, or to control the internal execution of a AJAN agent behavior. Furthermore, SBTs are defined in RDF, whereby a semantic description of the behaviors they implement is available and to meet the requirements of the LD paradigm. SBTs use standard BT composite and decorator nodes and are processed like typical BTs (used BT lib. [gdx-ai]), but this approach defines multiple new node (see chapters: `#5 SPARQL-BT Branch Nodes`, `#6 SPARQL-BT Leaf Nodes` and `#7 SPARQL-BT Events`) types to work on RDF-based datasets and resources using SPARQL queries. Thus, a SBT can always access one or more triplestores via SPARQL endpoints that follow the [SPARQL protocol].
+Basically, BTs are used in AJAN to perform contextual SPARQL queries for state checking, updating, constructing RDF data used for action executions, or to control the internal execution of a AJAN agent behavior. Furthermore, SBTs are defined in RDF, whereby a semantic description of the behaviors they implement is available and to meet the requirements of the LD paradigm. SBTs use standard BT composite and decorator nodes and are processed like typical BTs (used BT lib. [gdx-ai]), but this approach defines multiple new node (see chapters: [SPARQL-BT Branch Nodes](https://github.com/aantakli/AJAN-service/wiki/SPARQL-BT-Branch-Nodes), [SPARQL-BT Leaf Nodes](https://github.com/aantakli/AJAN-service/wiki/SPARQL-BT-Leaf-Nodes) and [SPARQL-BT Events](https://github.com/aantakli/AJAN-service/wiki/SPARQL-BT-Events)) types to work on RDF-based datasets and resources using SPARQL queries. Thus, a SBT can always access one or more triplestores via SPARQL endpoints that follow the [SPARQL protocol].
 
 ## SPARQL BT Root
 
@@ -50,7 +50,7 @@ To model SPARQL-BT either the AJAN editor (currently not available) or the Turtl
 
 `\ajan-service\executionservice\use-case\behaviors\behaviors.ttl`
 
-And see chapters: `#5 SPARQL-BT Branch Nodes`, `#6 SPARQL-BT Leaf Nodes` and `#7 SPARQL-BT Events`
+And see chapters: see chapters: [SPARQL-BT Branch Nodes](https://github.com/aantakli/AJAN-service/wiki/SPARQL-BT-Branch-Nodes), [SPARQL-BT Leaf Nodes](https://github.com/aantakli/AJAN-service/wiki/SPARQL-BT-Leaf-Nodes) and [SPARQL-BT Events](https://github.com/aantakli/AJAN-service/wiki/SPARQL-BT-Events)
 
 [gdx-ai]: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees
 [SPARQL protocol]: https://www.w3.org/TR/sparql11-query/
