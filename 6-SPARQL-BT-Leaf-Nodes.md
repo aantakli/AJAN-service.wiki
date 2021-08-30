@@ -91,7 +91,7 @@
 
 *A SBT Action is a BT leaf node which performs an external service-based or 'internal' plugin-based action. Here, a SPARQL query is used to read the input data (bt:inputs) for the action and then execute it with that input based on its specified action definition (bt:definition). Possible returned action outputs are then stored in the specified target repository (b:targetBase). This node returns three states after execution: SUCCEEDED, RUNNING or FAILED. To define the action input, it performs one SPARQL 1.1 CONSTRUCT query to create a RDF dataset. The dataset can be a default graph or a named graph and is represented by its SPARQL endpoint URI. To define a SPARQL CONSTRUCT query, the complete language space of the SPARQL 1.1 language with regard to CONSTRUCT operations can be used.*
 
-*When an action is executed, the input dataset and its output dataset, both represented as an RDF graph, are evaluated. This means that before the actual execution of the action and after receiving the action output, it is checked whether the input or output dataset contains all the required information. If one of the listed requirements does not apply, the action fails, causing the SBT Action Node to return FAILED. This evaluation takes additional time and can be disabled with: 'bt:evaluate' "false"xsd:boolean*
+*When an action is executed, the input dataset and its output dataset, both represented as an RDF graph, are evaluated. This means that before the actual execution of the action and after receiving the action output, it is checked whether the input or output dataset contains all the required information. If one of the listed requirements (which are specified in the selected action definition) does not apply, the action fails, causing the SBT Action Node to return FAILED. This evaluation takes additional time and can be disabled with: 'bt:evaluate' "false"^^xsd:boolean*
 
 | Property (RDF)          | Value (RDF) |
 |-------------------------|-------------|
@@ -115,22 +115,41 @@
 @prefix bt: <http://www.ajan.de/behavior/bt-ns#> .
 @prefix ajan: <http://www.ajan.de/ajan-ns#> .
 
-:CheckHandNeeded # Instance URI
-	a bt:Condition;
-	rdfs:label "CheckHandNeeded"^^xsd:string ;
-	bt:query [
-		a bt:AskQuery ;
+:CarryX # Instance URI
+	a bt:Action;
+	rdfs:label "Carry Action"^^xsd:string ;
+	bt:evaluate "true"^^xsd:boolean ;
+        bt:definition <http://localhost:8090/rdf4j/repositories/services#CarryInstruction> ;
+        bt:targetBase ajan:AgentKnowledge ;
+	bt:inputs [
+		a bt:ConstructQuery ;
 		bt:originBase ajan:AgentKnowledge ;
 		bt:sparql """
-			PREFIX test: <http://test/>
 			PREFIX mosim: <http://www.dfki.de/mosim-ns#>
 			PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-			ASK
+			PREFIX test: <http://test/>
+
+			CONSTRUCT {
+				?avatar rdf:type mosim:Avatar .
+				?avatar mosim:hand ?hand .
+				?target rdf:type mosim:MSceneObject .
+				?target mosim:id ?id .
+				?cosim rdf:type mosim:CoSimulator .
+				?cosim mosim:host ?host .
+				?cosim mosim:port ?port .
+			}
 			WHERE {
-				test:TightenGoalTool rdf:value ?tool .
-				?tool mosim:type ?toolName .
-				FILTER CONTAINS(STR(?toolName), "Hand" )
-		}"""^^xsd:string ;
+				?avatar rdf:type mosim:Avatar .
+				test:PositionGoalPart rdf:value ?part .
+				?part mosim:type ?partName .
+				?avatar mosim:hand ?hand .
+				?target rdf:type mosim:MSceneObject .
+				?target rdfs:label ?partName .
+				?target mosim:id ?id .
+				?cosim rdf:type mosim:CoSimulator .
+				?cosim mosim:host ?host .
+				?cosim mosim:port ?port .
+			}"""^^xsd:string ;
 	] .
 ```
 
