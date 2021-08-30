@@ -215,7 +215,7 @@ _:SequenceX # Instance URI
 
 ## SPARQL-BT Priority (StandardBTNodes Plugin)
 
-**Implementation:** (Link)[https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/StandardBTNodes/src/main/java/de/dfki/asr/ajan/pluginsystem/standardbtnodes/extensions/Priority.java]
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/StandardBTNodes/src/main/java/de/dfki/asr/ajan/pluginsystem/standardbtnodes/extensions/Priority.java
 
 **States:** SUCCEEDED || RUNNING || FAILED depending on child state.
 
@@ -253,7 +253,11 @@ _:PriorityX # Instance URI
 
 ## SPARQL-BT Parallel (StandardBTNodes Plugin)
 
-Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#parallel
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/StandardBTNodes/src/main/java/de/dfki/asr/ajan/pluginsystem/standardbtnodes/extensions/Parallel.java
+
+**States:** SUCCEEDED || RUNNING || FAILED depending on child state.
+
+**Description:** Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#parallel (Sequence Policy)
 
 ### Properties
 
@@ -264,10 +268,7 @@ Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Beha
 | Class (rdfs:subClassOf)   | Composite Node (bt:Composite) |
 | Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
 | Join Status (bt:join)     | \<boolean\> (\"true\"^^xsd:boolean) |
-| Prioity (bt:policy)       | URL (bt:PriorityPolicy or bt:SequencePolicy) |
 | Children (bt:hasChildren) | List of SBT-Nodes (bt:Task) |
-
-**States:** SUCCEEDED || RUNNING || FAILED depending on child state.
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
@@ -281,7 +282,47 @@ _:PriorityX # Instance URI
 	a bt:Parallel;
 	rdfs:label "some parallel"^^xsd:string ;
 	bt:join "true"^^xsd:boolean;
-	bt:policy bt:PriorityPolicy ;
+	bt:hasChildren (
+		# all executable child nodes
+		_:SomeNode1
+		_:SomeNode2
+		_:SomeNode3
+		)
+	] .
+```
+<hr>
+
+## SPARQL-BT PrioParallel (StandardBTNodes Plugin)
+
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/StandardBTNodes/src/main/java/de/dfki/asr/ajan/pluginsystem/standardbtnodes/extensions/PrioParallel.java
+
+**States:** SUCCEEDED || RUNNING || FAILED depending on child state.
+
+**Description:** Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#parallel (Selector Policy)
+
+### Properties
+
+| Property (RDF)            | Value (RDF) |
+|---------------------------|-------------|
+| Namespace (@prefix bt:)   | URL (<http://www.ajan.de/behavior/bt-ns#>) |
+| Type (rdf:type)           | Parallel Node (bt:Parallel) |
+| Class (rdfs:subClassOf)   | Composite Node (bt:Composite) |
+| Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
+| Join Status (bt:join)     | \<boolean\> (\"true\"^^xsd:boolean) |
+| Children (bt:hasChildren) | List of SBT-Nodes (bt:Task) |
+
+### Example in [Turtle/RDF] (comments strat with: #)
+
+```rdf
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bt: <http://www.ajan.de/behavior/bt-ns#> .
+
+_:PrioParallelX # Instance URI
+	a bt:PrioParallel;
+	rdfs:label "some parallel"^^xsd:string ;
+	bt:join "true"^^xsd:boolean;
 	bt:hasChildren (
 		# all executable child nodes
 		_:SomeNode1
@@ -295,7 +336,11 @@ _:PriorityX # Instance URI
 
 ## SPARQL-BT Until Fail (StandardBTNodes Plugin)
 
-Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#decorator
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/StandardBTNodes/src/main/java/de/dfki/asr/ajan/pluginsystem/standardbtnodes/extensions/UntilFail.java
+
+**States:** RUNNING || FAILED depending on child state.
+
+**Description:** Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#decorator
 
 ### Properties
 
@@ -306,8 +351,6 @@ Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Beha
 | Class (rdfs:subClassOf)   | Decorator Node (bt:Decorator) |
 | Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
 | Child (bt:hasChild)       | SBT-Node to execute (bt:Task) |
-
-**States:** RUNNING || FAILED depending on child state.
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
@@ -326,7 +369,11 @@ _:UntilFailX # Instance URI
 
 ## SPARQL-BT Until Success (StandardBTNodes Plugin)
 
-Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#decorator
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/StandardBTNodes/src/main/java/de/dfki/asr/ajan/pluginsystem/standardbtnodes/extensions/UntilSuccess.java
+
+**States:** SUCCEEDED || RUNNING depending on child state.
+
+**Description:** Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#decorator
 
 ### Properties
 
@@ -337,8 +384,6 @@ Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Beha
 | Class (rdfs:subClassOf)   | Decorator Node (bt:Decorator) |
 | Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
 | Child (bt:hasChild)       | SBT-Node to execute (bt:Task) |
-
-**States:** SUCCEEDED || RUNNING depending on child state.
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
@@ -357,7 +402,11 @@ _:UntilSuccessX # Instance URI
 
 ## SPARQL-BT Invert (StandardBTNodes Plugin)
 
-Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#decorator
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/StandardBTNodes/src/main/java/de/dfki/asr/ajan/pluginsystem/standardbtnodes/extensions/Inverter.java
+
+**States:** SUCCEEDED || RUNNING || FAILED depending on child state.
+
+**Description:** Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#decorator
 
 ### Properties
 
@@ -368,8 +417,6 @@ Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Beha
 | Class (rdfs:subClassOf)   | Decorator Node (bt:Decorator) |
 | Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
 | Child (bt:hasChild)       | SBT-Node to execute (bt:Task) |
-
-**States:** SUCCEEDED || RUNNING || FAILED depending on child state.
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
@@ -388,7 +435,11 @@ _:InvertX # Instance URI
 
 ## SPARQL-BT Random (StandardBTNodes Plugin)
 
-Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#decorator
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/StandardBTNodes/src/main/java/de/dfki/asr/ajan/pluginsystem/standardbtnodes/extensions/Randomer.java
+
+**States:** SUCCEEDED || RUNNING || FAILED will be randomly chosen.
+
+**Description:** Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#decorator
 
 ### Properties
 
@@ -399,8 +450,6 @@ Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Beha
 | Class (rdfs:subClassOf)   | Decorator Node (bt:Decorator) |
 | Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
 | Child (bt:hasChild)       | SBT-Node to execute (bt:Task) |
-
-**States:** SUCCEEDED || RUNNING || FAILED will be randomly chosen.
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
@@ -419,7 +468,11 @@ _:RandomX # Instance URI
 
 ## SPARQL-BT IsFailing (StandardBTNodes Plugin)
 
-Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#decorator
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/StandardBTNodes/src/main/java/de/dfki/asr/ajan/pluginsystem/standardbtnodes/extensions/IsFailing.java
+
+**States:** RUNNING || FAILED depending on child state.
+
+**Description:** Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#decorator
 
 ### Properties
 
@@ -430,8 +483,6 @@ Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Beha
 | Class (rdfs:subClassOf)   | Decorator Node (bt:Decorator) |
 | Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
 | Child (bt:hasChild)       | SBT-Node to execute (bt:Task) |
-
-**States:** RUNNING || FAILED depending on child state.
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
@@ -450,7 +501,11 @@ _:FailX # Instance URI
 
 ## SPARQL-BT IsSucceeding (StandardBTNodes Plugin)
 
-Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#decorator
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/StandardBTNodes/src/main/java/de/dfki/asr/ajan/pluginsystem/standardbtnodes/extensions/IsSucceeding.java
+
+**States:** SUCCEEDED || RUNNING depending on child state.
+
+**Description:** Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#decorator
 
 ### Properties
 
@@ -461,8 +516,6 @@ Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Beha
 | Class (rdfs:subClassOf)   | Decorator Node (bt:Decorator) |
 | Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
 | Child (bt:hasChild)       | SBT-Node to execute (bt:Task) |
-
-**States:** SUCCEEDED || RUNNING depending on child state.
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
