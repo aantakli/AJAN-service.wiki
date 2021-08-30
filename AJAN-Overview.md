@@ -3,7 +3,7 @@ For the individual control of the simulated workers or pedestrians, AJAN agents 
 
 ## AJAN Architecture
 
-<img width="500" alt="AJAN_Architecture" src="uploads/1a4c31386cc7906c92322f85d641ac0f/AJAN_Architecture.png">
+![](https://github.com/aantakli/AJAN-service/blob/master/images/AJAN_Architecture.png)
 
 Fig. [AJAN_Architecture] shows an overview of the AJAN architecture. AJAN consists of several independent Web services: The Execution Service (yellow); a plug-in system (orange); the agents domain (blue) with accessible resources (green); a Triple Store (red); and a graphical editor (violet). 
 
@@ -17,7 +17,7 @@ Fig. [AJAN_Architecture] shows an overview of the AJAN architecture. AJAN consis
 
 ## AJAN Agent Model
 
-<img width="500" alt="AJAN_Model" src="uploads/921c6b532199440d76784d2f858acf15/Agent_Model.png">
+![](https://github.com/aantakli/AJAN-service/blob/master/images/Agent_Model.png)
 
 An AJAN agent (see Figure) has one or more behaviors, each executed in a single thread and consisting of a SPARQL-BT (see chapter `#3 SPARQL Behavior Tree`) and a corresponding execution knowledge (EK) or working triple data base (TDB), which stores internal behavior knowledge (e.g. procedural variables) in memory as RDF for a faster access; one agent specific RDF based knowledge base (KB), storing internal agent knowledge (e.g. the agent status) in an external RDF triple-store, which can be accessed by all agent (not like EKs, where only the corresponding agent behavior has access to); one or more events, each holding RDF data in the form of named graphs; and one or more HTTP endpoints. These endpoints are the agent's interfaces to its LD-domain and forward incoming RDF messages as events. 
 Behaviors can be linked to these events. If an event occurs, the behaviors linked to it are executed. While executing a SPARQL-BT, it can access special incoming event data by querying its named graph. Each Behavior can also create events to trigger other behaviors. There are two types of events: normal events, that only execute a linked SBT, but do not send its status back to the event creator; and semantic goals that specify input parameters and a postcondition using a SPARQL-ASK query. In case of a goal event, after the execution of the linked SBT, its status is returned to the goal creator, whereupon the postcondition is evaluated. By the introduction of semantic goals, the AJAN agent model follows the BDI[[4]] paradigm in which an agent has beside of a plan library, intentions and beliefs also goals or desires.
