@@ -116,7 +116,7 @@ Below is an endpoint description for the following HTTP endpoint `http://localho
 
 ## Agent Event
 
-An agent event is an event that executes a behavior associated with it. Such an event can be created either by the previously described endpoints or by a behavior itself. Such an event contains RDF information as a default or named graph that an executed behavior can use for decision making. If an agent receives information via an endpoint RDF, a new event is created that contains exactly this information. The same applies to events created in Behavior, see chapter `#7 SPARQL BT Events`.
+An agent event is an event that executes a behavior associated with it. Such an event can be created either by the previously described endpoints or by a behavior itself. Such an event contains RDF information as a default or named graph that an executed behavior can use for decision making. If an agent receives information via an endpoint RDF, a new event is created that contains exactly this information. The same applies to events created in Behavior, see chapter [7 SPARQL BT Events](https://github.com/aantakli/AJAN-service/wiki/7-SPARQL-BT-Events).
 
 There are two main types of events: typical events; and so-called goals, which have preconditions and postconditions and if such an event was created by a behavior, this behavior waits until the event was processed by another behavior.
 
