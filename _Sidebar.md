@@ -4,7 +4,7 @@
 * [SPARQL BT](https://github.com/aantakli/AJAN-service/wiki/2-SPARQL-Behavior-Tree)
   * [Queries](https://github.com/aantakli/AJAN-service/wiki/3-SPARQL-BT-Queries)
   * [Branch Nodes](https://github.com/aantakli/AJAN-service/wiki/5-SPARQL-BT-Branch-Nodes)
-  * [Leaf Nodes](https://github.com/aantakli/AJAN-service/wiki/6-SPARQL-BT-Leaf-Nodes)
+  * [Leaf Nodes](https://github.com/aantakli/AJAN-service/wiki/SPARQL-BT-Leaf-Nodes)
     * [Events](https://github.com/aantakli/AJAN-service/wiki/SPARQL-BT-Events)
     * [MOSIM Nodes](https://github.com/aantakli/AJAN-service/wiki/MOSIM-Nodes)
 * [AJAN Actions](https://github.com/aantakli/AJAN-service/wiki/AJAN-Actions)
