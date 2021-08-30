@@ -73,7 +73,11 @@ _:ExecutorX # Instance URI
 
 ## SPARQL-BT Repeater
 
-*The SBT repeater decorator node can have only one child node. This child node is executed several times per repeater call, depending on the agent knowledge. The definition of the iterations is done by a SPARQL 1.1 SELECT query. The complete SPARQL 1.1 language space with regard to SELECT operations can be used for this purpose. A specified SPARQL 1.1 variable (?intValue) is used to bind a positive integer value, defined by the WHERE clause of the query, that represents the number of rounds, starting with 0. If multiple values are bound to this variable, one is selected randomly. A SBT Repeater node returns three states after execution: SUCCEEDED, if all iterations are executed; FAILED if a malformed iteration number is defined; and RUNNING while the decorator is running.*
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/behaviour/src/main/java/de/dfki/asr/ajan/behaviour/nodes/branch/Repeater.java
+
+**States:** SUCCEEDED || RUNNING || FAILED depending on child state.
+
+**Description:** *The SBT repeater decorator node can have only one child node. This child node is executed several times per repeater call, depending on the agent knowledge. The definition of the iterations is done by a SPARQL 1.1 SELECT query. The complete SPARQL 1.1 language space with regard to SELECT operations can be used for this purpose. A specified SPARQL 1.1 variable (?intValue) is used to bind a positive integer value, defined by the WHERE clause of the query, that represents the number of rounds, starting with 0. If multiple values are bound to this variable, one is selected randomly. A SBT Repeater node returns three states after execution: SUCCEEDED, if all iterations are executed; FAILED if a malformed iteration number is defined; and RUNNING while the decorator is running.*
 
 ### Properties
 
@@ -85,8 +89,6 @@ _:ExecutorX # Instance URI
 | Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
 | Times (bt:setTimes)       | \<int\> (\"123\"^^xsd:integer) or URL (bt:IntValue) |
 | Child (bt:hasChild)       | SBT-Node to execute (bt:Task) |
-
-**States:** SUCCEEDED || RUNNING || FAILED depending on child state.
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
@@ -123,7 +125,11 @@ _:RepeaterX # Instance URI
 
 ## SPARQL-BT Load Behavior
 
-*A SBT Load Behavior node is a SBT branch node that loads and executes RDF defined SBTs. It returns two states after execution: SUCCEEDED and FAILED. The parameter bt:resetBehavior is used to decide whether the defined SBT is reloaded with each execution of this Load Behavior  node. This node type can be used to execute predefined SBTs but also SBTs generated dynamically by the agent itself (e.g. by a planner). Thereby, it performs one SPARQL 1.1 Construct query on a defined RDF dataset, to get the URI of the SBT (from http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://www.ajan.de/behavior/bt-ns#BehaviorTree) to be loaded. In the constructed graph, the desired URI MUST be marked with the predicate http://www.ajan.de/ajan-ns#bt. The dataset can be a default graph or a named graph and is represented by its SPARQL endpoint URI. To define a SPARQL Construct query, the complete language space of the SPARQL 1.1 language with regard to Construct operations can be used.*
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/behaviour/src/main/java/de/dfki/asr/ajan/behaviour/nodes/branch/LoadBehavior.java
+
+**States:** SUCCEEDED || FAILED depending on the loaded and executed child state
+
+**Description:** *A SBT Load Behavior node is a SBT branch node that loads and executes RDF defined SBTs. It returns two states after execution: SUCCEEDED and FAILED. The parameter bt:resetBehavior is used to decide whether the defined SBT is reloaded with each execution of this Load Behavior  node. This node type can be used to execute predefined SBTs but also SBTs generated dynamically by the agent itself (e.g. by a planner). Thereby, it performs one SPARQL 1.1 Construct query on a defined RDF dataset, to get the URI of the SBT (from http://www.w3.org/1999/02/22-rdf-syntax-ns#type http://www.ajan.de/behavior/bt-ns#BehaviorTree) to be loaded. In the constructed graph, the desired URI MUST be marked with the predicate http://www.ajan.de/ajan-ns#bt. The dataset can be a default graph or a named graph and is represented by its SPARQL endpoint URI. To define a SPARQL Construct query, the complete language space of the SPARQL 1.1 language with regard to Construct operations can be used.*
 
 ### Properties
 
@@ -135,8 +141,6 @@ _:RepeaterX # Instance URI
 | Label (rdfs:label)       | \<string\> (\"some label\"^^xsd:string) |
 | Reset (bt:resetBehavior) | boolean (true or false) |
 | Query (bt:behaviorUri)   | Construct query (bt:ConstructQuery) |
-
-**States:** SUCCEEDED || FAILED depending on the loaded and executed child state
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
@@ -173,7 +177,11 @@ _:RepeaterX # Instance URI
 
 ## SPARQL-BT Sequence (StandardBTNodes Plugin)
 
-Please visit for an node description: [https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#sequence]
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/StandardBTNodes/src/main/java/de/dfki/asr/ajan/pluginsystem/standardbtnodes/extensions/Sequence.java
+
+**States:** SUCCEEDED || RUNNING || FAILED depending on child state.
+
+**Description:** Please visit for an node description: [https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#sequence]
 
 ### Properties
 
@@ -184,8 +192,6 @@ Please visit for an node description: [https://github.com/libgdx/gdx-ai/wiki/Beh
 | Class (rdfs:subClassOf)   | Composite Node (bt:Composite) |
 | Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
 | Children (bt:hasChildren) | List of SBT-Nodes (bt:Task) |
-
-**States:** SUCCEEDED || RUNNING || FAILED depending on child state.
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
@@ -209,7 +215,11 @@ _:SequenceX # Instance URI
 
 ## SPARQL-BT Priority (StandardBTNodes Plugin)
 
-Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#selector
+**Implementation:** (Link)[https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/StandardBTNodes/src/main/java/de/dfki/asr/ajan/pluginsystem/standardbtnodes/extensions/Priority.java]
+
+**States:** SUCCEEDED || RUNNING || FAILED depending on child state.
+
+**Description:** Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#selector
 
 ### Properties
 
@@ -220,8 +230,6 @@ Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Beha
 | Class (rdfs:subClassOf)   | Composite Node (bt:Composite) |
 | Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
 | Children (bt:hasChildren) | List of SBT-Nodes (bt:Task) |
-
-**States:** SUCCEEDED || RUNNING || FAILED depending on child state.
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
