@@ -48,8 +48,6 @@
 	] .
 ```
 
-<hr>
-
 #### Result Example in [TriG/RDF] (Graph will be stored as displayed into the instantiated event)
 
 ```rdf
@@ -61,6 +59,8 @@
 }
 
 ```
+
+<hr>
 
 ## SPARQL-BT Goal Producer
 
