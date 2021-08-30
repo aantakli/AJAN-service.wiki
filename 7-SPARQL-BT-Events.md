@@ -2,7 +2,7 @@
 
 *A SBT Event Producer leaf node creates predefined events with RDF content. To create such content (bt:content) a SPARQL 1.1 CONSTRUCT query is used. The resulting graph is stored in the instantiated event. The complete SPARQL 1.1 language space with regard to CONSTRUCT operations can be used for this purpose. A SBT Event Producer node returns two states after execution: SUCCEEDED, if the specified event type is present and the query is valid; and FAILED, if the specified event type is not present or the query is invalid.*
 
-### Event Producer Properties
+### Properties
 
 | Property (RDF)           | Value (RDF) |
 |--------------------------|-------------|
@@ -64,7 +64,7 @@
 
 *A SBT Goal Producer leaf node initiates a predefined event goal (with the keyword `ajan:goal`) with RDF content. To create such content a SPARQL 1.1 SELECT query is used. The resulting binding set have to match (with names and data types) to the defined variableset in the goal definition (see AJAN Goal chapter in [Agent Template](https://github.com/aantakli/AJAN-service/wiki/2-AJAN-Agent-Template)). The complete SPARQL 1.1 language space with regard to SELECT operations can be used for this purpose. A SBT Goal Producer node returns three states after execution: RUNNING, if the specified goal type is present, the query result is valid in regard to the goal specification and the triggered SBT is in RUNNING state; SUCCEEDED, if the triggered and already finished SBT produced a agent state which fits to the goal postcondition definition; and FAILED, if the specified goal type is not present or the query result is invalid in regard to the goal specification or the triggered and already finished SBT produced a agent state which doesn't fit to the goal postcondition definition.*
 
-### Goal Producer Properties
+### Properties
 
 | Property (RDF)           | Value (RDF) |
 |--------------------------|-------------|
@@ -77,7 +77,7 @@
 
 **States:** SUCCEEDED || RUNNING || FAILED
 
-### Bindings Properties
+### Properties
 
 Bindings are a set of bound variables with a given data type. Which variables must be bound is defined in the selected (`ajan:goal`) AJAN Goal definition. With a SPARQL SELECT query, the BindingSet defined in it must therefore match to the variable names and data types of that AJAN Goal definition. The resulting AJAN Goal event content is a named graph (graph name is the URI of the instantiated AJAN Goal), with statements consisting of the goal variable name (`sp:varName`) and the corresponding value (`rdf:value`). 
 
@@ -144,6 +144,8 @@ PREFIX agents: <http://localhost:8090/rdf4j/repositories/agents#>
 ## SPARQL-BT Handle Event
 
 *A SBT Event Handler leaf node has access to incoming RDF based event information of the SBT in which the Event Handler is executed. To query such information a SPARQL 1.1 CONSTRUCT query is used. The complete SPARQL 1.1 language space with regard to CONSTRUCT operations can be used for this purpose. To read out information from a specific event, the predicate IRI `bt:event` points to that event (see agent template definition). A SBT Event Handler node returns two states after execution: SUCCEEDED, if the CONSTRUCT query created a RDF graph with at least one statement; and FAILED, if the CONSTRUCT query created an empty RDF graph. The resulting RDF graph is then stored in the specified knowledge base. To store the resulting RDF graph as a Named Graph, two reserved predicates can be used in the resulting Construct Graph: `ajan:rdfContext` and `ajan:rdfUUIDContext` (see [Queries](https://github.com/aantakli/AJAN-service/wiki/4-SPARQL-BT-Queries)).*
+
+### Properties
 
 | Property (RDF)               | Value (RDF) |
 |------------------------------|-------------|
