@@ -115,7 +115,7 @@ _:WriteX # Instance URI
 	a bt:Write ;
 	rdfs:label "some Write"^^xsd:string ;
 	bt:query [
-		a bt:UpdateQuery ;
+		a bt:ConstructQuery ;
 		bt:originBase ajan:AgentKnowledge ;
 		bt:targetBase <http://localhost:8090/rdf4j/repositories/dummy_knowledge> ;
 		bt:sparql """
@@ -151,7 +151,17 @@ _:WriteX # Instance URI
 
 _:EvaluateX # Instance URI
 	a bt:Evaluate ;
-	rdfs:label "some Breakpoint"^^xsd:string .
+	rdfs:label "some Evaluate Node"^^xsd:string ;
+	bt:initialKnowledge [
+		a bt:ConstructQuery ;
+		bt:originBase ajan:AgentKnowledge ;
+		bt:targetBase <http://localhost:8090/rdf4j/repositories/dummy_knowledge> ;
+		bt:sparql """
+			CONSTRUCT { ?s ?p ?o . }
+			WHERE { ?s ?p ?o . }"""^^xsd:string ;
+	] ;
+	bt:context <http://some/context/uri> .
+	bt:targetBase <http://localhost:8090/rdf4j/repositories/dummy_knowledge> .
 ```
 
 <hr>
