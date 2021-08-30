@@ -128,7 +128,7 @@ _:WriteX # Instance URI
 
 ## SPARQL-BT Breakpoint
 
-*This leaf node represents a breakpoint. With this the execution can be stopped at a defined point in the SPARQL-BT. If this is the case, AJAN listens for the HTTP parameter debug on the endpoint of the BT with executed breakpoint. If the parameter 'debug' is set with 'resume' the execution of the said SPARQL-BT is continued. If the parameter 'debug' is set with 'step', the next node in the BT is executed.*
+*This leaf node represents a breakpoint. With this the execution can be stopped at a defined point in the SPARQL-BT. If this is the case, AJAN listens for the HTTP parameter 'debug' on the endpoint of the BT with executed breakpoint. If the parameter 'debug' is set with 'resume' the execution of the said SPARQL-BT is continued. If the parameter 'debug' is set with 'step', the only next node in the execution order in the BT is executed.*
 
 Debug Step example endpoint: http://localhost:8090/rdf4j/repositories/agents#TestAgent/behaviors/TestBehavior?debug=step
 Debug Resume example endpoint: http://localhost:8090/rdf4j/repositories/agents#TestAgent/behaviors/TestBehavior?debug=resume
