@@ -241,6 +241,7 @@ Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Beha
 | Type (rdf:type)           | Parallel Node (bt:Parallel) |
 | Class (rdfs:subClassOf)   | Composite Node (bt:Composite) |
 | Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
+| Join Status (bt:join)     | \<boolean\> (\"true\"^^xsd:boolean) |
 | Prioity (bt:policy)       | URL (bt:PriorityPolicy or bt:SequencePolicy) |
 | Children (bt:hasChildren) | List of SBT-Nodes (bt:Task) |
 
@@ -257,6 +258,7 @@ Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Beha
 _:PriorityX # Instance URI
 	a bt:Parallel;
 	rdfs:label "some parallel"^^xsd:string ;
+	bt:join "true"^^xsd:boolean;
 	bt:policy bt:PriorityPolicy ;
 	bt:hasChildren (
 		# all executable child nodes
