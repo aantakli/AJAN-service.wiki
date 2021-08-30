@@ -428,7 +428,7 @@ Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Beha
 | Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
 | Child (bt:hasChild)       | SBT-Node to execute (bt:Task) |
 
-**States:** {+SUCCEEDED+} || RUNNING depending on child state.
+**States:** SUCCEEDED || RUNNING depending on child state.
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
