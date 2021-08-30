@@ -1,6 +1,6 @@
 ## Short Introduction into Behavior Trees
 
-
+![](https://github.com/aantakli/AJAN-service/blob/master/images/Install_Module_Described.png)
 
 The Behavior Tree (BT) paradigm is designed to define agent behavior or its decision-making process. It is widely used in the gaming industry and in robotics. BTs are characterized by their modular and graphical properties, making them highly extendable and easy to use even by non-experts. This paradigm with loops, sequences, parallels and an implicit knowledge base is often described as a combination of decision trees with state machines. Typically, a BT is executed sequentially in a depth-first procedure, whereby the reactivity of the agent is realized. Goals are implicitly defined and their priority is specified by the hierarchical structure of the tree. The modularity and reusability of this paradigm results from the fact that the individual tree nodes only pass their status (in the order: FRESH -> RUNNING -> SUCCEEDED or FAILED or ABORTED) to parent nodes and obtain necessary information on a shared knowledge base (KB). According to Colledanchise and Ogren there are four basic node types from which a BT can be built: the root node; composite nodes like *Sequence*, *Priority* or *Parallel*; decorator nodes like *Invert* and *Repeat*; and leaf nodes like *Action* and *Condition*.
 
