@@ -1,3 +1,7 @@
+SBTs are executed via events. Such an event can be created either by agent endpoints or by a SBT itself. Such an event contains RDF information that an executed behavior can use for decision making.
+
+<hr>
+
 ## SPARQL-BT Event Producer
 
 **Implementation:** https://github.com/aantakli/AJAN-service/blob/master/behaviour/src/main/java/de/dfki/asr/ajan/behaviour/nodes/event/EventProducer.java
