@@ -14,6 +14,12 @@ All SPARQL 1.1 query types ASK, SELECT, CONSTRUCT and UPDATE are used in AJAN an
 
 ## SPARQL ASK Query
 
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/behaviour/src/main/java/de/dfki/asr/ajan/behaviour/nodes/query/BehaviorAskQuery.java
+
+**Result:** boolean
+
+###Properties###
+
 | Property (RDF)            | Value (RDF) |
 |---------------------------|-------------|
 | Namespace (@prefix bt:)   | URL (<http://www.ajan.de/behavior/bt-ns#>) |
@@ -21,8 +27,6 @@ All SPARQL 1.1 query types ASK, SELECT, CONSTRUCT and UPDATE are used in AJAN an
 | Class (rdfs:subClassOf)   | Query (bt:Query) |
 | Repository (bt:originBase)| URL (e.g. ajan:AgentKnowledge to access the agent KB) |
 | SPARQL Query (bt:sparql)  | \<Query string>" (\"ASK ...\"^^xsd:string)) |
-
-**Result:** boolean
 
 ### Example ASK Query in [Turtle/RDF]
 
@@ -46,17 +50,11 @@ _:query
 
 ## SPARQL CONSTRUCT Query
 
-| Property (RDF)            | Value (RDF) |
-|---------------------------|-------------|
-| Namespace (@prefix bt:)   | URL (<http://www.ajan.de/behavior/bt-ns#>) |
-| Type (rdf:type)           | Construct Query (bt:ConstructQuery) |
-| Class (rdfs:subClassOf)   | Query (bt:Query) |
-| Repository (bt:originBase)| URL (e.g. ajan:AgentKnowledge to access the agent KB) |
-| SPARQL Query (bt:sparql)  | \<Query string>" (\"CONSTRUCT ...\"^^xsd:string)) |
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/behaviour/src/main/java/de/dfki/asr/ajan/behaviour/nodes/query/BehaviorConstructQuery.java
 
 **Result:** RDF Graph
 
-To create Named Graphs the predicates `ajan:rdfContext` or `ajan:rdfUUIDContext` are reserved and can be used in the Construct Graph. The statements with these predicates are automatically deleted and do not appear in the generated graph. 
+**Note:** To create Named Graphs the predicates `ajan:rdfContext` or `ajan:rdfUUIDContext` are reserved and can be used in the Construct Graph. The statements with these predicates are automatically deleted and do not appear in the generated graph. 
 
 * `<S> ajan:rdfContext <O>`: <br>-> creates a named graph from the generated graph with the name `<O>`, in the form of: <br> `<O> { <O> rdf:type ajan:Context .
 <> <> <> .
@@ -64,6 +62,16 @@ To create Named Graphs the predicates `ajan:rdfContext` or `ajan:rdfUUIDContext`
 * `<S> ajan:rdfUUIDContext <O>` <br>-> creates a named graph from the generated graph with the name `<O+UUID>` where UUID is a Universally Unique Identifier, in the form of: <br> `<O+UUID> { <O> rdf:type ajan:UUIDContext .
 <> <> <> .
  }`
+
+###Properties###
+
+| Property (RDF)            | Value (RDF) |
+|---------------------------|-------------|
+| Namespace (@prefix bt:)   | URL (<http://www.ajan.de/behavior/bt-ns#>) |
+| Type (rdf:type)           | Construct Query (bt:ConstructQuery) |
+| Class (rdfs:subClassOf)   | Query (bt:Query) |
+| Repository (bt:originBase)| URL (e.g. ajan:AgentKnowledge to access the agent KB) |
+| SPARQL Query (bt:sparql)  | \<Query string>" (\"CONSTRUCT ...\"^^xsd:string)) |
 
 ### Construct Query Example in [Turtle/RDF]
 
@@ -123,6 +131,12 @@ test:Graph {
 
 ## SPARQL SELECT Query
 
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/behaviour/src/main/java/de/dfki/asr/ajan/behaviour/nodes/query/BehaviorSelectQuery.java
+
+**Result:** Table
+
+###Properties###
+
 | Property (RDF)            | Value (RDF) |
 |---------------------------|-------------|
 | Namespace (@prefix bt:)   | URL (<http://www.ajan.de/behavior/bt-ns#>) |
@@ -131,11 +145,15 @@ test:Graph {
 | Repository (bt:originBase)| URL (e.g. ajan:AgentKnowledge to access the agent KB) |
 | SPARQL Query (bt:sparql)  | \<Query string>" (\"SELECT ...\"^^xsd:string)) |
 
-**Result:** Table
-
 <hr>
 
 ## SPARQL UPDATE Query
+
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/behaviour/src/main/java/de/dfki/asr/ajan/behaviour/nodes/query/BehaviorUpdateQuery.java
+
+**Result:** updated Repository
+
+###Properties###
 
 | Property (RDF)            | Value (RDF) |
 |---------------------------|-------------|
@@ -144,8 +162,6 @@ test:Graph {
 | Class (rdfs:subClassOf)   | Query (bt:Query) |
 | Repository (bt:originBase)| URL (e.g. ajan:AgentKnowledge to access the agent KB) |
 | SPARQL Query (bt:sparql)  | \<Query string>" (\"INSERT ...\"^^xsd:string)) |
-
-**Result:** boolean
 
 [1]: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees
 [2]: https://www.w3.org/TR/sparql11-query/
