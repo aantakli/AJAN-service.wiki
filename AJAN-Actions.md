@@ -163,7 +163,7 @@ If certain headers are to be included in an HTTP request, they are inserted in a
 	);
 ```
 
-The contents of a request for action execution or action cancellation are specified via the `http-core:body` field or via an `actn:Payload` resource. The actual content is the result of a SPARQL 1.1 CONSTRUCT query (`actn:sparql`). The defined query is applied at runtime, after a successful evaluation, to the RDF dataset created by the executed SBT Action Node.
+The contents of a request for action execution or action cancellation are specified via the `http-core:body` field or via an `actn:Payload` resource. The actual content is the result of a SPARQL 1.1 CONSTRUCT query (`actn:sparql`). The defined query is applied at runtime, after a successful evaluation (through the *Consumable* definition), to the RDF dataset created by the executed SBT Action Node.
 
 ```rdf
 	http-core:body [
