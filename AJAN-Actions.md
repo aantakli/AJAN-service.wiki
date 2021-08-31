@@ -80,14 +80,20 @@ An example could be a navigation action of an avatar in a simulation environment
 
 ### Binding
 
-The binding is only needed if the action is available as HTTP/RDF service, so it is from `rdf:type` `actn:ServiceAction`. In case of a plugin based action (`actn:PluginAction`) this field is not needed, because the way of communicating with a method or how it is executed is implemented in the corresponding plugin. In the case of a service action, the binding specification is used to define how the HTTP request is to be executed, i.e. which HTTP method and which HTTP headers are to be used, how the payload is defined and to which URL the request is to be sent. If the communication of the ServiceAction is asynchronous (`actn:Asynchronous`), not only one binding is needed for the execution (`actn:runBinding`) of the action, but another one with which a running action can be aborted (`actn:abortBinding`). 
+The binding is only needed if the action is available as HTTP/RDF service, so it is from `rdf:type` `actn:ServiceAction`. In case of a plugin based action (`actn:PluginAction`) this field is not needed, because the way of communicating with a method or how it is executed is implemented in the corresponding plugin. In the case of a service action, the binding specification is used to define how the HTTP request is to be executed, i.e. which HTTP method and which HTTP headers are to be used, how the payload is defined and to which URL the request is to be sent. If the ServiceAction communication is asynchronous (`actn:Asynchronous`), not only is a binding needed to execute the action (`actn:runBinding`), but another is needed to abort a running action (`actn:abortBinding`):
 
 ```rdf
 	actn:runBinding :RunExampleWalkAction ;
 	actn:abortBinding :AbortExampleWalkAction .
 ```
 
+The definition of a binding for execution and for aborting an action are identical, which is why only a run binding is discussed below. A binding is of type actn:Binding and because it describes an HTTP request at the end also of type http-core:Request. In general, vocabularies from the HTTP context are used to describe a binding. These include:
 
+* @prefix http-core: <http://www.w3.org/2006/http#>
+* @prefix http-headers: <http://www.w3.org/2008/http-headers#>
+* @prefix http-methods: <http://www.w3.org/2008/http-methods#>
+
+In addition to the HTTP version (`http-core:httpVersion`) to be used, the HTTP method (`http-core:mthd`, using the HTTP methods vocabulary http://www.w3.org/2008/http-methods#) and the request URI (`http-core:requestURI`) must also be specified:
 
 ```rdf
 :RunExampleWalkAction
