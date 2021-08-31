@@ -50,7 +50,7 @@ To make it possible to integrate actions into AJAN in a different form, either t
 
 <br>
 
-**Communication:** The communication predicate (actn:communication`) indicates if an action or method responds synchronously (`actn:Synchronous`) or asynchronously (`actn:Asynchronous`):
+**Communication:** The communication predicate (`actn:communication`) indicates if an action or method responds synchronously (`actn:Synchronous`) or asynchronously (`actn:Asynchronous`):
 
 ```rdf
 	actn:communication actn:Synchronous ;
