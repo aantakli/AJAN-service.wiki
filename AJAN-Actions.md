@@ -84,9 +84,9 @@ In the first case, this means that the agent can expect a final response from an
 	actn:communication actn:Asynchronous ;
 ```
 
-In the second case, the agent may have to wait for an undefined time until an action is completed and thus its result is received. If the service to be executed is an HTTP/RDF service, a Request URI is automatically added to the *Action Input*, which AJAN listens for, to which the service can send the respective result after successful or unsuccessful action execution.
+In the second case, the agent may have to wait for an undefined time until an action is completed and thus its result is received. If the service to be executed is an HTTP/RDF service, a request URI (`actn:asyncRequestURI`) is automatically added to the *Action Input*, which AJAN listens for, to which the service can send the respective result after successful or unsuccessful action execution.
 
-An example could be a navigation action of an avatar in a simulation environment. This action is subject to geometric constraints, so the duration of this action is variable and the action itself is asynchronous. Asynchronous actions can be aborted and the respective SBT action node has a RUNNING state which is not the case for synchronous actions. `actn:asyncRequestURI`
+An example could be a navigation action of an avatar in a simulation environment. This action is subject to geometric constraints, so the duration of this action is variable and the action itself is asynchronous. Asynchronous actions can be aborted and the respective SBT action node has a RUNNING state which is not the case for synchronous actions.
 
 <br>
 
