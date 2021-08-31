@@ -84,7 +84,8 @@ The binding is only needed if the action is available as HTTP/RDF service, so it
 
 ```rdf
 	actn:runBinding :RunExampleWalkAction ;
-
+```
+```rdf
 :RunExampleWalkAction
 	rdf:type actn:Binding ;
 	rdf:type http-core:Request ;
