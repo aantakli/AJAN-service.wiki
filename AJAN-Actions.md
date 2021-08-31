@@ -36,6 +36,14 @@ The general parts of an *Action Definition* are:
 
 **Type:** 
 
+```rdf
+	rdf:type actn:ServiceAction ;
+```
+
+```rdf
+	rdf:type actn:PluginAction ;
+```
+
 **Communication:** An action or method can respond synchronously (`actn:Synchronous`) or asynchronously (`actn:Asynchronous`):
 
 ```rdf
