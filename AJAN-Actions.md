@@ -93,7 +93,7 @@ The definition of a binding for execution and for aborting an action are identic
 * @prefix http-headers: <http://www.w3.org/2008/http-headers#>
 * @prefix http-methods: <http://www.w3.org/2008/http-methods#>
 
-In addition to the HTTP version (`http-core:httpVersion`) to be used, the HTTP method (`http-core:mthd`, using the HTTP methods vocabulary http://www.w3.org/2008/http-methods#) and the request URI (`http-core:requestURI`) must also be specified:
+In addition to the HTTP version (`http-core:httpVersion`) to be used, the HTTP method (`http-core:mthd`, using the HTTP methods vocabulary http://www.w3.org/2008/http-methods#) and the request URI (`http-core:requestURI`) with the xsd type `xsd:anyURI` must also be specified:
 
 ```rdf
 :RunExampleWalkAction
