@@ -56,7 +56,7 @@ To make it possible to integrate actions into AJAN in a different form, either t
 	actn:communication actn:Synchronous ;
 ```
 
-In the first case, this means that the agent can expect a response from an action immediately after it has been executed. 
+In the first case, this means that the agent can expect a final response from an action immediately after it has been executed. 
 
 ```rdf
 	actn:communication actn:Asynchronous ;
