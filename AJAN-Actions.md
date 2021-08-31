@@ -170,11 +170,11 @@ The contents of a request for action execution or action cancellation are specif
 		a actn:Payload ;
 		actn:sparql """
 			PREFIX test: <http://test/>
+			PREFIX some: <http://some/>
 			PREFIX actn: <http://www.ajan.de/actn#>
 			CONSTRUCT {
 			        ?avatar a test:Avatar .
-				?avatar test:position ?current .
-				?target a test:Position .
+				?target a some:Target.
 				?c actn:asyncRequestURI ?requestURI .
 			}
 			WHERE {
@@ -269,11 +269,11 @@ The contents of a request for action execution or action cancellation are specif
 		a actn:Payload ;
 		actn:sparql """
 			PREFIX test: <http://test/>
+			PREFIX some: <http://some/>
 			PREFIX actn: <http://www.ajan.de/actn#>
 			CONSTRUCT {
-			  ?avatar a test:Avatar .
-				?avatar test:position ?current .
-				?target a test:Position .
+			        ?avatar a test:Avatar .
+				?target a some:Target.
 				?c actn:asyncRequestURI ?requestURI .
 			}
 			WHERE {
