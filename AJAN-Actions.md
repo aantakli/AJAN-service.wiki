@@ -36,7 +36,7 @@ The general parts of an *Action Definition* are:
 
 <br>
 
-#### Type
+### Type
 
 The type (`rdf:type`) indicates how an action or method is integrated in AJAN. As mentioned earlier, there are two such types in AJAN, HTTP service based (`actn:ServiceAction`) or AJAN plugin based (`actn:PluginAction`): 
 
@@ -52,7 +52,7 @@ To make it possible to integrate actions into AJAN in a different form, either t
 
 <br>
 
-#### Communication
+### Communication
 
 The communication predicate (`actn:communication`) indicates if an action or method responds synchronously (`actn:Synchronous`) or asynchronously (`actn:Asynchronous`):
 
@@ -72,13 +72,13 @@ An example could be a navigation action of an avatar in a simulation environment
 
 <br>
 
-#### Transformation
+### Transformation
 
 
 
 <br>
 
-#### Binding
+### Binding
 
 The binding is only needed if the action is available as HTTP/RDF service, so it is from `rdf:type` `actn:ServiceAction`. In case of a plugin based action (`actn:PluginAction`) this field is not needed, because the way of communicating with a method or how it is executed is implemented in the corresponding plugin. In the case of a service action, the binding specification is used to define how the HTTP request is to be executed, i.e. which HTTP method and which HTTP headers are to be used, how the payload is defined and to which URL the request is to be sent. If the communication of the ServiceAction is asynchronous (`actn:Asynchronous`), not only one binding is needed for the execution (`actn:runBinding`) of the action, but another one with which a running action can be aborted (`actn:abortBinding`). 
 
@@ -135,7 +135,7 @@ The binding is only needed if the action is available as HTTP/RDF service, so it
 	] .
 ```
 
-#### Overall Example in [Turtle/RDF] (comments strat with: #)
+### Overall Example in [Turtle/RDF] (comments strat with: #)
 
 ```rdf
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
