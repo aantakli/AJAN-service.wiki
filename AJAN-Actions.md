@@ -80,7 +80,46 @@ An example could be a navigation action of an avatar in a simulation environment
 
 #### Binding
 
+The binding is only needed if the action is available as HTTP/RDF service, so it is from `rdf:type` `actn:ServiceAction`. In case of a plugin based action (`actn:PluginAction`) this field is not needed, because the way of communicating with a method or how it is executed is implemented in the corresponding plugin. In the case of a service action, the binding specification is used to define how the HTTP request is to be executed, i.e. which HTTP method and which HTTP headers are to be used, how the payload is defined and to which URL the request is to be sent. If the communication of the ServiceAction is asynchronous (`actn:Asynchronous`), not only one binding is needed for the execution (`actn:runBinding`) of the action, but another one with which a running action can be aborted (`actn:abortBinding`). 
 
+```rdf
+	actn:runBinding :RunExampleWalkAction ;
+
+:RunExampleWalkAction
+	rdf:type actn:Binding ;
+	rdf:type http-core:Request ;
+	http-core:httpVersion "1.1" ;
+	http-core:mthd http-methods:POST ;
+	http-core:requestURI "http://localhost:8092/walk"^^xsd:anyURI ;
+	http-core:headers ( [
+			a http-core:Header ;
+			http-core:hdrName http-headers:content-type ;
+			http-core:fieldValue "text/turtle"
+		][
+			a http-core:Header ;
+			http-core:hdrName http-headers:accept ;
+			http-core:fieldValue "text/turtle"
+		]
+	);
+	http-core:body [
+		a actn:Payload ;
+		actn:sparql """
+			PREFIX test: <http://test/>
+			PREFIX actn: <http://www.ajan.de/actn#>
+			CONSTRUCT {
+			  ?avatar a test:Avatar .
+				?avatar test:position ?current .
+				?target a test:Position .
+				?c actn:asyncRequestURI ?requestURI .
+			}
+			WHERE {
+				?avatar a test:Avatar .
+				?avatar test:position ?current .
+				?target a test:Position .
+				?c actn:asyncRequestURI ?requestURI .
+			}"""^^xsd:string ;
+	] .
+```
 
 #### Overall Example in [Turtle/RDF] (comments strat with: #)
 
@@ -89,6 +128,9 @@ An example could be a navigation action of an avatar in a simulation environment
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix dct: <http://purl.org/dc/terms/> .
+@prefix http-core: <http://www.w3.org/2006/http#> .
+@prefix http-headers: <http://www.w3.org/2008/http-headers#> .
+@prefix http-methods: <http://www.w3.org/2008/http-methods#> .
 @prefix actn: <http://www.ajan.de/actn#> .
 
 :ExampleWalkAction
