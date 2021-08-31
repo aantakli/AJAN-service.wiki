@@ -130,5 +130,70 @@ An example could be a navigation action of an avatar in a simulation environment
 	] ;
 	actn:runBinding :RunExampleWalkAction ;
 	actn:abortBinding :AbortExampleWalkAction .
+
+# Bindings ----------------------------------------
+
+:RunExampleWalkAction
+	rdf:type actn:Binding ;
+	rdf:type http-core:Request ;
+	http-core:httpVersion "1.1" ;
+	http-core:mthd http-methods:POST ;
+	http-core:requestURI "http://localhost:8092/walk"^^xsd:anyURI ;
+	http-core:headers ( [
+			a http-core:Header ;
+			http-core:hdrName http-headers:content-type ;
+			http-core:fieldValue "text/turtle"
+		][
+			a http-core:Header ;
+			http-core:hdrName http-headers:accept ;
+			http-core:fieldValue "text/turtle"
+		]
+	);
+	http-core:body [
+		a actn:Payload ;
+		actn:sparql """
+			PREFIX test: <http://test/>
+			PREFIX actn: <http://www.ajan.de/actn#>
+			CONSTRUCT {
+			  ?avatar a test:Avatar .
+				?avatar test:position ?current .
+				?target a test:Position .
+				?c actn:asyncRequestURI ?requestURI .
+			}
+			WHERE {
+				?avatar a test:Avatar .
+				?avatar test:position ?current .
+				?target a test:Position .
+				?c actn:asyncRequestURI ?requestURI .
+			}"""^^xsd:string ;
+	] .
+
+:AbortExampleWalkAction
+	rdf:type actn:Binding ;
+	rdf:type http-core:Request ;
+	http-core:httpVersion "1.1" ;
+	http-core:mthd http-methods:POST ;
+	http-core:requestURI "http://localhost:8092/walk/abort"^^xsd:anyURI ;
+	http-core:headers ( [
+			a http-core:Header ;
+			http-core:hdrName http-headers:content-type ;
+			http-core:fieldValue "text/turtle"
+		][
+			a http-core:Header ;
+			http-core:hdrName http-headers:accept ;
+			http-core:fieldValue "text/turtle"
+		]
+	);
+	http-core:body [
+		a actn:Payload ;
+		actn:sparql """
+			PREFIX test: <http://test/>
+			CONSTRUCT {
+				?avatar a test:Avatar .
+			}
+			WHERE {
+				?avatar a test:Avatar .
+			}"""^^xsd:string ;
+	] .
 ```
 
