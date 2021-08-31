@@ -7,7 +7,7 @@ The general parts of an *Action Definition* are:
 * Transformation
 * Binding
 
-### General RDF Structure of an Action Definition in [Turtle/RDF] (comments strat with: #)
+#### General RDF Structure of an Action Definition in [Turtle/RDF] (comments strat with: #)
 
 ```rdf
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -56,7 +56,7 @@ An example could be a navigation action of an avatar in a simulation environment
 
 **Binding:**
 
-### Overall Example in [Turtle/RDF] (comments strat with: #)
+#### Overall Example in [Turtle/RDF] (comments strat with: #)
 
 ```rdf
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
