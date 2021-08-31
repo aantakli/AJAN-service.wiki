@@ -72,7 +72,53 @@ An example could be a navigation action of an avatar in a simulation environment
 
 ### Transformation
 
-
+```rdf
+	actn:variables (
+		[ a actn:ActionVariable;
+			sp:varName "avatar" ]
+		[ a actn:ActionVariable;
+			sp:varName "current" ]
+		[ a actn:ActionVariable;
+			sp:varName "target" ]
+	);
+```
+```rdf
+	actn:consumes [
+		a actn:Consumable ;
+		actn:sparql """
+			PREFIX test: <http://test/>
+			PREFIX actn: <http://www.ajan.de/actn#>
+			ASK
+			WHERE {
+				?avatar a test:Avatar .
+				?avatar test:position ?current .
+				?current a test:Position .
+				?target a test:Position .
+				?c actn:asyncRequestURI ?requestURI .
+		}"""^^xsd:string ;
+	] ;
+```
+```rdf
+	actn:produces [
+		a actn:Producible ;
+		actn:sparql """
+			PREFIX test: <http://test/>
+			PREFIX actn: <http://www.ajan.de/actn#>
+			PREFIX dct: <http://purl.org/dc/terms/>
+			ASK
+			WHERE {
+				?avatar test:position ?target .
+				FILTER NOT EXISTS {
+					?avatar test:position ?current .
+					FILTER (?target != ?current)
+				}
+				OPTIONAL {
+					?response rdf:type actn:FAULT .
+					?response dct:description ?message .
+				}
+		}"""^^xsd:string ;
+	] ;
+```
 
 <br>
 
