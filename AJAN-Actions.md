@@ -131,6 +131,7 @@ An example could be a navigation action of an avatar in a simulation environment
 	actn:runBinding :RunExampleWalkAction ;
 	actn:abortBinding :AbortExampleWalkAction .
 
+
 # Bindings ----------------------------------------
 
 :RunExampleWalkAction
