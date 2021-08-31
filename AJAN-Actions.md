@@ -34,6 +34,8 @@ The general parts of an *Action Definition* are:
 	actn:abortBinding :AbortExampleWalkAction .
 ```
 
+<br>
+
 **Type:** 
 
 ```rdf
@@ -43,6 +45,8 @@ The general parts of an *Action Definition* are:
 ```rdf
 	rdf:type actn:PluginAction ;
 ```
+
+<br>
 
 **Communication:** An action or method can respond synchronously (`actn:Synchronous`) or asynchronously (`actn:Asynchronous`):
 
@@ -60,7 +64,11 @@ In the second case, the agent may have to wait for an undefined time until an ac
 
 An example could be a navigation action of an avatar in a simulation environment. This action is subject to geometric constraints, so the duration of this action is variable and the action itself is asynchronous. Asynchronous actions can be aborted and the respective SBT action node has a RUNNING state which is not the case for synchronous actions.
 
+<br>
+
 **Transformation:** 
+
+<br>
 
 **Binding:**
 
