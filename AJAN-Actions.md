@@ -92,16 +92,10 @@ An example could be a navigation action of an avatar in a simulation environment
 
 ### Transformation
 
-```rdf
-	actn:variables (
-		[ a actn:ActionVariable;
-			sp:varName "avatar" ]
-		[ a actn:ActionVariable;
-			sp:varName "current" ]
-		[ a actn:ActionVariable;
-			sp:varName "target" ]
-	);
-```
+To describe how an action changes the agent domain and which input parameters are required by the action and what the agent can expect for an action output, an *Action Definition* includes a so-called transformation part. This consists of three parts:
+
+* **Consumable:** A *Consumable* (`actn:Consumable`) is a SPARQL 1.1 ASK query that specifies which input parameters an action service expects to be executed. In addition to the input parameters, preconditions can also be defined in the query. The Consumable is not only used to describe the expected parameters, the corresponding ASK query (`actn:sparql`) is also applied to the *Action Input* to check if the required data is actually available before the action is executed. If the evaluation fails, the result of the ASK Query is 'false', the corresponding SBT Action Node returns FAILED as status. If the action is asynchronous, a request URI is expected in the *Consumable*. In this case, however, this is automatically added to the *Action Input* by AJAN.
+
 ```rdf
 	actn:consumes [
 		a actn:Consumable ;
@@ -118,6 +112,8 @@ An example could be a navigation action of an avatar in a simulation environment
 		}"""^^xsd:string ;
 	] ;
 ```
+
+
 ```rdf
 	actn:produces [
 		a actn:Producible ;
@@ -138,6 +134,18 @@ An example could be a navigation action of an avatar in a simulation environment
 				}
 		}"""^^xsd:string ;
 	] ;
+```
+
+
+```rdf
+	actn:variables (
+		[ a actn:ActionVariable;
+			sp:varName "avatar" ]
+		[ a actn:ActionVariable;
+			sp:varName "current" ]
+		[ a actn:ActionVariable;
+			sp:varName "target" ]
+	);
 ```
 
 <br>
