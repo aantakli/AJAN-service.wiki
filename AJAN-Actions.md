@@ -84,9 +84,9 @@ In the first case, this means that the agent can expect a final response from an
 	actn:communication actn:Asynchronous ;
 ```
 
-In the second case, the agent may have to wait for an undefined time until an action is completed and thus its result is received. 
+In the second case, the agent may have to wait for an undefined time until an action is completed and thus its result is received. If the service to be executed is an HTTP/RDF service, a Request URI is automatically added to the *Action Input*, which AJAN listens for, to which the service can send the respective result after successful or unsuccessful action execution.
 
-An example could be a navigation action of an avatar in a simulation environment. This action is subject to geometric constraints, so the duration of this action is variable and the action itself is asynchronous. Asynchronous actions can be aborted and the respective SBT action node has a RUNNING state which is not the case for synchronous actions.
+An example could be a navigation action of an avatar in a simulation environment. This action is subject to geometric constraints, so the duration of this action is variable and the action itself is asynchronous. Asynchronous actions can be aborted and the respective SBT action node has a RUNNING state which is not the case for synchronous actions. `actn:asyncRequestURI`
 
 <br>
 
@@ -183,7 +183,7 @@ If certain headers are to be included in an HTTP request, they are inserted in a
 	);
 ```
 
-The contents of a request for action execution or action cancellation are specified via the `http-core:body` field or via an `actn:Payload` resource. The actual content is the result of a SPARQL 1.1 CONSTRUCT query (`actn:sparql`). The defined query is applied at runtime, after a successful evaluation (through the *Consumable* definition), to the *Action Input* (RDF dataset created by the executed SBT Action Node). If it is an asynchronous action, an endpoint is dynamically created in AJAN which is listened to in order to receive the action result. In order for the external service to be able to send information back to AJAN, a request URI is attached to the action input in the asynchronous case, which is taken into account in the *Payload* generation.
+The contents of a request for action execution or action cancellation are specified via the `http-core:body` field or via an `actn:Payload` resource. The actual content is the result of a SPARQL 1.1 CONSTRUCT query (`actn:sparql`). The defined query is applied at runtime, after a successful evaluation (through the *Consumable* definition), to the *Action Input* (RDF dataset created by the executed SBT Action Node). If it is an asynchronous action, an endpoint is dynamically created in AJAN which is listened to in order to receive the action result. In order for the external service to be able to send information back to AJAN, a request URI (`actn:asyncRequestURI`) is attached to the action input in the asynchronous case, which is taken into account in the *Payload* generation.
 
 ```rdf
 	http-core:body [
