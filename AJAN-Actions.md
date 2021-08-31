@@ -148,6 +148,10 @@ As with a *Consumable*, a *Producible* resource (`actn:Producible`) is defined u
 	);
 ```
 
+Action variables (`actn:ActionVariable`) are used in an *Action Description* to bind the same SPARQL variables used in a *Consumable* and in a *Producible*. This clearly defines which information in an *Action Input* matches which information in an *Action Result* or which describe the same instance. For example, in the above example, the variable names *avatar*, *current* and *target* are used in the *Consumable* and in the *Producable*. By listing these variable names as *Action Variable*, it is determined that the resources behind them are the same instances in both queries.
+
+This mechanism describes clearly how an action changes such an instance. AJAN takes advantage of this fact and updates or changes the respective data in the agent knowledge after successful evaluation of the *Action Result*.
+
 <br>
 
 ### Binding
