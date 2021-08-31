@@ -36,7 +36,9 @@ The general parts of an *Action Definition* are:
 
 <br>
 
-**Type:** The type (`rdf:type`) indicates how an action or method is integrated in AJAN. As mentioned earlier, there are two such types in AJAN, HTTP service based (`actn:ServiceAction`) or AJAN plugin based (`actn:PluginAction`): 
+#### Type
+
+The type (`rdf:type`) indicates how an action or method is integrated in AJAN. As mentioned earlier, there are two such types in AJAN, HTTP service based (`actn:ServiceAction`) or AJAN plugin based (`actn:PluginAction`): 
 
 ```rdf
 	rdf:type actn:ServiceAction ;
@@ -50,7 +52,9 @@ To make it possible to integrate actions into AJAN in a different form, either t
 
 <br>
 
-**Communication:** The communication predicate (`actn:communication`) indicates if an action or method responds synchronously (`actn:Synchronous`) or asynchronously (`actn:Asynchronous`):
+#### Communication
+
+The communication predicate (`actn:communication`) indicates if an action or method responds synchronously (`actn:Synchronous`) or asynchronously (`actn:Asynchronous`):
 
 ```rdf
 	actn:communication actn:Synchronous ;
@@ -68,11 +72,15 @@ An example could be a navigation action of an avatar in a simulation environment
 
 <br>
 
-**Transformation:** 
+####Transformation
+
+
 
 <br>
 
-**Binding:**
+#### Binding
+
+
 
 #### Overall Example in [Turtle/RDF] (comments strat with: #)
 
