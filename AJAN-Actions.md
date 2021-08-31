@@ -7,6 +7,8 @@ The general parts of an *Action Definition* are:
 * Transformation
 * Binding
 
+### General RDF Structure of an Action Definition in [Turtle/RDF] (comments strat with: #)
+
 ```rdf
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -15,12 +17,19 @@ The general parts of an *Action Definition* are:
 @prefix actn: <http://www.ajan.de/actn#> .
 
 :ExampleWalkAction
+	# Type -------------------------------
 	rdf:type actn:ServiceAction ;
 	rdfs:label "ExampleWalkAction";
+
+	# Communication ----------------------
 	actn:communication actn:Asynchronous ;
+
+	# Transformation ---------------------
 	actn:variables ( #... );
 	actn:consumes :ExampleConsumible ;
 	actn:produces :ExampleProducible ;
+
+	# Binding ----------------------------
 	actn:runBinding :RunExampleWalkAction ;
 	actn:abortBinding :AbortExampleWalkAction .
 ```
