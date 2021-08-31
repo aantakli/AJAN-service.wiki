@@ -84,7 +84,11 @@ The binding is only needed if the action is available as HTTP/RDF service, so it
 
 ```rdf
 	actn:runBinding :RunExampleWalkAction ;
+	actn:abortBinding :AbortExampleWalkAction .
 ```
+
+
+
 ```rdf
 :RunExampleWalkAction
 	rdf:type actn:Binding ;
@@ -92,6 +96,11 @@ The binding is only needed if the action is available as HTTP/RDF service, so it
 	http-core:httpVersion "1.1" ;
 	http-core:mthd http-methods:POST ;
 	http-core:requestURI "http://localhost:8092/walk"^^xsd:anyURI ;
+```
+
+
+
+```rdf
 	http-core:headers ( [
 			a http-core:Header ;
 			http-core:hdrName http-headers:content-type ;
@@ -102,6 +111,10 @@ The binding is only needed if the action is available as HTTP/RDF service, so it
 			http-core:fieldValue "text/turtle"
 		]
 	);
+```
+
+
+```rdf
 	http-core:body [
 		a actn:Payload ;
 		actn:sparql """
