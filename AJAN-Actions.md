@@ -9,6 +9,12 @@ The general parts of an *Action Definition* are:
 **Communication:** An action or method can respond synchronously or asynchronously. In the first case, this means that the agent can expect a response from an action immediately after it has been executed. In the second case, the agent may have to wait for an undefined time until an action is completed and thus its result is received. An example could be a navigation action of an avatar in a simulation environment. This action is subject to geometric constraints, so the duration of this action is variable and the action itself is asynchronous. Asynchronous actions can be aborted and the respective SBT action node has a RUNNING state which is not the case for synchronous actions.
 
 ```rdf
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix actn: <http://www.ajan.de/actn#> .
+
 :ExampleWalkAction
 	rdf:type actn:ServiceAction ;
 	rdfs:label "ExampleWalkAction";
@@ -24,6 +30,12 @@ The general parts of an *Action Definition* are:
 ### Overall Example in [Turtle/RDF] (comments strat with: #)
 
 ```rdf
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix actn: <http://www.ajan.de/actn#> .
+
 :ExampleWalkAction
 	rdf:type actn:ServiceAction ;
 	actn:communication actn:Asynchronous ;
