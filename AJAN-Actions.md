@@ -148,7 +148,7 @@ In addition to the HTTP version (`http-core:httpVersion`) to be used, the HTTP m
 	http-core:requestURI "http://localhost:8092/walk"^^xsd:anyURI ;
 ```
 
-
+If certain headers are to be included in an HTTP request, they are inserted in a binding definition via the `http-core:headers` list. To set headers, a header resource of type `http-core:Header` must contain the header name and associated value with the `http-core` and `http-headers` vocabularies as shown below.
 
 ```rdf
 	http-core:headers ( [
