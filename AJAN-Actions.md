@@ -191,6 +191,7 @@ The contents of a request for action execution or action cancellation are specif
 				?current a test:Position .
 				?target a test:Position .
 				?c actn:asyncRequestURI ?requestURI .
+				FILTER (?target != ?current)
 			}"""^^xsd:string ;
 	] .
 ```
@@ -291,6 +292,7 @@ The contents of a request for action execution or action cancellation are specif
 				?current a test:Position .
 				?target a test:Position .
 				?c actn:asyncRequestURI ?requestURI .
+				FILTER (?target != ?current)
 			}"""^^xsd:string ;
 	] .
 
