@@ -126,7 +126,7 @@ An example could be a navigation action of an avatar in a simulation environment
 
 ### Binding
 
-The binding is only needed if the action is available as HTTP/RDF service, so it is from `rdf:type` `actn:ServiceAction`. In case of a plugin based action (`actn:PluginAction`) this field is not needed, because the way of communicating with a method or how it is executed is implemented in the corresponding plugin. In the case of a service action, the binding specification is used to define how the HTTP request is to be executed, i.e. which HTTP method and which HTTP headers are to be used, how the payload is defined and to which URL the request is to be sent. If the ServiceAction communication is asynchronous (`actn:Asynchronous`), not only is a binding needed to execute the action (`actn:runBinding`), but another is needed to abort a running action (`actn:abortBinding`):
+The binding is only needed if the action is available as HTTP/RDF service, so it is from `rdf:type` `actn:ServiceAction`. In case of a plugin based action (`actn:PluginAction`) this field is not needed, because the way of communicating with a method or how it is executed is implemented in the corresponding plugin. In the case of a *Service Action*, the binding specification is used to define how the HTTP request is to be executed, i.e. which HTTP method and which HTTP headers are to be used, how the payload is defined and to which URL the request is to be sent. If the *Service Action* communication is asynchronous (`actn:Asynchronous`), not only is a binding needed to execute the action (`actn:runBinding`), but another is needed to abort a running action (`actn:abortBinding`):
 
 ```rdf
 	actn:runBinding :RunExampleWalkAction ;
@@ -165,7 +165,7 @@ If certain headers are to be included in an HTTP request, they are inserted in a
 	);
 ```
 
-The contents of a request for action execution or action cancellation are specified via the `http-core:body` field or via an `actn:Payload` resource. The actual content is the result of a SPARQL 1.1 CONSTRUCT query (`actn:sparql`). The defined query is applied at runtime, after a successful evaluation (through the *Consumable* definition), to the RDF dataset created by the executed SBT Action Node.
+The contents of a request for action execution or action cancellation are specified via the `http-core:body` field or via an `actn:Payload` resource. The actual content is the result of a SPARQL 1.1 CONSTRUCT query (`actn:sparql`). The defined query is applied at runtime, after a successful evaluation (through the *Consumable* definition), to the *Action Input* (RDF dataset created by the executed SBT Action Node).
 
 ```rdf
 	http-core:body [
