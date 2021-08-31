@@ -121,7 +121,7 @@ The binding is only needed if the action is available as HTTP/RDF service, so it
 			PREFIX test: <http://test/>
 			PREFIX actn: <http://www.ajan.de/actn#>
 			CONSTRUCT {
-			  ?avatar a test:Avatar .
+			        ?avatar a test:Avatar .
 				?avatar test:position ?current .
 				?target a test:Position .
 				?c actn:asyncRequestURI ?requestURI .
