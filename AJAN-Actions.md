@@ -43,9 +43,9 @@ The general parts of an *Action Definition* are:
 	actn:communication actn:Asynchronous ;
 
 	# Transformation ---------------------
-	actn:variables ( #... );
 	actn:consumes :ExampleConsumible ;
 	actn:produces :ExampleProducible ;
+	actn:variables ( #... );
 
 	# Binding ----------------------------
 	actn:runBinding :RunExampleWalkAction ;
@@ -111,7 +111,7 @@ To describe how an action changes the agent domain and which input parameters ar
 	] ;
 ```
 
-A *Consumable* (`actn:Consumable`) is a SPARQL 1.1 ASK query that specifies which input parameters an action service expects to be executed. In addition to the input parameters, preconditions can also be defined in the query. The Consumable is not only used to describe the expected parameters, the corresponding ASK query (`actn:sparql`) is also applied to the *Action Input* to check if the required data is actually available before the action is executed. If the evaluation fails, the result of the ASK Query is 'false', the corresponding SBT Action Node returns FAILED as status. If the action is asynchronous, a request URI is expected in the *Consumable*. In this case, however, this is automatically added to the *Action Input* by AJAN.
+A *Consumable* resource (`actn:Consumable`) is a SPARQL 1.1 ASK query that specifies which input parameters an action service expects to be executed. In addition to the input parameters, preconditions can also be defined in the query. The Consumable is not only used to describe the expected parameters, the corresponding ASK query (`actn:sparql`) is also applied to the *Action Input* to check if the required data is actually available before the action is executed. If the evaluation fails, the result of the ASK Query is 'false', the corresponding SBT Action Node returns FAILED as status. If the action is asynchronous, a request URI is expected in the *Consumable*. In this case, however, this is automatically added to the *Action Input* by AJAN.
 
 ```rdf
 	actn:produces [
@@ -135,6 +135,7 @@ A *Consumable* (`actn:Consumable`) is a SPARQL 1.1 ASK query that specifies whic
 	] ;
 ```
 
+As with a *Consumable*, a *Producible* resource (`actn:Producible`) is defined using a SPARQL 1.1 ASK query. In contrast, however, the input conditions or preconditions are not described with this. Instead, the service output or the action effects are described with such a query. Also this ASK query is used to evaluate an RDF dataset in AJAN. However, in this case it is the result of an executed action, the so-called *Action Result*. If the result of the *Producible* query is 'false', the corresponding SBT action node fails. 
 
 ```rdf
 	actn:variables (
