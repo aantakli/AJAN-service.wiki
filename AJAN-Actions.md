@@ -8,11 +8,20 @@ The general parts of an *Action Definition* are:
 
 **Communication:** An action or method can respond synchronously or asynchronously. In the first case, this means that the agent can expect a response from an action immediately after it has been executed. In the second case, the agent may have to wait for an undefined time until an action is completed and thus its result is received. An example could be a navigation action of an avatar in a simulation environment. This action is subject to geometric constraints, so the duration of this action is variable and the action itself is asynchronous. Asynchronous actions can be aborted and the respective SBT action node has a RUNNING state which is not the case for synchronous actions.
 
+```rdf
+:ExampleWalkAction
+	rdf:type actn:ServiceAction ;
+	rdfs:label "ExampleWalkAction";
+	dct:description "ExampleWalk Action" ;
+	actn:communication actn:Asynchronous ;
+	# ...
+```
+
 **Transformation:** 
 
 **Binding:**
 
-### Example in [Turtle/RDF] (comments strat with: #)
+### Overall Example in [Turtle/RDF] (comments strat with: #)
 
 ```rdf
 :ExampleWalkAction
