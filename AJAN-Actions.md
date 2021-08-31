@@ -1,8 +1,12 @@
+In AJAN, performing an action follows several steps. First, for an action to be context-sensitive, it must be defined in an SBT with an Action Node (see chapert chapter [SPARQL BT Leaf Nodes](https://github.com/aantakli/AJAN-service/wiki/SPARQL-BT-Leaf-Nodes)). As described, an SBT Action Node is used to read the agent knowledge at runtime and generate the input for the action, the so-called *Action Input*. However, the execution of the actual action is based on the so-called *action description*, which is referenced in the respective SBT action node and applied to the *Action Input*.
+
+In the following, the actual workflow of the execution of an action is roughly described and in the Action Description chapter, the most important aspects and how these are to be defined in AJAN are dealt with in more detail.
+
 ## Action Execution Workflow
 
-
-
 ![](https://github.com/aantakli/AJAN-service/blob/master/images/Workflow.png)
+
+
 
 ## Action Definition
 
