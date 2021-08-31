@@ -181,8 +181,8 @@ The contents of a request for action execution or action cancellation are specif
 			PREFIX some: <http://some/>
 			PREFIX actn: <http://www.ajan.de/actn#>
 			CONSTRUCT {
-			        ?avatar a test:Avatar .
-				?target a some:Target.
+			        some:Request some:avatar ?avatar .
+				some:Request some:target ?target .
 				?c actn:asyncRequestURI ?requestURI .
 			}
 			WHERE {
@@ -281,8 +281,8 @@ The contents of a request for action execution or action cancellation are specif
 			PREFIX some: <http://some/>
 			PREFIX actn: <http://www.ajan.de/actn#>
 			CONSTRUCT {
-			        ?avatar a test:Avatar .
-				?target a some:Target.
+			        some:Request some:avatar ?avatar .
+				some:Request some:target ?target .
 				?c actn:asyncRequestURI ?requestURI .
 			}
 			WHERE {
