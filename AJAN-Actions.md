@@ -188,6 +188,7 @@ The contents of a request for action execution or action cancellation are specif
 			WHERE {
 				?avatar a test:Avatar .
 				?avatar test:position ?current .
+				?current a test:Position .
 				?target a test:Position .
 				?c actn:asyncRequestURI ?requestURI .
 			}"""^^xsd:string ;
@@ -287,6 +288,7 @@ The contents of a request for action execution or action cancellation are specif
 			WHERE {
 				?avatar a test:Avatar .
 				?avatar test:position ?current .
+				?current a test:Position .
 				?target a test:Position .
 				?c actn:asyncRequestURI ?requestURI .
 			}"""^^xsd:string ;
