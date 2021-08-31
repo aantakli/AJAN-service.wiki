@@ -6,7 +6,11 @@ In the following, the actual workflow of the execution of an action is roughly d
 
 ![](https://github.com/aantakli/AJAN-service/blob/master/images/Workflow.png)
 
+1. As described in the introduction, the action execution starts with reading the agent knowledge via an SBT Action Node. Here, a SPARQL 1.1 CONSTRUCT query is used to generate the so-called action input, an RDF data set.
 
+2. The *Action Input* is then applied with the *Action Definition* linked in the SBT Action Node. The action definition describes how an action changes the agent domain and how an action is finally to be executed. Thus, the action definition is just a kind of manual to transform the domain with an internal or external service.
+
+3. In order to use the actual service to be executed, a command must be sent to it for which the mentioned *Action Input* is used. So that a service accepts this, the action input is evaluated by AJAN on the basis of the *Action Definition* (*Consumable*) before the execution.
 
 ## Action Definition
 
