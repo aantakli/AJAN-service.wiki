@@ -12,9 +12,9 @@ In the following, the actual workflow of the execution of an action is roughly d
 
 3. In order to use the actual service to be executed, a command must be sent to it for which the mentioned *Action Input* is used. So that a service accepts this, the action input is evaluated by AJAN on the basis of the *Action Definition* (*Consumable*) before the execution. This is done with a predefined SPARQL 1.1 ASK query.
 
-4. If the *Action Input* contains the required information, the payload for the action command/request is generated from it in the next step. By default, AJAN considers HTTP/RDF services. The command is therefore transmitted via HTTP as an RDF graph. However, there is also the possibility to integrate actions via so-called AJAN plugins, e.g. to use pure TCP sockets for communication. 
+4. If the *Action Input* contains the required information, the *Payload* for the action command/request is generated from it in the next step. By default, AJAN considers HTTP/RDF services. The command is therefore transmitted via HTTP as an RDF graph. In the default case, which is described in more detail later in this documentation, the *Payload* is generated via a SPARQL 1.1 CONSTRUCT query from the *Action Input*. However, there is also the possibility to integrate actions via so-called AJAN plugins, e.g. to use pure TCP sockets for communication. 
 
-5.
+5. Finally, for an HTTP/RDF action, an HTTP request is sent to the service with based on the *Action Definition* to use. If the response of the service or the result of the action must be waited for a longer time, AJAN generates a response URI on which the response is listened for.
 
 ## Action Definition
 
@@ -183,7 +183,7 @@ If certain headers are to be included in an HTTP request, they are inserted in a
 	);
 ```
 
-The contents of a request for action execution or action cancellation are specified via the `http-core:body` field or via an `actn:Payload` resource. The actual content is the result of a SPARQL 1.1 CONSTRUCT query (`actn:sparql`). The defined query is applied at runtime, after a successful evaluation (through the *Consumable* definition), to the *Action Input* (RDF dataset created by the executed SBT Action Node).
+The contents of a request for action execution or action cancellation are specified via the `http-core:body` field or via an `actn:Payload` resource. The actual content is the result of a SPARQL 1.1 CONSTRUCT query (`actn:sparql`). The defined query is applied at runtime, after a successful evaluation (through the *Consumable* definition), to the *Action Input* (RDF dataset created by the executed SBT Action Node). If it is an asynchronous action, an endpoint is dynamically created in AJAN which is listened to in order to receive the action result. In order for the external service to be able to send information back to AJAN, a request URI is attached to the action input in the asynchronous case, which is taken into account in the *Payload* generation.
 
 ```rdf
 	http-core:body [
