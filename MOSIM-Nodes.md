@@ -351,7 +351,7 @@ Basically, an **MSceneObject Description** resource from RDF type `bt-mosim:MSce
 * `rdfs:label` \<xsd:string\> (MSceneObject.Name)
 * `bt-mosim:object` \<xsd:string\> (Base64 encoded MSceneObject Representation)
 
-Optional MSceneObject.Properties:
+Optional **MSceneObject.Properties**:
 * `rdf:type` \<URI\> (Properties["type"]: http://www.dfki.de/mosim-ns + "type"-value)
 * `bt-mosim:contains` \<xsd:string\> (Properties["contains"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
 * `bt-mosim:initialLocation` \<URI\> (Properties["initialLocation"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
@@ -360,19 +360,19 @@ Optional MSceneObject.Properties:
 * `bt-mosim:hasChild` \<URI\> (Properties["hasChildren"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
 * \<URI\> \<Literal\> (Properties["RDF"]: additional RDF statements about this `http://www.dfki.de/mosim-ns#This` MSceneObject)
 
-Optional MSceneObject.Transfrom:
+Optional **MSceneObject.Transfrom**:
 * `bt-mosim:transfrom` \<BLANK\> (RDF Blank Node)
 * \<BLANK\> `rdf:type` \<URI\> (`bt-mosim:MTransform`)
 * \<BLANK\> `bt-mosim:id` \<xsd:string\> (MTransform.ID)
 * \<BLANK\> `bt-mosim:object` \<xsd:string\> (Base64 encoded MTransform Representation)
 
-Optional MSceneObject.Collider:
+Optional **MSceneObject.Collider**:
 * `bt-mosim:collider` \<BLANK\> (RDF Blank Node)
 * \<BLANK\> `rdf:type` \<URI\> (`bt-mosim:MCollider`)
 * \<BLANK\> `bt-mosim:id` \<xsd:string\> (MCollider.ID)
 * \<BLANK\> `bt-mosim:object` \<xsd:string\> (Base64 encoded MCollider Representation)
 
-Optional MSceneObject.Constraints:
+Optional **MSceneObject.Constraints**:
 * `bt-mosim:constraint` \<BLANK\> (RDF Blank Node)
 * \<BLANK\> `rdf:type` \<URI\> (`bt-mosim:MConstraint`)
 * \<BLANK\> `bt-mosim:id` \<xsd:string\> (MConstraint.ID)
