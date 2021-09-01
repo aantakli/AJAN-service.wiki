@@ -96,7 +96,7 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 
 **States:** SUCCEEDED || FAILED
 
-**Description:** *A SBT MOSIM Register Listener node registers an AJAN Thrift endpoint created with an SBT Create Callback Server node with a specified MOSIM **CoSimulator**, binding a MOSIM event type with that endpoint. For this several parameters of the node have to be set: (1) the MOSIM event type `bt-mosim:eventType` as <string>; (2) the AJAN Thrift endpoint port `bt-mosim:callback` to bind (via SPARQL 1.1 SELECT query with variable: **?port** <integer>); (3) the location `bt-mosim:host` of the **CoSimulator** to use (via SPARQL 1.1 SELECT query with variables: **?host** <string>, **?port** <integer>); and a target base `bt:targetBase` of the agent must be specified. This node fails, thus it returns FAILED, if: the used SPARQL 1.1 SELECT queries do not output tables with the requested variables and data types; if no event type has been defined; or no connection to the selected **CoSimulator** can be established. Otherwise it returns SUCCEEDED. The target base is used to store the specified information about the event and the used **CoSimulator** in the agent knowledge.*
+**Description:** *A SBT MOSIM Register Listener node registers an AJAN Thrift endpoint created with an SBT Create Callback Server node with a specified MOSIM **CoSimulator**, binding a MOSIM event type with that endpoint. For this several parameters of the node have to be set: (1) the MOSIM event type `bt-mosim:eventType` as <string>; (2) the AJAN Thrift endpoint port `bt-mosim:callback` to bind (via SPARQL 1.1 SELECT query with variable: **?port** <integer>); (3) the location `bt-mosim:host` of the **CoSimulator** to use (via SPARQL 1.1 SELECT query with variables: **?host** <string>, **?port** <integer>); and a target base `bt:targetBase` of the agent must be specified. This node fails, thus it returns FAILED, if: the used SPARQL 1.1 SELECT queries do not output tables with the requested variables and data types; if no event type has been defined; or no connection to the selected **CoSimulator** can be established. Otherwise it returns SUCCEEDED. The target base is used to store the specified information about the event and the used **CoSimulator** in the agent knowledge. An example of that stored information is presented in chapter [CoSimulator RDF](https://github.com/aantakli/AJAN-service/wiki/CoSimulator-RDF)*
 
 ### Properties
 
@@ -144,30 +144,6 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 		}"""^^xsd:string ;
 	] ;
 	bt:targetBase ajan:AgentKnowledge .
-```
-
-### SBT Node output in [Turtle/RDF] (comments strat with: #)
-
-Basically, an **CoSimulator** resource from RDF type `mosim:CoSimulator` (where `mosim:` is the @prefix of http://www.ajan.de/mosim-ns#) created by this node has the following parameters: 
-
-* `rdf:type` \<URI\> (`mosim:CoSimulator`)
-* `mosim:host` \<xsd:string\> (Result of `bt-mosim:host`)
-* `mosim:port` \<xsd:integer\> (Result of `bt-mosim:host`)
-* `mosim:eventType` \<xsd:string\> (Result of `bt-mosim:eventType`)
-* `mosim:callback` \<xsd:integer\> (Result of `bt-mosim:callback`)
-
-#### Output stored in the Target Base
-
-```rdf
-@prefix mosim: <http://www.ajan.de/mosim-ns#> .
-
-_:abce # Instance URI
-	a mosim:CoSimulator ;
-	mosim:host "http://localhost" ;
-	mosim:port 9090 ;
-	mosim:eventType "end" ;
-	mosim:callback 8093 .
-
 ```
 
 <hr>
