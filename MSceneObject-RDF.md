@@ -32,7 +32,7 @@ Optional **MSceneObject.Constraints**:
 * \<BLANK\> `mosim:id` \<xsd:string\> (MConstraint.ID)
 * \<BLANK\> `mosim:object` \<xsd:string\> (Base64 encoded MConstraint Representation)
 
-#### MSceneObject resource example stored in the Target Base
+#### MSceneObject resource example stored in the Agent Knowledge
 
 ```rdf
 @prefix mosim: <http://www.ajan.de/mosim-ns#> .
