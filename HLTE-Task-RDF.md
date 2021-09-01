@@ -1,6 +1,6 @@
 Basically, an **HLTE Task** resource (the RDF representation of a High Level Task Editor (HLTE) Task) from RDF type `mosim:Task` (where `mosim:` is the @prefix of http://www.ajan.de/mosim-ns#) has the following parameters, by using the resource URI <http://www.ajan.de/ajan-mapping-ns#Task/{$.workers.[*].tasks.[*].taskid}>: 
 
-The reference to the selected task instance in the HLTLE JSON file is: $.workers.[\*].tasks.[\*] and represented below as **task**.
+The reference to the selected task instance in the HLTLE JSON file is: `$.workers.[\*].tasks.[\*]` and represented below as **task**.
 
 * `rdf:type` \<URI\> (`mosim:Task`)
 * `mosim:taskId` \<xsd:int\> (JSON: {task.taskid})
