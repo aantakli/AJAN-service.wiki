@@ -146,7 +146,9 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 	bt:targetBase ajan:AgentKnowledge .
 ```
 
-### Output stored in the Target Base in [Turtle/RDF] (comments strat with: #)
+### SBT Node output in [Turtle/RDF] (comments strat with: #)
+
+#### Output stored in the Target Base
 
 ```rdf
 
@@ -217,19 +219,6 @@ _:abce # Instance URI
 	bt:targetBase ajan:AgentKnowledge .
 ```
 
-### Remove Data stored in the Target Base in [Turtle/RDF] (comments strat with: #)
-
-```rdf
-
-_:abce # Instance URI
-	a bt-mosim:CoSimulator ;
-	bt-mosim:host "http://localhost" ;
-	bt-mosim:port 9090 ;
-	bt-mosim:eventType "end" ;
-	bt-mosim:callback 8093 .
-
-```
-
 <hr>
 
 ## SPARQL-BT MOSIM Get Available MMUs
@@ -276,16 +265,20 @@ _:abce # Instance URI
 	bt:targetBase ajan:AgentKnowledge .
 ```
 
-### Remove Data stored in the Target Base in [Turtle/RDF] (comments strat with: #)
+### SBT Node output in [Turtle/RDF] (comments strat with: #)
+
+#### MMU Destription stored in the Target Base
 
 ```rdf
 
-_:abce # Instance URI
-	a bt-mosim:CoSimulator ;
-	bt-mosim:host "http://localhost" ;
-	bt-mosim:port 9090 ;
-	bt-mosim:eventType "end" ;
-	bt-mosim:callback 8093 .
+_:abce # MMU Description Instance URI
+	a bt-mosim:MMUDescription ;
+	bt-mosim:order 1 ;
+	bt-mosim:id "4b8e33c0-2db1-424a-96a8-ca9fdcbcb56a"^^xsd:string ;
+	bt-mosim:name "UnityLocomotionMMU"^^xsd:string ;
+	bt-mosim:motionType "Locomotion/Walk" ;
+	bt-mosim:parameter "TargetID", "TargetName" ;
+	bt-mosim:optionalParameter "ReplanningTime", "Velocity", "TransitionModeling", "Trajectory" .
 
 ```
 
