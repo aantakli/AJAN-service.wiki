@@ -1,4 +1,4 @@
-Basically, an **MMU Description** resource from RDF type `mosim:MMUDescription` (where `mosim:` is the @prefix of http://www.dfki.de/mosim-ns#) created by this node has the following parameters: 
+Basically, an **MMU Description** resource from RDF type `mosim:MMUDescription` (where `mosim:` is the @prefix of http://www.dfki.de/mosim-ns#) has the following parameters: 
 
 * `rdf:type` \<URI\> (`bt-mosim:MMUDescription`)
 * `mosim:order` \<xsd:integer\> (MMUDescription.Order)
