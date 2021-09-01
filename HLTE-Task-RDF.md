@@ -21,6 +21,24 @@ The reference to the selected task instance in the HLTLE JSON file is: `$.worker
 * `mosim:type` \<xsd:int\> (JSON: {task.tool.type})
 * `mosim:id` \<xsd:int\> (JSON: {task.tool.id})
 
+#### Task representation in JSON
+
+```json
+{
+  "taskid": 1,
+  "step": 2,
+  "operation": "Tighten Lose",
+  "part": {
+    "type": "DrillPoint" ,
+    "id": 11
+  },
+  "tool": {
+    "type": "Wrench" ,
+    "id": 12
+  },
+}
+```
+
 #### Task stored in the Agent Knowledge
 
 ```rdf
