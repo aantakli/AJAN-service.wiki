@@ -351,10 +351,12 @@ Basically, an **MSceneObject Description** resource from RDF type `bt-mosim:MSce
 
 Optional MSceneObject.Properties:
 * `rdf:type` \<URI\> (Properties["type"]: http://www.dfki.de/mosim-ns + "type"-value)
-* `bt-mosim:contains` \<xsd:string\> (Properties["contains"]: MSceneObject.ID of containing object)
+* `bt-mosim:contains` \<xsd:string\> (Properties["contains"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
 * `bt-mosim:initialLocation` \<URI\> (Properties["initialLocation"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
 * `bt-mosim:isLocatedAt` \<URI\> (Properties["isLocatedAt"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
 * `bt-mosim:finalLocation` \<URI\> (Properties["finalLocation"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
+* `bt-mosim:hasChild` \<URI\> (Properties["hasChildren"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
+* [\<URI\> \<Literal\>] (Properties["RDF"]: additional RDF statements about this `http://www.dfki.de/mosim-ns#This` MSceneObject)
 
 #### MMU Description of the UnityLocomotionMMU MMU visualized in the MOSIM Launcher
 
