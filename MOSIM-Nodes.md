@@ -269,14 +269,14 @@ _:abce # Instance URI
 
 Basically, an **MMU Description** resource created by this node has the following parameters: 
 
-* Namespace: bt-mosim: <http://www.ajan.de/behavior/mosim-ns#>
+* Namespace: `bt-mosim:` <http://www.ajan.de/behavior/mosim-ns#>
 * RDF Type: `bt-mosim:MMUDescription`
-* `bt-mosim:order` <xsd:integer>
-* `bt-mosim:id` <xsd:string>
-* `bt-mosim:name` <xsd:string>
-* `bt-mosim:motionType` <xsd:string>
-* `bt-mosim:parameter` <xsd:string>
-* `bt-mosim:optionalParameter` <xsd:string>
+* `bt-mosim:order` \<xsd:integer\>
+* `bt-mosim:id` \<xsd:string\>
+* `bt-mosim:name` \<xsd:string\>
+* `bt-mosim:motionType` \<xsd:string\>
+* `bt-mosim:parameter` \<xsd:string\>
+* `bt-mosim:optionalParameter` \<xsd:string\>
 
 #### MMU Description of the UnityLocomotionMMU MMU stored in the Target Base
 
