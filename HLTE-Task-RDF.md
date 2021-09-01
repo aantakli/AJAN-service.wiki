@@ -21,9 +21,11 @@ The reference to the selected task instance in the HLTLE JSON file is: `$.worker
 * `mosim:type` \<xsd:int\> (JSON: {task.tool.type})
 * `mosim:id` \<xsd:int\> (JSON: {task.tool.id})
 
-#### Task 2 (Tighten Loose) representation in the HLTE and as JSON
+#### Task 2 (Tighten Loose) representation in the HLTE
 
 ![](https://github.com/aantakli/AJAN-service/blob/master/images/HLTETask.png)
+
+#### Task 2 (Tighten Loose) representation as JSON
 
 ```json
 {
@@ -41,7 +43,7 @@ The reference to the selected task instance in the HLTLE JSON file is: `$.worker
 }
 ```
 
-#### Task stored in the Agent Knowledge
+#### #### Task 2 (Tighten Loose) stored in the Agent Knowledge
 
 ```rdf
 @prefix mosim: <http://www.ajan.de/mosim-ns#> .
