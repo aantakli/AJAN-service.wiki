@@ -21,7 +21,7 @@ The reference to the selected task instance in the HLTLE JSON file is: `$.worker
 * `mosim:type` \<xsd:int\> (JSON: {task.tool.type})
 * `mosim:id` \<xsd:int\> (JSON: {task.tool.id})
 
-#### Task representation in the HLTE and as JSON
+#### Task 2 (Tighten Loose) representation in the HLTE and as JSON
 
 ![](https://github.com/aantakli/AJAN-service/blob/master/images/HLTETask.png)
 
