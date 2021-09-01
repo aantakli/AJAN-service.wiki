@@ -15,10 +15,10 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 | Property (RDF)          | Value (RDF) |
 |-------------------------|-------------|
 | Namespace (@prefix bt-mosim:) | URL (<http://www.ajan.de/behavior/mosim-ns#>) |
-| Type (rdf:type)         | Condition Node (bt-mosim:CreateCallbackServer) |
+| Type (rdf:type)         | Create Callback Server Node (bt-mosim:CreateCallbackServer) |
 | Class (rdfs:subClassOf) | Leaf Node (bt:Leaf) |
 | Label (rdfs:label)      | \<string\> (\"some label\"^^xsd:string) |
-| Query (bt-mosim:callback) | SELECT Query (bt:SelectQuery) |
+| Callback (bt-mosim:callback) | SELECT Query (bt:SelectQuery) |
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
@@ -46,7 +46,7 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 
 <hr>
 
-## SPARQL-BT MOSIM Create Callback Server
+## SPARQL-BT MOSIM Delete Callback Server
 
 **Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/MOSIMPlugin/src/main/java/de/dfki/asr/ajan/pluginsystem/mosimplugin/extensions/DeleteCallbackServer.java
 
@@ -59,10 +59,10 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 | Property (RDF)          | Value (RDF) |
 |-------------------------|-------------|
 | Namespace (@prefix bt-mosim:) | URL (<http://www.ajan.de/behavior/mosim-ns#>) |
-| Type (rdf:type)         | Condition Node (bt-mosim:DeleteCallbackServer) |
+| Type (rdf:type)         | Delete Callback Server Node (bt-mosim:DeleteCallbackServer) |
 | Class (rdfs:subClassOf) | Leaf Node (bt:Leaf) |
 | Label (rdfs:label)      | \<string\> (\"some label\"^^xsd:string) |
-| Query (bt-mosim:callback) | SELECT Query (bt:SelectQuery) |
+| Callback (bt-mosim:callback) | SELECT Query (bt:SelectQuery) |
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
@@ -86,6 +86,64 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 				VALUES ?port {8093}
 		}"""^^xsd:string ;
 	] .
+```
+
+<hr>
+
+## SPARQL-BT MOSIM Register Listener
+
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/MOSIMPlugin/src/main/java/de/dfki/asr/ajan/pluginsystem/mosimplugin/extensions/RegisterListener.java
+
+**States:** SUCCEEDED || FAILED
+
+**Description:** *A SBT MOSIM Register node registers an AJAN Thrift endpoint created with an SBT Create Callback Server node with a specified MOSIM CoSimulator, binding a MOSIM event type with that endpoint. For this several parameters of the node have to be set: (1) the MOSIM event type `bt-mosim:eventType` as <string>; (2) the AJAN Thrift endpoint port `bt-mosim:callback` to bind (via SPARQL 1.1 SELECT query with variable: ?port <integer>); (3) the location `bt-mosim:host` of the CoSimulator to use (via SPARQL 1.1 SELECT query with variables: ?host <string>, ?port <integer>); and a target base `bt:targetBase` of the agent must be specified.*
+
+### Properties
+
+| Property (RDF)          | Value (RDF) |
+|-------------------------|-------------|
+| Namespace (@prefix bt-mosim:) | URL (<http://www.ajan.de/behavior/mosim-ns#>) |
+| Type (rdf:type)         | Register Listener Node (bt-mosim:RegisterListener) |
+| Class (rdfs:subClassOf) | Leaf Node (bt:Leaf) |
+| Label (rdfs:label)      | \<string\> (\"some label\"^^xsd:string) |
+| Event Type (bt-mosim:eventType) | \<string\> (\"some label\"^^xsd:string |
+| Host (bt-mosim:host) | SELECT Query (bt:SelectQuery) |
+| Callback (bt-mosim:callback) | SELECT Query (bt:SelectQuery) |
+| Target Base (bt:targetBase) | \<URI\> (\"http://...\"^^xsd:anyUri) |
+
+### Example in [Turtle/RDF] (comments strat with: #)
+
+```rdf
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bt: <http://www.ajan.de/behavior/bt-ns#> .
+@prefix ajan: <http://www.ajan.de/ajan-ns#> .
+@prefix bt-mosim: <http://www.ajan.de/behavior/mosim-ns#> .
+
+:RegisterListenerX # Instance URI
+	a bt-mosim:RegisterListener;
+	rdfs:label "RegisterListenerX"^^xsd:string ;
+	bt-mosim:eventType "end" ;
+	bt-mosim:host [
+		a bt:SelectQuery ;
+		bt:originBase ajan:AgentKnowledge ;
+		bt:sparql """
+			SELECT ?host ?port
+			WHERE {
+				VALUES (?host ?port) { ("http://localhost", 9090) }
+		}"""^^xsd:string ;
+	] ;
+	bt-mosim:callback [
+		a bt:SelectQuery ;
+		bt:originBase ajan:AgentKnowledge ;
+		bt:sparql """
+			SELECT ?port
+			WHERE {
+				VALUES ?port {8093}
+		}"""^^xsd:string ;
+	] ;
+	bt:targetBase ajan:AgentKnowledge .
 ```
 
 <hr>
