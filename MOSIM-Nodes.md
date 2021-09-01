@@ -176,7 +176,7 @@ _:abce # Instance URI
 | Property (RDF)          | Value (RDF) |
 |-------------------------|-------------|
 | Namespace (@prefix bt-mosim:) | URL (<http://www.ajan.de/behavior/mosim-ns#>) |
-| Type (rdf:type)         | Register Listener Node (bt-mosim:RegisterListener) |
+| Type (rdf:type)         | Register Listener Node (bt-mosim:UnregisterListener) |
 | Class (rdfs:subClassOf) | Leaf Node (bt:Leaf) |
 | Label (rdfs:label)      | \<string\> (\"some label\"^^xsd:string) |
 | Event Type (bt-mosim:eventType) | \<string\> (\"some label\"^^xsd:string |
@@ -234,7 +234,7 @@ _:abce # Instance URI
 | Property (RDF)          | Value (RDF) |
 |-------------------------|-------------|
 | Namespace (@prefix bt-mosim:) | URL (<http://www.ajan.de/behavior/mosim-ns#>) |
-| Type (rdf:type)         | Register Listener Node (bt-mosim:RegisterListener) |
+| Type (rdf:type)         | Register Listener Node (bt-mosim:GetAvailableMMUs) |
 | Class (rdfs:subClassOf) | Leaf Node (bt:Leaf) |
 | Label (rdfs:label)      | \<string\> (\"some label\"^^xsd:string) |
 | Host (bt-mosim:host) | SELECT Query (bt:SelectQuery); Variables: ?host ?port |
@@ -275,6 +275,86 @@ Basically, an **MMU Description** resource from RDF type `bt-mosim:MMUDescriptio
 * `bt-mosim:motionType` \<xsd:string\>
 * `bt-mosim:parameter` \<xsd:string\>
 * `bt-mosim:optionalParameter` \<xsd:string\>
+
+#### MMU Description of the UnityLocomotionMMU MMU visualized in the MOSIM Launcher
+
+![](https://github.com/aantakli/AJAN-service/blob/master/images/WalkMMU.png)
+
+#### MMU Description of the UnityLocomotionMMU MMU stored in the Target Base
+
+```rdf
+
+_:abce # MMU Description Instance URI
+	a bt-mosim:MMUDescription ;
+	bt-mosim:order 1 ;
+	bt-mosim:id "4b8e33c0-2db1-424a-96a8-ca9fdcbcb56a" ;
+	bt-mosim:name "UnityLocomotionMMU" ;
+	bt-mosim:motionType "Locomotion/Walk" ;
+	bt-mosim:parameter "TargetID", "TargetName" ;
+	bt-mosim:optionalParameter "ReplanningTime", "Velocity", "TransitionModeling", "Trajectory" .
+
+```
+
+<hr>
+
+## SPARQL-BT MOSIM Get Scene
+
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/MOSIMPlugin/src/main/java/de/dfki/asr/ajan/pluginsystem/mosimplugin/extensions/GetScene.java
+
+**States:** SUCCEEDED || FAILED
+
+**Description:** *A SBT MOSIM Get Available MMUs node This node reads available MMUs from a specified MOSIM **Register Service** (Launcher) and stores their description in the form of RDF into the agent's knowledge base (bt:targetBase). For this, the address of the MOSIM **Register Service** must be specified (via SPARQL 1.1 SELECT query with variables: **?host** <string>, **?port** <integer>), as well as the location of the read **MMU Descriptions**. If the result of said query is empty, the query itself is incorrect, or no connection can be made to the **Register Service**, this node is missing and has the status FAILED, otherwise SUCCEEDED. The structure of an **MMU Description** in AJAN is shown below using the **UnityLocomotionMMU**.*
+
+### Properties
+
+| Property (RDF)          | Value (RDF) |
+|-------------------------|-------------|
+| Namespace (@prefix bt-mosim:) | URL (<http://www.ajan.de/behavior/mosim-ns#>) |
+| Type (rdf:type)         | Register Listener Node (bt-mosim:GetScene) |
+| Class (rdfs:subClassOf) | Leaf Node (bt:Leaf) |
+| Label (rdfs:label)      | \<string\> (\"some label\"^^xsd:string) |
+| Host (bt-mosim:host) | SELECT Query (bt:SelectQuery); Variables: ?host ?port |
+| Target Base (bt:targetBase) | \<URI\> (\"http://...\"^^xsd:anyUri) |
+
+### Example in [Turtle/RDF] (comments strat with: #)
+
+```rdf
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bt: <http://www.ajan.de/behavior/bt-ns#> .
+@prefix ajan: <http://www.ajan.de/ajan-ns#> .
+@prefix bt-mosim: <http://www.ajan.de/behavior/mosim-ns#> .
+
+:GetSceneX # Instance URI
+	a bt-mosim:GetScene;
+	rdfs:label "GetSceneX"^^xsd:string ;
+	bt-mosim:host [
+		a bt:SelectQuery ;
+		bt:originBase ajan:AgentKnowledge ;
+		bt:sparql """
+			SELECT ?host ?port
+			WHERE {
+				VALUES (?host ?port) { ("http://localhost", 9090) }
+		}"""^^xsd:string ;
+	] ;
+	bt:targetBase ajan:AgentKnowledge .
+```
+
+### SBT Node output in [Turtle/RDF] (comments strat with: #)
+
+Basically, an **MSceneObject Description** resource from RDF type `bt-mosim:MSceneObject` (where `bt-mosim:` is the @prefix of http://www.ajan.de/behavior/mosim-ns#) created by this node has the following parameters: 
+
+* MSceneObject.ID: `bt-mosim:id` \<xsd:string\>
+* MSceneObject.Name: `rdfs:label` \<xsd:string\>
+* MSceneObject: `bt-mosim:object` \<xsd:string\> (Base64 encoded Object Representation)
+
+Optional MSceneObject.Properties:
+* "type": `rdf:type` \<URI\> (URI based on the type property within the MSceneObject: http://www.dfki.de/mosim-ns + "type"-value)
+* "contains": `bt-mosim:contains` \<xsd:string\> (MSceneObject.ID of containing object based on the type property "contains"-value)
+* "initialLocation": `bt-mosim:initialLocation` \<xsd:string\> (URI based on the linked object based on the type property "initialLocation"-value)
+* "isLocatedAt": `bt-mosim:isLocatedAt` \<xsd:string\> (URI based on the linked object based on the type property "initialLocation"-value)
+* "finalLocation": `bt-mosim:finalLocation` \<xsd:string\> (URI based on the linked object based on the type property "initialLocation"-value)
 
 #### MMU Description of the UnityLocomotionMMU MMU visualized in the MOSIM Launcher
 
