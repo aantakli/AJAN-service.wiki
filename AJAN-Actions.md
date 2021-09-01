@@ -1,20 +1,24 @@
 In AJAN, performing an action follows several steps. First, for an action to be context-sensitive, it must be defined in an SBT with an Action Node (see chapert chapter [SPARQL BT Leaf Nodes](https://github.com/aantakli/AJAN-service/wiki/SPARQL-BT-Leaf-Nodes)). As described, an SBT Action Node is used to read the agent knowledge at runtime and generate the input for the action, the so-called *Action Input*. However, the execution of the actual action is based on the so-called *action description*, which is referenced in the respective SBT action node and applied to the *Action Input*.
 
-In the following, the actual workflow of the execution of an action is roughly described and in the Action Description chapter, the most important aspects and how these are to be defined in AJAN are dealt with in more detail.
+In the following, the actual workflow of the execution of an action is roughly described and in the *Action Description* chapter, the most important aspects and how these are to be defined in AJAN are dealt with in more detail.
 
 ## Action Execution Workflow
 
 ![](https://github.com/aantakli/AJAN-service/blob/master/images/Workflow.png)
 
-1. As described in the introduction, the action execution starts with reading the agent knowledge via an SBT Action Node. Here, a SPARQL 1.1 CONSTRUCT query is used to generate the so-called action input, an RDF data set.
+1. As described in the introduction, the action execution starts with reading the agent knowledge via an SBT Action Node. Here, a SPARQL 1.1 CONSTRUCT query is used to generate the so-called *Action Input*, an RDF data set.
 
-2. The *Action Input* is then applied with the *Action Definition* linked in the SBT Action Node. The action definition describes how an action changes the agent domain and how an action is finally to be executed. Thus, the action definition is just a kind of manual to transform the domain with an internal or external service.
+2. The *Action Input* is then applied with the *Action Definition* linked in the SBT Action Node. The *Action Definition* describes how an action changes the agent domain and how an action is finally to be executed. Thus, the *Action Definition* is just a kind of manual to transform the domain with an internal or external service.
 
-3. In order to use the actual service to be executed, a command must be sent to it for which the mentioned *Action Input* is used. So that a service accepts this, the action input is evaluated by AJAN on the basis of the *Action Definition* (*Consumable*) before the execution. This is done with a predefined SPARQL 1.1 ASK query.
+3. In order to use the actual service to be executed, a command must be sent to it for which the mentioned *Action Input* is used. So that a service accepts this, the *Action Input* is evaluated by AJAN on the basis of the *Action Definition* (*Consumable*) before the execution. This is done with a predefined SPARQL 1.1 ASK query.
 
 4. If the *Action Input* contains the required information, the *Payload* for the action command/request is generated from it in the next step. By default, AJAN considers HTTP/RDF services. The command is therefore transmitted via HTTP as an RDF graph. In the default case, which is described in more detail later in this documentation, the *Payload* is generated via a SPARQL 1.1 CONSTRUCT query from the *Action Input*. However, there is also the possibility to integrate actions via so-called AJAN plugins, e.g. to use pure TCP sockets for communication. 
 
 5. Finally, for an HTTP/RDF action, an HTTP request is sent to the service with based on the *Action Definition* to use. If the response of the service or the result of the action must be waited for a longer time, AJAN generates a response URI on which the response is listened for.
+
+6. If a service has successfully or unsuccessfully processed the action request, it sends the result, the so-called *Action Result* back to AJAN. In the synchronous case DIRECTLY after receipt and processing of the request and in the asynchronous case after an undefined time. In the latter case, the result is sent to the request URI provided by AJAN.
+
+7/8. The *Action Result* is then evaluated based on the *Action Definition* (Poducible) and stored in the Agent Knowledge.
 
 ## Action Definition
 
