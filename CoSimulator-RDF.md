@@ -1,10 +1,10 @@
 Basically, an **CoSimulator** resource from RDF type `mosim:CoSimulator` (where `mosim:` is the @prefix of http://www.ajan.de/mosim-ns#) created by this node has the following parameters: 
 
 * `rdf:type` \<URI\> (`mosim:CoSimulator`)
-* `mosim:host` \<xsd:string\> (Result of `bt-mosim:host`)
-* `mosim:port` \<xsd:integer\> (Result of `bt-mosim:host`)
-* `mosim:eventType` \<xsd:string\> (Result of `bt-mosim:eventType`)
-* `mosim:callback` \<xsd:integer\> (Result of `bt-mosim:callback`)
+* `mosim:host` \<xsd:string\>
+* `mosim:port` \<xsd:integer\>
+* `mosim:eventType` \<xsd:string\>
+* `mosim:callback` \<xsd:integer\>
 
 #### Output stored in the Target Base
 
