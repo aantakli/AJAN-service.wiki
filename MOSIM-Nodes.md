@@ -148,6 +148,14 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 
 ### SBT Node output in [Turtle/RDF] (comments strat with: #)
 
+Basically, an **CoSimulator** resource from RDF type `mosim:CoSimulator` (where `mosim:` is the @prefix of http://www.ajan.de/mosim-ns#) created by this node has the following parameters: 
+
+* `rdf:type` \<URI\> (`mosim:CoSimulator`)
+* `mosim:host` \<xsd:string\> (Result of `bt-mosim:host`)
+* `mosim:port` \<xsd:integer\> (Result of `bt-mosim:host`)
+* `mosim:eventType` \<xsd:string\> (Result of `bt-mosim:eventType`)
+* `mosim:callback` \<xsd:integer\> (Result of `bt-mosim:callback`)
+
 #### Output stored in the Target Base
 
 ```rdf
