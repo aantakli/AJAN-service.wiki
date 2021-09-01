@@ -160,14 +160,14 @@ This mechanism describes clearly how an action changes such an instance. AJAN ta
 
 ### Binding
 
-The binding is only needed if the action is available as HTTP/RDF service, so it is from `rdf:type` `actn:ServiceAction`. In case of a plugin based action (`actn:PluginAction`) this field is not needed, because the way of communicating with a method or how it is executed is implemented in the corresponding plugin. In the case of a *Service Action*, the binding specification is used to define how the HTTP request is to be executed, i.e. which HTTP method and which HTTP headers are to be used, how the payload is defined and to which URL the request is to be sent. If the *Service Action* communication is asynchronous (`actn:Asynchronous`), not only is a binding needed to execute the action (`actn:runBinding`), but another is needed to be able to abort a running action (`actn:abortBinding`):
+The binding is only needed if the action is available as HTTP/RDF service, so it is from `rdf:type` `actn:ServiceAction`. In case of a plugin based action (`actn:PluginAction`) this field is not needed, because the way of communicating with a method or how it is executed is implemented in the corresponding plugin. In the case of a *Service Action*, the binding specification is used to define how the HTTP request is to be executed, i.e. which HTTP method and which HTTP headers are to be used, how the *Payload* is defined and to which URL the request is to be sent. If the *Service Action* communication is asynchronous (`actn:Asynchronous`), not only is a binding needed to execute the action (`actn:runBinding`), but another is needed to be able to abort a running action (`actn:abortBinding`):
 
 ```rdf
 	actn:runBinding :RunExampleWalkAction ;
 	actn:abortBinding :AbortExampleWalkAction .
 ```
 
-The definition of a binding for execution and for aborting an action are identical, which is why only a run binding is discussed below. A binding is of type actn:Binding and because it describes an HTTP request at the end also of type http-core:Request. In general, vocabularies from the HTTP context are used to describe a binding. These include:
+The definition of a binding for execution and for aborting an action are identical, which is why only a run binding is discussed below. A binding is of type `actn:Binding` and because it describes an HTTP request at the end also of type `http-core:Request`. In general, vocabularies from the HTTP context are used to describe a binding. These include:
 
 * @prefix http-core: <http://www.w3.org/2006/http#>
 * @prefix http-headers: <http://www.w3.org/2008/http-headers#>
@@ -199,7 +199,7 @@ If certain headers are to be included in an HTTP request, they are inserted in a
 	);
 ```
 
-The contents of a request for action execution or action cancellation are specified via the `http-core:body` field or via an `actn:Payload` resource. The actual content is the result of a SPARQL 1.1 CONSTRUCT query (`actn:sparql`). The defined query is applied at runtime, after a successful evaluation (through the *Consumable* definition), to the *Action Input* (RDF dataset created by the executed SBT Action Node). If it is an asynchronous action, an endpoint is dynamically created in AJAN which is listened to in order to receive the action result. In order for the external service to be able to send information back to AJAN, a request URI (`actn:asyncRequestURI`) is attached to the action input in the asynchronous case, which is taken into account in the *Payload* generation.
+The contents of a request for action execution or action cancellation are specified via the `http-core:body` field or via an `actn:Payload` resource. The actual content is the result of a SPARQL 1.1 CONSTRUCT query (`actn:sparql`). The defined query is applied at runtime, after a successful evaluation (through the *Consumable* definition), to the *Action Input* (RDF dataset created by the executed SBT Action Node). If it is an asynchronous action, an endpoint is dynamically created in AJAN which is listened to in order to receive the action result. In order for the external service to be able to send information back to AJAN, a request URI (`actn:asyncRequestURI`), the generated endpoint, is attached to the *Action Input* in the asynchronous case, which is taken into account in the *Payload* generation.
 
 ```rdf
 	http-core:body [
