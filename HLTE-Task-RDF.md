@@ -29,8 +29,8 @@ The reference to the selected task instance in the HLTLE JSON file is: `$.worker
 
 ```json
 {
-  "taskid": 1,
-  "step": 2,
+  "taskid": 458,
+  "step": 1,
   "operation": "Tighten Lose",
   "part": {
     "type": "DrillPoint",
@@ -50,8 +50,8 @@ The reference to the selected task instance in the HLTLE JSON file is: `$.worker
 
 <http://www.ajan.de/ajan-mapping-ns#Task/1> # Instance URI
 	a mosim:Task ;
-	mosim:taskId 1 ;
-	mosim:step 2 ;
+	mosim:taskId 458 ;
+	mosim:step 1 ;
 	mosim:operation "Tighten Lose" ;
 	mosim:part [
 		a mosim:Part ;
