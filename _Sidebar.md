@@ -8,5 +8,6 @@
   * [Leaf Nodes](https://github.com/aantakli/AJAN-service/wiki/SPARQL-BT-Leaf-Nodes)
     * [Events](https://github.com/aantakli/AJAN-service/wiki/SPARQL-BT-Events)
   * [Plugin Nodes](https://github.com/aantakli/AJAN-service/wiki/SPARQL-BT-Plugin-Nodes)
+    * [Standard BT Nodes](https://github.com/aantakli/AJAN-service/wiki/Standard-BT-Nodes)
     * [MOSIM Nodes](https://github.com/aantakli/AJAN-service/wiki/MOSIM-Nodes)
 * [AJAN Actions](https://github.com/aantakli/AJAN-service/wiki/AJAN-Actions)
