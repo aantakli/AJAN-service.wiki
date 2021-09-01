@@ -29,7 +29,7 @@ The general parts of an *Action Definition* are:
 * Type
 * Communication
 * Transformation
-* Binding (only relevant for HTTP based  Service Actions)
+* Binding (only relevant for HTTP based  *Service Actions*)
 
 #### General RDF Structure of an Action Definition in [Turtle/RDF] (comments strat with: #)
 
@@ -96,7 +96,7 @@ An example could be a navigation action of an avatar in a simulation environment
 
 ### Transformation
 
-To describe how an action changes the agent domain and which input parameters are required by the action and what the agent can expect for an action output, an *Action Definition* includes a so-called transformation part. This consists of three parts: *Consumable*; *Producible*; and *Variables*.
+To describe how an action changes the agent domain and which input parameters are required by the action and what the agent can expect for an *Action Result*, an *Action Definition* includes a so-called transformation part. This consists of three parts: *Consumable*; *Producible*; and *Variables*.
 
 ```rdf
 	actn:consumes [
@@ -115,7 +115,7 @@ To describe how an action changes the agent domain and which input parameters ar
 	] ;
 ```
 
-A *Consumable* resource (`actn:Consumable`) is a SPARQL 1.1 ASK query that specifies which input parameters an action service expects to be executed. In addition to the input parameters, preconditions can also be defined in the query. The Consumable is not only used to describe the expected parameters, the corresponding ASK query (`actn:sparql`) is also applied to the *Action Input* to check if the required data is actually available before the action is executed. If the evaluation fails, the result of the ASK Query is 'false', the corresponding SBT Action Node returns FAILED as status. If the action is asynchronous, a request URI is expected in the *Consumable*. In this case, however, this is automatically added to the *Action Input* by AJAN.
+A *Consumable* resource (`actn:Consumable`) is a SPARQL 1.1 ASK query that specifies which input parameters an action service expects to be executed. In addition to the input parameters, preconditions can also be defined in the query. The *Consumable* is not only used to describe the expected parameters, the corresponding ASK query (`actn:sparql`) is also applied to the *Action Input* to check if the required data is actually available before the action is executed. If the evaluation fails, the result of the ASK Query is 'false', the corresponding SBT Action Node returns FAILED as status. If the action is asynchronous, a request URI is expected in the *Consumable*. In this case, however, this is automatically added to the *Action Input* by AJAN.
 
 ```rdf
 	actn:produces [
@@ -160,7 +160,7 @@ This mechanism describes clearly how an action changes such an instance. AJAN ta
 
 ### Binding
 
-The binding is only needed if the action is available as HTTP/RDF service, so it is from `rdf:type` `actn:ServiceAction`. In case of a plugin based action (`actn:PluginAction`) this field is not needed, because the way of communicating with a method or how it is executed is implemented in the corresponding plugin. In the case of a *Service Action*, the binding specification is used to define how the HTTP request is to be executed, i.e. which HTTP method and which HTTP headers are to be used, how the payload is defined and to which URL the request is to be sent. If the *Service Action* communication is asynchronous (`actn:Asynchronous`), not only is a binding needed to execute the action (`actn:runBinding`), but another is needed to abort a running action (`actn:abortBinding`):
+The binding is only needed if the action is available as HTTP/RDF service, so it is from `rdf:type` `actn:ServiceAction`. In case of a plugin based action (`actn:PluginAction`) this field is not needed, because the way of communicating with a method or how it is executed is implemented in the corresponding plugin. In the case of a *Service Action*, the binding specification is used to define how the HTTP request is to be executed, i.e. which HTTP method and which HTTP headers are to be used, how the payload is defined and to which URL the request is to be sent. If the *Service Action* communication is asynchronous (`actn:Asynchronous`), not only is a binding needed to execute the action (`actn:runBinding`), but another is needed to be able to abort a running action (`actn:abortBinding`):
 
 ```rdf
 	actn:runBinding :RunExampleWalkAction ;
