@@ -227,7 +227,7 @@ _:abce # Instance URI
 
 **States:** SUCCEEDED || FAILED
 
-**Description:** *A SBT MOSIM Get Available MMUs node This node reads available MMUs from a specified MOSIM **Register Service** (Launcher) and stores their description in the form of RDF into the agent's knowledge base (bt:targetBase). For this, the address of the MOSIM **Register Service** must be specified (via SPARQL 1.1 SELECT query with variables: **?host** <string>, **?port** <integer>), as well as the location of the read **MMU Descriptions**. If the result of said query is empty, the query itself is incorrect, or no connection can be made to the **Register Service**, this node is missing and has the status FAILED, otherwise SUCCEEDED.*
+**Description:** *A SBT MOSIM Get Available MMUs node This node reads available MMUs from a specified MOSIM **Register Service** (Launcher) and stores their description in the form of RDF into the agent's knowledge base (bt:targetBase). For this, the address of the MOSIM **Register Service** must be specified (via SPARQL 1.1 SELECT query with variables: **?host** <string>, **?port** <integer>), as well as the location of the read **MMU Descriptions**. If the result of said query is empty, the query itself is incorrect, or no connection can be made to the **Register Service**, this node is missing and has the status FAILED, otherwise SUCCEEDED. The structure of an **MMU Description** in AJAN is shown below using the **UnityLocomotionMMU**.*
 
 ### Properties
 
@@ -267,6 +267,17 @@ _:abce # Instance URI
 
 ### SBT Node output in [Turtle/RDF] (comments strat with: #)
 
+Basically, an **MMU Description** resource created by this node has the following parameters: 
+
+* Namespace: bt-mosim: <http://www.ajan.de/behavior/mosim-ns#>
+* RDF Type: `bt-mosim:MMUDescription`
+* `bt-mosim:order` <xsd:integer>
+* `bt-mosim:id` <xsd:string>
+* `bt-mosim:name` <xsd:string>
+* `bt-mosim:motionType` <xsd:string>
+* `bt-mosim:parameter` <xsd:string>
+* `bt-mosim:optionalParameter` <xsd:string>
+
 #### MMU Description of the UnityLocomotionMMU MMU stored in the Target Base
 
 ```rdf
@@ -274,8 +285,8 @@ _:abce # Instance URI
 _:abce # MMU Description Instance URI
 	a bt-mosim:MMUDescription ;
 	bt-mosim:order 1 ;
-	bt-mosim:id "4b8e33c0-2db1-424a-96a8-ca9fdcbcb56a"^^xsd:string ;
-	bt-mosim:name "UnityLocomotionMMU"^^xsd:string ;
+	bt-mosim:id "4b8e33c0-2db1-424a-96a8-ca9fdcbcb56a" ;
+	bt-mosim:name "UnityLocomotionMMU" ;
 	bt-mosim:motionType "Locomotion/Walk" ;
 	bt-mosim:parameter "TargetID", "TargetName" ;
 	bt-mosim:optionalParameter "ReplanningTime", "Velocity", "TransitionModeling", "Trajectory" .
