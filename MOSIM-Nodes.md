@@ -151,13 +151,14 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 #### Output stored in the Target Base
 
 ```rdf
+@prefix mosim: <http://www.ajan.de/mosim-ns#> .
 
 _:abce # Instance URI
-	a bt-mosim:CoSimulator ;
-	bt-mosim:host "http://localhost" ;
-	bt-mosim:port 9090 ;
-	bt-mosim:eventType "end" ;
-	bt-mosim:callback 8093 .
+	a mosim:CoSimulator ;
+	mosim:host "http://localhost" ;
+	mosim:port 9090 ;
+	mosim:eventType "end" ;
+	mosim:callback 8093 .
 
 ```
 
@@ -267,15 +268,15 @@ _:abce # Instance URI
 
 ### SBT Node output in [Turtle/RDF] (comments strat with: #)
 
-Basically, an **MMU Description** resource from RDF type `bt-mosim:MMUDescription` (where `bt-mosim:` is the @prefix of http://www.ajan.de/behavior/mosim-ns#) created by this node has the following parameters: 
+Basically, an **MMU Description** resource from RDF type `mosim:MMUDescription` (where `mosim:` is the @prefix of http://www.dfki.de/mosim-ns#) created by this node has the following parameters: 
 
 * `rdf:type` \<URI\> (`bt-mosim:MMUDescription`)
-* `bt-mosim:order` \<xsd:integer\> (MMUDescription.Order)
-* `bt-mosim:id` \<xsd:string\> (MMUDescription.ID)
-* `bt-mosim:name` \<xsd:string\> (MMUDescription.Name)
-* `bt-mosim:motionType` \<xsd:string\> (MMUDescription.MotionType)
-* `bt-mosim:parameter` \<xsd:string\> (MParameter.Name --> MParameter.Required true)
-* `bt-mosim:optionalParameter` \<xsd:string\> (MParameter.Name --> MParameter.Required false)
+* `mosim:order` \<xsd:integer\> (MMUDescription.Order)
+* `mosim:id` \<xsd:string\> (MMUDescription.ID)
+* `mosim:name` \<xsd:string\> (MMUDescription.Name)
+* `mosim:motionType` \<xsd:string\> (MMUDescription.MotionType)
+* `mosim:parameter` \<xsd:string\> (MParameter.Name --> MParameter.Required true)
+* `mosim:optionalParameter` \<xsd:string\> (MParameter.Name --> MParameter.Required false)
 
 #### MMU Description of the UnityLocomotionMMU MMU visualized in the MOSIM Launcher
 
@@ -286,13 +287,13 @@ Basically, an **MMU Description** resource from RDF type `bt-mosim:MMUDescriptio
 ```rdf
 
 _:abce # MMU Description Instance URI
-	a bt-mosim:MMUDescription ;
-	bt-mosim:order 1 ;
-	bt-mosim:id "4b8e33c0-2db1-424a-96a8-ca9fdcbcb56a" ;
-	bt-mosim:name "UnityLocomotionMMU" ;
-	bt-mosim:motionType "Locomotion/Walk" ;
-	bt-mosim:parameter "TargetID", "TargetName" ;
-	bt-mosim:optionalParameter "ReplanningTime", "Velocity", "TransitionModeling", "Trajectory" .
+	a mosim:MMUDescription ;
+	mosim:order 1 ;
+	mosim:id "4b8e33c0-2db1-424a-96a8-ca9fdcbcb56a" ;
+	mosim:name "UnityLocomotionMMU" ;
+	mosim:motionType "Locomotion/Walk" ;
+	mosim:parameter "TargetID", "TargetName" ;
+	mosim:optionalParameter "ReplanningTime", "Velocity", "TransitionModeling", "Trajectory" .
 
 ```
 
@@ -344,56 +345,63 @@ _:abce # MMU Description Instance URI
 
 ### SBT Node output in [Turtle/RDF] (comments strat with: #)
 
-Basically, an **MSceneObject Description** resource from RDF type `bt-mosim:MSceneObject` (where `bt-mosim:` is the @prefix of http://www.ajan.de/behavior/mosim-ns#) created by this node has the following parameters: 
+Basically, an **MSceneObject Description** resource from RDF type `mosim:MSceneObject` (where `mosim:` is the @prefix of http://www.ajan.de/mosim-ns#) created by this node has the following parameters: 
 
-* `rdf:type` \<URI\> (`bt-mosim:MSceneObject`)
-* `bt-mosim:id` \<xsd:string\> (MSceneObject.ID)
+* `rdf:type` \<URI\> (`mosim:MSceneObject`)
+* `mosim:id` \<xsd:string\> (MSceneObject.ID)
 * `rdfs:label` \<xsd:string\> (MSceneObject.Name)
-* `bt-mosim:object` \<xsd:string\> (Base64 encoded MSceneObject Representation)
+* `mosim:object` \<xsd:string\> (Base64 encoded MSceneObject Representation)
 
 Optional **MSceneObject.Properties**:
 * `rdf:type` \<URI\> (Properties["type"]: http://www.dfki.de/mosim-ns + "type"-value)
-* `bt-mosim:contains` \<xsd:string\> (Properties["contains"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
-* `bt-mosim:initialLocation` \<URI\> (Properties["initialLocation"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
-* `bt-mosim:isLocatedAt` \<URI\> (Properties["isLocatedAt"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
-* `bt-mosim:finalLocation` \<URI\> (Properties["finalLocation"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
-* `bt-mosim:hasChild` \<URI\> (Properties["hasChildren"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
+* `mosim:contains` \<xsd:string\> (Properties["contains"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
+* `mosim:initialLocation` \<URI\> (Properties["initialLocation"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
+* `mosim:isLocatedAt` \<URI\> (Properties["isLocatedAt"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
+* `mosim:finalLocation` \<URI\> (Properties["finalLocation"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
+* `mosim:hasChild` \<URI\> (Properties["hasChildren"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
 * \<URI\> \<Literal\> (Properties["RDF"]: additional RDF statements about this `http://www.dfki.de/mosim-ns#This` MSceneObject)
 
 Optional **MSceneObject.Transfrom**:
-* `bt-mosim:transfrom` \<BLANK\> (RDF Blank Node)
-* \<BLANK\> `rdf:type` \<URI\> (`bt-mosim:MTransform`)
-* \<BLANK\> `bt-mosim:id` \<xsd:string\> (MTransform.ID)
-* \<BLANK\> `bt-mosim:object` \<xsd:string\> (Base64 encoded MTransform Representation)
+* `mosim:transfrom` \<BLANK\> (RDF Blank Node)
+* \<BLANK\> `rdf:type` \<URI\> (`mosim:MTransform`)
+* \<BLANK\> `mosim:id` \<xsd:string\> (MTransform.ID)
+* \<BLANK\> `mosim:object` \<xsd:string\> (Base64 encoded MTransform Representation)
 
 Optional **MSceneObject.Collider**:
-* `bt-mosim:collider` \<BLANK\> (RDF Blank Node)
+* `mosim:collider` \<BLANK\> (RDF Blank Node)
 * \<BLANK\> `rdf:type` \<URI\> (`bt-mosim:MCollider`)
-* \<BLANK\> `bt-mosim:id` \<xsd:string\> (MCollider.ID)
-* \<BLANK\> `bt-mosim:object` \<xsd:string\> (Base64 encoded MCollider Representation)
+* \<BLANK\> `mosim:id` \<xsd:string\> (MCollider.ID)
+* \<BLANK\> `mosim:object` \<xsd:string\> (Base64 encoded MCollider Representation)
 
 Optional **MSceneObject.Constraints**:
-* `bt-mosim:constraint` \<BLANK\> (RDF Blank Node)
+* `mosim:constraint` \<BLANK\> (RDF Blank Node)
 * \<BLANK\> `rdf:type` \<URI\> (`bt-mosim:MConstraint`)
-* \<BLANK\> `bt-mosim:id` \<xsd:string\> (MConstraint.ID)
-* \<BLANK\> `bt-mosim:object` \<xsd:string\> (Base64 encoded MConstraint Representation)
+* \<BLANK\> `mosim:id` \<xsd:string\> (MConstraint.ID)
+* \<BLANK\> `mosim:object` \<xsd:string\> (Base64 encoded MConstraint Representation)
 
-#### MMU Description of the UnityLocomotionMMU MMU visualized in the MOSIM Launcher
-
-![](https://github.com/aantakli/AJAN-service/blob/master/images/WalkMMU.png)
-
-#### MMU Description of the UnityLocomotionMMU MMU stored in the Target Base
+#### MSceneObject resource example stored in the Target Base
 
 ```rdf
+@prefix mosim: <http://www.ajan.de/mosim-ns#> .
 
-_:abce # MMU Description Instance URI
-	a bt-mosim:MMUDescription ;
-	bt-mosim:order 1 ;
-	bt-mosim:id "4b8e33c0-2db1-424a-96a8-ca9fdcbcb56a" ;
-	bt-mosim:name "UnityLocomotionMMU" ;
-	bt-mosim:motionType "Locomotion/Walk" ;
-	bt-mosim:parameter "TargetID", "TargetName" ;
-	bt-mosim:optionalParameter "ReplanningTime", "Velocity", "TransitionModeling", "Trajectory" .
+_:abce # MSceneObject Instance URI
+	rdf:type mosim:MSceneObject ;
+	mosim:id "12" ;
+	rdfs:label "Wrench" ;
+	mosim:object "asfninlnbafubbu324lbljnfoipn8824eo1oiri801..." ;
+	rdf:type <http://www.dfki.de/mosim-ns#Tool> ;
+	mosim:initialLocation <tcp://localhost:9009/14> ;
+	mosim:finalLocation <tcp://localhost:9009/15> ;
+	mosim:hasChild <tcp://localhost:9009/13> ;
+	test:angle 60 ; # Additional RDF based on RDF MSceneObject.Property["RDF"]
+	mosim:transfrom [
+		rdf:type mosim:MTransform ;
+		mosim:id "1" ;
+		mosim:object "asfafasffe4bl33333jnfoipn8824eo1oiri8035351..." ] ;
+	mosim:constraint [
+		rdf:type mosim:MConstraint ;
+		mosim:id "1" ;
+		mosim:object "lllll2342e4bl33333jnfoip556454577jfgh446hj4..." ] .
 
 ```
 
