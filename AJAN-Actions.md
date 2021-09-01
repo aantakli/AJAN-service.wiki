@@ -18,7 +18,7 @@ In the following, the actual workflow of the execution of an action is roughly d
 
 6. If a service has successfully or unsuccessfully processed the action request, it sends the result, the so-called *Action Result* back to AJAN. In the synchronous case DIRECTLY after receipt and processing of the request and in the asynchronous case after an undefined time. In the latter case, the result is sent to the request URI provided by AJAN.
 
-7/8. The *Action Result* is then evaluated based on the *Action Definition* (Poducible) and stored in the Agent Knowledge.
+7. The *Action Result* is then evaluated based on the *Action Definition* (Poducible) (#7a) and stored in the Agent Knowledge (#7b).
 
 ## Action Definition
 
