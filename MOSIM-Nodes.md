@@ -276,6 +276,10 @@ Basically, an **MMU Description** resource from RDF type `bt-mosim:MMUDescriptio
 * `bt-mosim:parameter` \<xsd:string\>
 * `bt-mosim:optionalParameter` \<xsd:string\>
 
+#### MMU Description of the UnityLocomotionMMU MMU visualized in the MOSIM Launcher
+
+![](https://github.com/aantakli/AJAN-service/blob/master/images/WalkMMU.png)
+
 #### MMU Description of the UnityLocomotionMMU MMU stored in the Target Base
 
 ```rdf
