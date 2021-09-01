@@ -46,7 +46,7 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 
 <hr>
 
-## SPARQL-BT MOSIM Delete Callback Server
+## SPARQL-BT MOSIM Delete Callback Server (opposite of: SPARQL-BT MOSIM Create Callback Server)
 
 **Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/MOSIMPlugin/src/main/java/de/dfki/asr/ajan/pluginsystem/mosimplugin/extensions/DeleteCallbackServer.java
 
@@ -161,7 +161,7 @@ _:abce # Instance URI
 
 <hr>
 
-## SPARQL-BT MOSIM Unregister Listener
+## SPARQL-BT MOSIM Unregister Listener (opposite of: SPARQL-BT MOSIM Register Listener)
 
 **Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/MOSIMPlugin/src/main/java/de/dfki/asr/ajan/pluginsystem/mosimplugin/extensions/UnregisterListener.java
 
