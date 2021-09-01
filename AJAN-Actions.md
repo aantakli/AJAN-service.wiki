@@ -29,7 +29,7 @@ The general parts of an *Action Definition* are:
 * Type
 * Communication
 * Transformation
-* Binding (only Relevant for HTTP based  Service Actions)
+* Binding (only relevant for HTTP based  Service Actions)
 
 #### General RDF Structure of an Action Definition in [Turtle/RDF] (comments strat with: #)
 
