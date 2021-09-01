@@ -356,7 +356,7 @@ Optional MSceneObject.Properties:
 * `bt-mosim:isLocatedAt` \<URI\> (Properties["isLocatedAt"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
 * `bt-mosim:finalLocation` \<URI\> (Properties["finalLocation"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
 * `bt-mosim:hasChild` \<URI\> (Properties["hasChildren"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
-* [\<URI\> \<Literal\>] (Properties["RDF"]: additional RDF statements about this `http://www.dfki.de/mosim-ns#This` MSceneObject)
+* \<URI\> \<Literal\> (Properties["RDF"]: additional RDF statements about this `http://www.dfki.de/mosim-ns#This` MSceneObject)
 
 #### MMU Description of the UnityLocomotionMMU MMU visualized in the MOSIM Launcher
 
