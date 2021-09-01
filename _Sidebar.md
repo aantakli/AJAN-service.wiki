@@ -10,6 +10,7 @@
   * [Plugin Nodes](https://github.com/aantakli/AJAN-service/wiki/SPARQL-BT-Plugin-Nodes)
     * [Standard BT Nodes](https://github.com/aantakli/AJAN-service/wiki/Standard-BT-Nodes)
     * [MOSIM Nodes](https://github.com/aantakli/AJAN-service/wiki/MOSIM-Nodes)
+        * [HLTE Task RDF](https://github.com/aantakli/AJAN-service/wiki/HLTE-Task-RDF)
         * [CoSimulator RDF](https://github.com/aantakli/AJAN-service/wiki/CoSimulator-RDF)
         * [MMUDescription RDF](https://github.com/aantakli/AJAN-service/wiki/MMUDescription-RDF)
         * [MSceneObject RDF](https://github.com/aantakli/AJAN-service/wiki/MSceneObject-RDF)
