@@ -350,11 +350,11 @@ Basically, an **MSceneObject Description** resource from RDF type `bt-mosim:MSce
 * `bt-mosim:object` \<xsd:string\> (Base64 encoded MSceneObject Representation)
 
 Optional MSceneObject.Properties:
-* `rdf:type` \<URI\> (MSceneObject.Properties["type"]: http://www.dfki.de/mosim-ns + "type"-value)
-* `bt-mosim:contains` \<xsd:string\> (MSceneObject.Properties["contains"]: MSceneObject.ID of containing object)
-* `bt-mosim:initialLocation` \<URI\> (MSceneObject.Properties["initialLocation"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
-* `bt-mosim:isLocatedAt` \<URI\> (MSceneObject.Properties["isLocatedAt"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
-* `bt-mosim:finalLocation` \<URI\> (MSceneObject.Properties["finalLocation"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
+* `rdf:type` \<URI\> (Properties["type"]: http://www.dfki.de/mosim-ns + "type"-value)
+* `bt-mosim:contains` \<xsd:string\> (Properties["contains"]: MSceneObject.ID of containing object)
+* `bt-mosim:initialLocation` \<URI\> (Properties["initialLocation"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
+* `bt-mosim:isLocatedAt` \<URI\> (Properties["isLocatedAt"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
+* `bt-mosim:finalLocation` \<URI\> (Properties["finalLocation"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
 
 #### MMU Description of the UnityLocomotionMMU MMU visualized in the MOSIM Launcher
 
