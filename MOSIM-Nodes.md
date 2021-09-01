@@ -267,10 +267,8 @@ _:abce # Instance URI
 
 ### SBT Node output in [Turtle/RDF] (comments strat with: #)
 
-Basically, an **MMU Description** resource created by this node has the following parameters: 
+Basically, an **MMU Description** resource from RDF type `bt-mosim:MMUDescription` (where `bt-mosim:` is the @prefix of http://www.ajan.de/behavior/mosim-ns#) created by this node has the following parameters: 
 
-* Namespace: `bt-mosim:` <http://www.ajan.de/behavior/mosim-ns#>
-* RDF Type: `bt-mosim:MMUDescription`
 * `bt-mosim:order` \<xsd:integer\>
 * `bt-mosim:id` \<xsd:string\>
 * `bt-mosim:name` \<xsd:string\>
