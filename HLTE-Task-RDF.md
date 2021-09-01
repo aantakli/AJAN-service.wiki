@@ -29,13 +29,13 @@ The reference to the selected task instance in the HLTLE JSON file is: `$.worker
   "step": 2,
   "operation": "Tighten Lose",
   "part": {
-    "type": "DrillPoint" ,
-    "id": 11
+    "type": "DrillPoint",
+    "id": "11"
   },
   "tool": {
-    "type": "Wrench" ,
-    "id": 12
-  },
+    "type": "Wrench",
+    "id": "12"
+  }
 }
 ```
 
@@ -44,10 +44,19 @@ The reference to the selected task instance in the HLTLE JSON file is: `$.worker
 ```rdf
 @prefix mosim: <http://www.ajan.de/mosim-ns#> .
 
-_:abce # Instance URI
-	a mosim:CoSimulator ;
-	mosim:host "http://localhost" ;
-	mosim:port 9090 ;
-	mosim:eventType "end" ;
-	mosim:callback 8093 .
+<http://www.ajan.de/ajan-mapping-ns#Task/1> # Instance URI
+	a mosim:Task ;
+	mosim:taskId 1 ;
+	mosim:step 2 ;
+	mosim:operation "Tighten Lose" ;
+	mosim:part [
+		a mosim:Part ;
+		mosim:type "DrillPoint" ;
+		mosim:id "11"
+	] ;
+	mosim:tool [
+		a mosim:Tool ;
+		mosim:type "Wrench" ;
+		mosim:id "12"
+	] .
 ```
