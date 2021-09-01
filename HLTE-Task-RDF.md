@@ -43,7 +43,7 @@ The reference to the selected task instance in the HLTLE JSON file is: `$.worker
 }
 ```
 
-#### #### Task 2 (Tighten Loose) stored in the Agent Knowledge
+#### Task 2 (Tighten Loose) stored in the Agent Knowledge
 
 ```rdf
 @prefix mosim: <http://www.ajan.de/mosim-ns#> .
