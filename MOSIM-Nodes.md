@@ -269,12 +269,13 @@ _:abce # Instance URI
 
 Basically, an **MMU Description** resource from RDF type `bt-mosim:MMUDescription` (where `bt-mosim:` is the @prefix of http://www.ajan.de/behavior/mosim-ns#) created by this node has the following parameters: 
 
-* `bt-mosim:order` \<xsd:integer\>
-* `bt-mosim:id` \<xsd:string\>
-* `bt-mosim:name` \<xsd:string\>
-* `bt-mosim:motionType` \<xsd:string\>
-* `bt-mosim:parameter` \<xsd:string\>
-* `bt-mosim:optionalParameter` \<xsd:string\>
+* `rdf:type` \<URI\> (`bt-mosim:MMUDescription`)
+* `bt-mosim:order` \<xsd:integer\> (MMUDescription.Order)
+* `bt-mosim:id` \<xsd:string\> (MMUDescription.ID)
+* `bt-mosim:name` \<xsd:string\> (MMUDescription.Name)
+* `bt-mosim:motionType` \<xsd:string\> (MMUDescription.MotionType)
+* `bt-mosim:parameter` \<xsd:string\> (MParameter.Name --> MParameter.Required true)
+* `bt-mosim:optionalParameter` \<xsd:string\> (MParameter.Name --> MParameter.Required false)
 
 #### MMU Description of the UnityLocomotionMMU MMU visualized in the MOSIM Launcher
 
@@ -345,6 +346,7 @@ _:abce # MMU Description Instance URI
 
 Basically, an **MSceneObject Description** resource from RDF type `bt-mosim:MSceneObject` (where `bt-mosim:` is the @prefix of http://www.ajan.de/behavior/mosim-ns#) created by this node has the following parameters: 
 
+* `rdf:type` \<URI\> (`bt-mosim:MSceneObject`)
 * `bt-mosim:id` \<xsd:string\> (MSceneObject.ID)
 * `rdfs:label` \<xsd:string\> (MSceneObject.Name)
 * `bt-mosim:object` \<xsd:string\> (Base64 encoded MSceneObject Representation)
@@ -357,6 +359,18 @@ Optional MSceneObject.Properties:
 * `bt-mosim:finalLocation` \<URI\> (Properties["finalLocation"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
 * `bt-mosim:hasChild` \<URI\> (Properties["hasChildren"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
 * \<URI\> \<Literal\> (Properties["RDF"]: additional RDF statements about this `http://www.dfki.de/mosim-ns#This` MSceneObject)
+
+Optional MSceneObject.Transfrom:
+* `bt-mosim:transfrom` \<BLANK\> (RDF Blank Node)
+* \<BLANK\> `rdf:type` \<URI\> (`bt-mosim:MTransform`)
+* \<BLANK\> `bt-mosim:id` \<xsd:string\> (MTransform.ID)
+* \<BLANK\> `bt-mosim:object` \<xsd:string\> (Base64 encoded MTransform Representation)
+
+Optional MSceneObject.Collider:
+* `rdf:type` \<URI\> (Properties["type"]: http://www.dfki.de/mosim-ns + "type"-value)
+
+Optional MSceneObject.Constraints:
+* `rdf:type` \<URI\> (Properties["type"]: http://www.dfki.de/mosim-ns + "type"-value)
 
 #### MMU Description of the UnityLocomotionMMU MMU visualized in the MOSIM Launcher
 
