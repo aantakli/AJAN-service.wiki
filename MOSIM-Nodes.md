@@ -8,7 +8,7 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 
 **States:** SUCCEEDED || FAILED
 
-**Description:** *A SBT MOSIM Create Callback Server is a BT leaf node that creates a AJAN Thrift endpoint with a specified Port to receive MOSIM specific events. These events mostly come from the so-called CoSimulator and indicate the status of an MInstruction. This node fails if a port that is already in use for the endpoint to be created. To specify a port a SPARQL 1.1 SELECT query is used which contains **?port** in the SELECT part. This node reads out ?port to create said endpoint. If more than one integer data is bound with **?port**, the first entry is used for the port. If no data is bound with ?port or the value is not an integer this node returns FAILED.*
+**Description:** *A SBT MOSIM Create Callback Server is a BT leaf node that creates a AJAN Thrift endpoint with a specified Port to receive MOSIM specific events. These events mostly come from the so-called **CoSimulator** and indicate the status of an MInstruction. This node fails if a port that is already in use for the endpoint to be created. To specify a port a SPARQL 1.1 SELECT query is used which contains **?port** in the SELECT part. This node reads out ?port to create said endpoint. If more than one integer data is bound with **?port**, the first entry is used for the port. If no data is bound with ?port or the value is not an integer this node returns FAILED.*
 
 ### Properties
 
@@ -96,7 +96,7 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 
 **States:** SUCCEEDED || FAILED
 
-**Description:** *A SBT MOSIM Register Listener node registers an AJAN Thrift endpoint created with an SBT Create Callback Server node with a specified MOSIM CoSimulator, binding a MOSIM event type with that endpoint. For this several parameters of the node have to be set: (1) the MOSIM event type `bt-mosim:eventType` as <string>; (2) the AJAN Thrift endpoint port `bt-mosim:callback` to bind (via SPARQL 1.1 SELECT query with variable: **?port** <integer>); (3) the location `bt-mosim:host` of the CoSimulator to use (via SPARQL 1.1 SELECT query with variables: **?host** <string>, **?port** <integer>); and a target base `bt:targetBase` of the agent must be specified. This node fails, thus it returns FAILED, if: the used SPARQL 1.1 SELECT queries do not output tables with the requested variables and data types; if no event type has been defined; or no connection to the selected CoSimulator can be established. Otherwise it returns SUCCEEDED. The target base is used to store the specified information about the event and the used CoSimulator in the agent knowledge.*
+**Description:** *A SBT MOSIM Register Listener node registers an AJAN Thrift endpoint created with an SBT Create Callback Server node with a specified MOSIM **CoSimulator**, binding a MOSIM event type with that endpoint. For this several parameters of the node have to be set: (1) the MOSIM event type `bt-mosim:eventType` as <string>; (2) the AJAN Thrift endpoint port `bt-mosim:callback` to bind (via SPARQL 1.1 SELECT query with variable: **?port** <integer>); (3) the location `bt-mosim:host` of the **CoSimulator** to use (via SPARQL 1.1 SELECT query with variables: **?host** <string>, **?port** <integer>); and a target base `bt:targetBase` of the agent must be specified. This node fails, thus it returns FAILED, if: the used SPARQL 1.1 SELECT queries do not output tables with the requested variables and data types; if no event type has been defined; or no connection to the selected **CoSimulator** can be established. Otherwise it returns SUCCEEDED. The target base is used to store the specified information about the event and the used **CoSimulator** in the agent knowledge.*
 
 ### Properties
 
@@ -167,7 +167,7 @@ _:abce # Instance URI
 
 **States:** SUCCEEDED || FAILED
 
-**Description:** *A SBT MOSIM Unregister Listener node unregisters an AJAN Thrift endpoint registered with an SBT Register Listener node at a specified MOSIM CoSimulator. For this several parameters of the node have to be set: (1) the MOSIM previously restistered event type `bt-mosim:eventType` as <string>; (2) the previously restistered AJAN Thrift endpoint port `bt-mosim:callback` to unbind (via SPARQL 1.1 SELECT query with variable: **?port** <integer>); (3) the location `bt-mosim:host` of the targeted CoSimulator (via SPARQL 1.1 SELECT query with variables: **?host** <string>, **?port** <integer>); and a target base `bt:targetBase` of the agent must be specified. This node fails, thus it returns FAILED, if: the used SPARQL 1.1 SELECT queries do not output tables with the requested variables and data types; if no event type has been defined; or no connection to the selected CoSimulator can be established. Otherwise it returns SUCCEEDED. The target base is used to delete previously stored information about the event and the used CoSimulator in the agent knowledge.*
+**Description:** *A SBT MOSIM Unregister Listener node unregisters an AJAN Thrift endpoint registered with an SBT Register Listener node at a specified MOSIM **CoSimulator**. For this several parameters of the node have to be set: (1) the MOSIM previously restistered event type `bt-mosim:eventType` as <string>; (2) the previously restistered AJAN Thrift endpoint port `bt-mosim:callback` to unbind (via SPARQL 1.1 SELECT query with variable: **?port** <integer>); (3) the location `bt-mosim:host` of the targeted **CoSimulator** (via SPARQL 1.1 SELECT query with variables: **?host** <string>, **?port** <integer>); and a target base `bt:targetBase` of the agent must be specified. This node fails, thus it returns FAILED, if: the used SPARQL 1.1 SELECT queries do not output tables with the requested variables and data types; if no event type has been defined; or no connection to the selected **CoSimulator** can be established. Otherwise it returns SUCCEEDED. The target base is used to delete previously stored information about the event and the used **CoSimulator** in the agent knowledge.*
 
 ### Properties
 
@@ -212,6 +212,65 @@ _:abce # Instance URI
 			SELECT ?port
 			WHERE {
 				VALUES ?port {8093}
+		}"""^^xsd:string ;
+	] ;
+	bt:targetBase ajan:AgentKnowledge .
+```
+
+### Remove Data stored in the Target Base in [Turtle/RDF] (comments strat with: #)
+
+```rdf
+
+_:abce # Instance URI
+	a bt-mosim:CoSimulator ;
+	bt-mosim:host "http://localhost" ;
+	bt-mosim:port 9090 ;
+	bt-mosim:eventType "end" ;
+	bt-mosim:callback 8093 .
+
+```
+
+<hr>
+
+## SPARQL-BT MOSIM Get Available MMUs
+
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/MOSIMPlugin/src/main/java/de/dfki/asr/ajan/pluginsystem/mosimplugin/extensions/GetAvailableMMUs.java
+
+**States:** SUCCEEDED || FAILED
+
+**Description:** *A SBT MOSIM Get Available MMUs node .*
+
+### Properties
+
+| Property (RDF)          | Value (RDF) |
+|-------------------------|-------------|
+| Namespace (@prefix bt-mosim:) | URL (<http://www.ajan.de/behavior/mosim-ns#>) |
+| Type (rdf:type)         | Register Listener Node (bt-mosim:RegisterListener) |
+| Class (rdfs:subClassOf) | Leaf Node (bt:Leaf) |
+| Label (rdfs:label)      | \<string\> (\"some label\"^^xsd:string) |
+| Host (bt-mosim:host) | SELECT Query (bt:SelectQuery); Variables: ?host ?port |
+| Target Base (bt:targetBase) | \<URI\> (\"http://...\"^^xsd:anyUri) |
+
+### Example in [Turtle/RDF] (comments strat with: #)
+
+```rdf
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bt: <http://www.ajan.de/behavior/bt-ns#> .
+@prefix ajan: <http://www.ajan.de/ajan-ns#> .
+@prefix bt-mosim: <http://www.ajan.de/behavior/mosim-ns#> .
+
+:GetAvailableMMUsX # Instance URI
+	a bt-mosim:GetAvailableMMUs;
+	rdfs:label "GetAvailableMMUsX"^^xsd:string ;
+	bt-mosim:host [
+		a bt:SelectQuery ;
+		bt:originBase ajan:AgentKnowledge ;
+		bt:sparql """
+			SELECT ?host ?port
+			WHERE {
+				VALUES (?host ?port) { ("http://localhost", 9090) }
 		}"""^^xsd:string ;
 	] ;
 	bt:targetBase ajan:AgentKnowledge .
