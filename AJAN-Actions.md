@@ -65,12 +65,12 @@ The type (`rdf:type`) indicates how an action or method is integrated in AJAN. A
 ```rdf
 	rdf:type actn:ServiceAction ;
 ```
-HTTP service is the default in AJAN, which means that AJAN generally assumes that an action/method is implemented as an HTTP/RDF service and accordingly communication takes place via HTTP requests.
+HTTP service is the default in AJAN, which means that AJAN generally assumes that an action/method is implemented as an HTTP/RDF service and accordingly communication takes place via HTTP requests. 
 
 ```rdf
 	rdf:type actn:PluginAction ;
 ```
-To make it possible to integrate actions into AJAN in a different form, either to use a different middleware or to offer AJAN internal methods as actions, AJAN offers a plugin system. 
+To make it possible to integrate actions into AJAN in a different form, either to use a different middleware or to offer AJAN internal methods as actions, AJAN offers a plugin system. In that case, the binding part of a *Action Description* is implemented in the related plugin and not part of the *Action Description* itself.
 
 <br>
 
