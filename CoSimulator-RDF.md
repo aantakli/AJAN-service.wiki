@@ -1,4 +1,4 @@
-Basically, an **CoSimulator** resource from RDF type `mosim:CoSimulator` (where `mosim:` is the @prefix of http://www.ajan.de/mosim-ns#) created by this node has the following parameters: 
+Basically, an **CoSimulator** resource from RDF type `mosim:CoSimulator` (where `mosim:` is the @prefix of http://www.ajan.de/mosim-ns#) has the following parameters: 
 
 * `rdf:type` \<URI\> (`mosim:CoSimulator`)
 * `mosim:host` \<xsd:string\>
