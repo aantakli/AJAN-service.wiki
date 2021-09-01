@@ -367,10 +367,16 @@ Optional MSceneObject.Transfrom:
 * \<BLANK\> `bt-mosim:object` \<xsd:string\> (Base64 encoded MTransform Representation)
 
 Optional MSceneObject.Collider:
-* `rdf:type` \<URI\> (Properties["type"]: http://www.dfki.de/mosim-ns + "type"-value)
+* `bt-mosim:collider` \<BLANK\> (RDF Blank Node)
+* \<BLANK\> `rdf:type` \<URI\> (`bt-mosim:MCollider`)
+* \<BLANK\> `bt-mosim:id` \<xsd:string\> (MCollider.ID)
+* \<BLANK\> `bt-mosim:object` \<xsd:string\> (Base64 encoded MCollider Representation)
 
 Optional MSceneObject.Constraints:
-* `rdf:type` \<URI\> (Properties["type"]: http://www.dfki.de/mosim-ns + "type"-value)
+* `bt-mosim:constraint` \<BLANK\> (RDF Blank Node)
+* \<BLANK\> `rdf:type` \<URI\> (`bt-mosim:MConstraint`)
+* \<BLANK\> `bt-mosim:id` \<xsd:string\> (MConstraint.ID)
+* \<BLANK\> `bt-mosim:object` \<xsd:string\> (Base64 encoded MConstraint Representation)
 
 #### MMU Description of the UnityLocomotionMMU MMU visualized in the MOSIM Launcher
 
