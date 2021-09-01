@@ -1,4 +1,4 @@
-Basically, an **MSceneObject Description** resource from RDF type `mosim:MSceneObject` (where `mosim:` is the @prefix of http://www.ajan.de/mosim-ns#) created by this node has the following parameters: 
+Basically, an **MSceneObject Description** resource from RDF type `mosim:MSceneObject` (where `mosim:` is the @prefix of http://www.ajan.de/mosim-ns#) has the following parameters: 
 
 * `rdf:type` \<URI\> (`mosim:MSceneObject`)
 * `mosim:id` \<xsd:string\> (MSceneObject.ID)
