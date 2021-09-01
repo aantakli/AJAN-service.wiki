@@ -227,7 +227,7 @@ _:abce # Instance URI
 
 **States:** SUCCEEDED || FAILED
 
-**Description:** *A SBT MOSIM Get Available MMUs node .*
+**Description:** *A SBT MOSIM Get Available MMUs node This node reads available MMUs from a specified MOSIM **Register Service** (Launcher) and stores their description in the form of RDF into the agent's knowledge base (bt:targetBase). For this, the address of the MOSIM **Register Service** must be specified (via SPARQL 1.1 SELECT query with variables: **?host** <string>, **?port** <integer>), as well as the location of the read **MMU Descriptions**. If the result of said query is empty, the query itself is incorrect, or no connection can be made to the **Register Service**, this node is missing and has the status FAILED, otherwise SUCCEEDED.*
 
 ### Properties
 
@@ -267,7 +267,7 @@ _:abce # Instance URI
 
 ### SBT Node output in [Turtle/RDF] (comments strat with: #)
 
-#### MMU Destription stored in the Target Base
+#### MMU Description of the UnityLocomotionMMU MMU stored in the Target Base
 
 ```rdf
 
