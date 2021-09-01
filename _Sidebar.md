@@ -10,4 +10,5 @@
   * [Plugin Nodes](https://github.com/aantakli/AJAN-service/wiki/SPARQL-BT-Plugin-Nodes)
     * [Standard BT Nodes](https://github.com/aantakli/AJAN-service/wiki/Standard-BT-Nodes)
     * [MOSIM Nodes](https://github.com/aantakli/AJAN-service/wiki/MOSIM-Nodes)
+        * [MSceneObject RDF](https://github.com/aantakli/AJAN-service/wiki/MSceneObject-RDF)
 * [AJAN Actions](https://github.com/aantakli/AJAN-service/wiki/AJAN-Actions)
