@@ -345,16 +345,16 @@ _:abce # MMU Description Instance URI
 
 Basically, an **MSceneObject Description** resource from RDF type `bt-mosim:MSceneObject` (where `bt-mosim:` is the @prefix of http://www.ajan.de/behavior/mosim-ns#) created by this node has the following parameters: 
 
-* MSceneObject.ID: `bt-mosim:id` \<xsd:string\>
-* MSceneObject.Name: `rdfs:label` \<xsd:string\>
-* MSceneObject: `bt-mosim:object` \<xsd:string\> (Base64 encoded Object Representation)
+* `bt-mosim:id` \<xsd:string\> (MSceneObject.ID)
+* `rdfs:label` \<xsd:string\> (MSceneObject.Name)
+* `bt-mosim:object` \<xsd:string\> (Base64 encoded MSceneObject Representation)
 
 Optional MSceneObject.Properties:
-* "type": `rdf:type` \<URI\> (URI based on the type property within the MSceneObject: http://www.dfki.de/mosim-ns + "type"-value)
-* "contains": `bt-mosim:contains` \<xsd:string\> (MSceneObject.ID of containing object based on the type property "contains"-value)
-* "initialLocation": `bt-mosim:initialLocation` \<xsd:string\> (URI based on the linked object based on the type property "initialLocation"-value)
-* "isLocatedAt": `bt-mosim:isLocatedAt` \<xsd:string\> (URI based on the linked object based on the type property "initialLocation"-value)
-* "finalLocation": `bt-mosim:finalLocation` \<xsd:string\> (URI based on the linked object based on the type property "initialLocation"-value)
+* `rdf:type` \<URI\> (MSceneObject.Properties["type"]: http://www.dfki.de/mosim-ns + "type"-value)
+* `bt-mosim:contains` \<xsd:string\> (MSceneObject.Properties["contains"]: MSceneObject.ID of containing object)
+* `bt-mosim:initialLocation` \<URI\> (MSceneObject.Properties["initialLocation"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
+* `bt-mosim:isLocatedAt` \<URI\> (MSceneObject.Properties["isLocatedAt"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
+* `bt-mosim:finalLocation` \<URI\> (MSceneObject.Properties["finalLocation"]: "tcp://" + host + ":" + port + "/" + MSceneObject.ID)
 
 #### MMU Description of the UnityLocomotionMMU MMU visualized in the MOSIM Launcher
 
