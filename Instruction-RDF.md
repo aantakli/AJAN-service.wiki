@@ -1,4 +1,4 @@
-An Instruction Resource is the result of a executed MMU as described in chapter [MOSIM Plugin Action Definitions](https://github.com/aantakli/AJAN-service/wiki/Action-Definitions).
+An **Instruction Description** resource is the result of a executed MMU as described in chapter [MOSIM Plugin Action Definitions](https://github.com/aantakli/AJAN-service/wiki/Action-Definitions).
 
 Basically, an **Instruction Description** resource from RDF type `mosim:Instruction` (where `mosim:` is the @prefix of http://www.ajan.de/mosim-ns#) has the following parameters: 
 
