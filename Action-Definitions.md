@@ -195,8 +195,8 @@ mosim:finalEvent
 			WHERE {
 				?instruction mosim:mmu ?mmu .
 				OPTIONAL {
-					?instruction mosim:mmuProperty ?property .
 					?instruction mosim:actionName ?actionName .
+					?instruction mosim:mmuProperty ?property .
 					?instruction mosim:constraint ?constraint .
 					?instruction mosim:startCondition ?startCond .
 					?instruction mosim:endCondition ?endCond .
