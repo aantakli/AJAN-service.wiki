@@ -41,6 +41,9 @@
 	] ;
 ```
 
+### MMU Input needed to run a *Locomotion/Walk* MMU
+
+![](https://github.com/aantakli/AJAN-service/blob/master/images/WalkMMU.png)
 
 ### Example Action Input for a *Locomotion/Walk* MMU in [Turtle/RDF] (comments strat with: #)
 
