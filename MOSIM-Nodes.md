@@ -326,7 +326,7 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 | Property (RDF)          | Value (RDF) |
 |-------------------------|-------------|
 | Namespace (@prefix bt-mosim:) | URL (<http://www.ajan.de/behavior/mosim-ns#>) |
-| Type (rdf:type)         | Register Listener Node (bt-mosim:GetScene) |
+| Type (rdf:type)         | Get Avatar Transform Node (bt-mosim:GetAvatarTransform) |
 | Class (rdfs:subClassOf) | Leaf Node (bt:Leaf) |
 | Label (rdfs:label)      | \<string\> (\"some label\"^^xsd:string) |
 | Avatar ID (bt-mosim:avatarID) | SELECT Query (bt:SelectQuery); Variables: ?uri ?avatarID |
@@ -370,6 +370,87 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 				?cosim mosim:host ?host .
 				?cosim mosim:port ?port .
 		}"""^^xsd:string ;
+	] ;
+	bt:targetBase ajan:AgentKnowledge .
+```
+<hr>
+<br>
+
+## SPARQL-BT MOSIM Get Walk Points
+
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/MOSIMPlugin/src/main/java/de/dfki/asr/ajan/pluginsystem/mosimplugin/extensions/GetWalkPoints.java
+
+**States:** SUCCEEDED || FAILED
+
+**Description:** *A SBT MOSIM MOSIM Get Avatar Transform node reads the current avatar transform which is relevant for path planning. For this, a connection to the MOSIM **Skeleton Service** (`bt-mosim:host`) is established via MSkeletonAccess and the MTransform is queried via the Avatar ID (`bt-mosim:avatarID`). The received MTransform is then translated as an RDF dataset and the agent's knowledge base (`bt:targetBase`) is updated with this dataset. For this, the Avatar URI and ID `bt-mosim:avatarID` must be selected (via SPARQL 1.1 SELECT query with variables: **?uri** <string>, **?avatarID** <integer>), and the address `bt-mosim:host` of the MOSIM **Skeleton Service** must be specified (via SPARQL 1.1 SELECT query with variables: **?host** <string>, **?port** <integer>), as well as the location `bt:targetBase` of the RDF representation of the read **MTransform**. If the result of said queries is empty, the query itself is incorrect, no connection can be made to the **Skelleton service** or the Avatar ID is incorrect, this node is failing and has the status FAILED, otherwise SUCCEEDED. Usually the host adress of the **Skeleton Service** and the URI of the avatar and its ID are already available to the agent and can be queried via `mosim:SkeletonAccess` and `mosim:Avatar` as shown in the following example. The structure of an **MTransform** in AJAN is shown in the chapter [MSceneObject RDF](https://github.com/aantakli/AJAN-service/wiki/MSceneObject-RDF).*
+
+### Properties
+
+| Property (RDF)          | Value (RDF) |
+|-------------------------|-------------|
+| Namespace (@prefix bt-mosim:) | URL (<http://www.ajan.de/behavior/mosim-ns#>) |
+| Type (rdf:type)         | Register Listener Node (bt-mosim:GetWalkPoints) |
+| Class (rdfs:subClassOf) | Leaf Node (bt:Leaf) |
+| Label (rdfs:label)      | \<string\> (\"some label\"^^xsd:string) |
+| Host (bt-mosim:host) | SELECT Query (bt:SelectQuery); Variables: ?host ?port |
+| Scene Objects (bt-mosim:sceneObjects) | SELECT Query (bt:SelectQuery); Variables: ?object |
+| Walk Target (bt-mosim:walkTarget) | SELECT Query (bt:SelectQuery); Variables: ?object |
+| Target Base (bt:targetBase) | \<URI\> (\"http://...\"^^xsd:anyUri) |
+
+### Example in [Turtle/RDF] (comments strat with: #)
+
+```rdf
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bt: <http://www.ajan.de/behavior/bt-ns#> .
+@prefix ajan: <http://www.ajan.de/ajan-ns#> .
+@prefix bt-mosim: <http://www.ajan.de/behavior/mosim-ns#> .
+
+:GetWalkPointsX # Instance URI
+	a bt-mosim:GetWalkPoints;
+	rdfs:label "GetWalkPointsX"^^xsd:string ;
+	bt-mosim:host [
+		a bt:SelectQuery ;
+		bt:originBase ajan:AgentKnowledge ;
+		bt:sparql """
+			PREFIX mosim: <http://www.dfki.de/mosim-ns#>
+			PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+			SELECT ?host ?port 
+			WHERE {
+				VALUES ?host { "127.0.0.1" }
+				VALUES ?port { 8905 }
+			}"""^^xsd:string ;
+	] ;
+	bt-mosim:sceneObjects [
+		a bt:SelectQuery ;
+		bt:originBase ajan:AgentKnowledge ;
+		bt:sparql """
+			PREFIX mosim: <http://www.dfki.de/mosim-ns#>
+			PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+			SELECT ?object
+			WHERE {
+				?scObj rdf:type mosim:MSceneObject .
+				?scObj rdfs:label  ?label .
+				?scObj mosim:object ?object .
+			        MINUS {
+			               ?scObj rdf:type mosim:Part .
+			        }
+			}"""^^xsd:string ;
+	] ;
+	bt-mosim:walkTarget [
+		a bt:SelectQuery ;
+		bt:originBase ajan:AgentKnowledge ;
+		bt:sparql """
+			PREFIX mosim: <http://www.dfki.de/mosim-ns#>
+			PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+			PREFIX test: <http://test/>
+			SELECT ?object
+			WHERE {
+			        test:WalkTarget rdf:value ?target .
+				?target rdf:type mosim:MSceneObject .
+				?target mosim:object ?object .
+			}"""^^xsd:string ;
 	] ;
 	bt:targetBase ajan:AgentKnowledge .
 ```
