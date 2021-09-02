@@ -62,31 +62,36 @@ To execute an AJAN action, whether *ServiceAction* or *PluginAction* based, with
 
 As shown in the *Consumable*, basically two pieces of information are needed to execute an MMU with AJAN: (1) a instruction resource `?instruction` with a the *Motion Type* `mosim:mmu` (<xsd:sting>); (2) information about the *CoSimulator* `mosim:CoSimulator` with its host address `mosim:host` (\<xsd:sting\>) and port `mosim:port` (\<xsd:integer\>) to be used. Optionally, MInstruction properties `mosim:mmuProperty` (\<URI\> whith whole resource description), constraints `mosim:constraint` (\<URI\> whith whole resource description), start `mosim:startCondition` (\<xsd:sting\>) and end `mosim:endCondition` (\<xsd:sting\>) conditions, and an action name `mosim:actionName` (\<xsd:sting\>) can be specified. If and which of these data must be defined depends on the MMU to be used.
 
-**CoSimulator Resource:** (represented in the example with `?cosim`) 
-
-Basically, the needed **CoSimulator** resource from RDF type `mosim:CoSimulator` (where `mosim:` is the @prefix of http://www.ajan.de/mosim-ns#) has the following parameters: 
+#### CoSimulator Resource:
+Basically, the needed **CoSimulator** resource (represented in the example with `?cosim`) from RDF type `mosim:CoSimulator` (where `mosim:` is the @prefix of http://www.ajan.de/mosim-ns#) has the following parameters: 
 
 * `rdf:type` \<URI\> (`mosim:CoSimulator`)
 * `mosim:host` \<xsd:string\> (e.g. "http://localhost")
 * `mosim:port` \<xsd:integer\> (e.g. 9009)
 
-**Instruction Resource:** (represented in the example with `?instruction`) 
-
-Basically, the needed **MInstruction** resource from RDF type `mosim:MInstruction` (where `mosim:` is the @prefix of http://www.ajan.de/mosim-ns#) has the following parameters: 
+#### Instruction Resource:
+Basically, the needed **MInstruction** resource (represented in the example with `?instruction`) from RDF type `mosim:MInstruction` (where `mosim:` is the @prefix of http://www.ajan.de/mosim-ns#) has the following parameters: 
 
 * `rdf:type` \<URI\> (`mosim:MInstruction`)
 * `mosim:mmu` \<xsd:string\> (e.g. "Locomotion/Walk")
 
-Optional **MInstruction.Properties<string,string>**:
+Optional **Action Name**:
+* `mosim:actionName` \<xsd:string\> (e.g. "WalkX")
+
+Optional **MInstruction.Properties<string,string>**: 
 * `mosim:mmuProperty` \<URI_Pr\> (single Property<string,string>; multiple properties can be defined)
 * \<URI_Pr\> `rdf:type` \<URI\> (`mosim:MProperty`)
 * \<URI_Pr\> `mosim:key` \<xsd:string\> (e.g. "TargetID")
 * \<URI_Pr\> `mosim:value` \<xsd:string\> (e.g. "1")
 
-Optional **MInstruction.Constraints<MConstraint>**:
+Optional **MInstruction.Constraints<MConstraint>**: 
 * `mosim:constraint` \<URI_Cs\> (single MConstraint; multiple constraints can be defined)
 * \<URI_Cs\> `rdf:type` \<URI\> (`mosim:MConstraint`)
 * \<URI_Cs\> `mosim:object` \<xsd:string\> (Base64 data, e.g. "fsdfsdf845njksnfi2348hjsdv...")
+
+Optional **Conditions**:
+* `mosim:startCondition` \<xsd:string\>
+* `mosim:endCondition` \<xsd:string\>
 
 ### Producible
 
