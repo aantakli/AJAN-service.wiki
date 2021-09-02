@@ -29,7 +29,7 @@ In order for AJAN to create and execute an MInstruction with said properties and
 
 **Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/MOSIMPlugin/src/main/java/de/dfki/asr/ajan/pluginsystem/mosimplugin/extensions/instructions/MMUInstruction.java
 
-To execute a synchronous MMU in AJAN this *Action Definition* is needed.
+To execute a MMU synchronously in AJAN this *Action Definition* is needed. The *Pose/Idle* could be seen as an example for a synchronous execution of a MMU.
 
 To execute an AJAN action, whether *ServiceAction* or *PluginAction* based, with an *Action Definition*, an *Action Input* with said information is required. What information is needed is specified with a Consumable. In the case of this action definition, the following Consumable is used:
 
