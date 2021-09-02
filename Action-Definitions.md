@@ -69,6 +69,15 @@ Basically, the needed **CoSimulator** resource (represented in the example with 
 * `mosim:host` \<xsd:string\> (e.g. "http://localhost")
 * `mosim:port` \<xsd:integer\> (e.g. 9009)
 
+```rdf
+@prefix mosim: <http://www.dfki.de/mosim-ns#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+_:cosim rdf:type mosim:CoSimulator .
+_:cosim mosim:host "http://localhost" .
+_:cosim mosim:port 9011 .
+```
+
 <br>
 
 #### Instruction Resource:
@@ -94,6 +103,20 @@ Optional **MInstruction.Constraints<MConstraint>**:
 Optional **Conditions**:
 * `mosim:startCondition` \<xsd:string\>
 * `mosim:endCondition` \<xsd:string\>
+
+```rdf
+@prefix mosim: <http://www.dfki.de/mosim-ns#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+test:Instruction mosim:mmu "Locomotion/Walk" .
+test:Instruction mosim:actionName "Walk" .
+test:Instruction mosim:mmuProperty test:TargetProperty .
+	
+test:TargetProperty mosim:key "TargetID" .
+test:TargetProperty mosim:value 12 .
+```
+
+<br>
 
 ### Producible
 
