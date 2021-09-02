@@ -139,6 +139,8 @@ test:Constraint mosim:object ?object .
 	] ;
 ```
 
+<br>
+
 ### Action Input example for a *Locomotion/Walk* MMU in [Turtle/RDF] (comments strat with: #)
 
 ```rdf
