@@ -18,7 +18,7 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 			ASK
 			WHERE {
 				?instruction mosim:mmu ?mmu .
-				OPTIONAL { \n" +
+				OPTIONAL {
 					?instruction mosim:mmuProperty ?property .
 					?instruction mosim:actionName ?actionName .
 					?instruction mosim:constraint ?constraint .
