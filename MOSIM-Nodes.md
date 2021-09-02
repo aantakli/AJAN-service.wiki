@@ -43,8 +43,8 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 		}"""^^xsd:string ;
 	] .
 ```
-
 <hr>
+<br>
 
 ## SPARQL-BT MOSIM Delete Callback Server (opposite of: SPARQL-BT MOSIM Create Callback Server)
 
@@ -87,8 +87,8 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 		}"""^^xsd:string ;
 	] .
 ```
-
 <hr>
+<br>
 
 ## SPARQL-BT MOSIM Register Listener
 
@@ -152,8 +152,8 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 	] ;
 	bt:targetBase ajan:AgentKnowledge .
 ```
-
 <hr>
+<br>
 
 ## SPARQL-BT MOSIM Unregister Listener (opposite of: SPARQL-BT MOSIM Register Listener)
 
@@ -210,8 +210,8 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 	] ;
 	bt:targetBase ajan:AgentKnowledge .
 ```
-
 <hr>
+<br>
 
 ## SPARQL-BT MOSIM Get Available MMUs
 
@@ -260,8 +260,8 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 	] ;
 	bt:targetBase ajan:AgentKnowledge .
 ```
-
 <hr>
+<br>
 
 ## SPARQL-BT MOSIM Get Scene
 
@@ -311,6 +311,7 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 	bt:targetBase ajan:AgentKnowledge .
 ```
 <hr>
+<br>
 
 ## SPARQL-BT MOSIM Get Avatar Transform
 
@@ -373,3 +374,4 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 	bt:targetBase ajan:AgentKnowledge .
 ```
 <hr>
+<br>
