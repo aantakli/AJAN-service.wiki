@@ -5,25 +5,33 @@ Basically, an **Instruction Description** resource from RDF type `mosim:Instruct
 * `rdf:type` \<URI\> (`mosim:Instruction`)
 * `mosim:mmu` \<xsd:string\> (Motion Type; e.g. "Pose/Idle")
 * `mosim:actionName` \<xsd:string\> (Action Name; e.g. "IdleX")
-* `mosim:instructionID` \<xsd:string\> (UUID of the Instruction; e.g. "wwwfsdfsf-dfh44-adsdvy65-fe61")
+* `mosim:instructionID` \<xsd:string\> (UUID of the Instruction; e.g. "27bdc2d4-82b9-4723-9a7a-52c1ac03b9dd")
 * `mosim:actionURL` \<xsd:string\> (URL of the SBT Action Node; e.g. http://localhost:8090/rdf4j/repositories/behaviors#IdleTest)
-* `mosim:actionID` \<xsd:string\> (UUID of the SBT Action Node; e.g. "sfsf-dfh444-adsdsvy65-66612fas")
+* `mosim:actionID` \<xsd:string\> (UUID of the SBT Action Node; e.g. "a1f5e47a-a2a0-4f7cac1fbfd931d51ad1")
 * `mosim:timestamp` \<xsd:string\> (Timestamp in the form of "yyyy-MM-dd'T'HH:mm:ss.SSSZ")
 
 Optional **Instruction Definition**:
-* `mosim:pathLength` \<xsd:double\> (Length of the Path to that MWalkPoint)
+* `mosim:jsonInstruction` \<xsd:string\> (JSON representation of a MInstruction)
 
 #### MWalkPoint resource example stored in the Agent Knowledge
 
 ```rdf
 @prefix mosim: <http://www.ajan.de/mosim-ns#> .
 
-_:abce # MWalkPoint Instance URI
-	rdf:type mosim:MWalkPoint ;
-	mosim:transfrom [
-		rdf:type mosim:MTransform ;
-		mosim:id "1" ;
-		mosim:object "asfafasffe4bl33333jnfoipn8824eo1oiri8035351..." ] ;
-	mosim:pathLength "2.0"^^xsd:double . # Optional
+_:abce # Instruction Instance URI
+	rdf:type mosim:Instruction ;
+	mosim:mmu mosim:Instruction ;
+	mosim:actionName "IdleX" ;
+	mosim:instructionID "27bdc2d4-82b9-4723-9a7a-52c1ac03b9dd" ;
+	mosim:actionURL mosim:Instruction ;
+	mosim:actionID mosim:Instruction ;
+	mosim:timestamp "2021-09-01'T'14:55:34.3455"^^xsd:string ;
+	mosim:jsonInstruction "{
+		'ID':'27bdc2d4-82b9-4723-9a7a-52c1ac03b9dd',
+		'Name':'IdleX',
+		'MotionType':'Pose/Idle',
+		'Properties':null,'Constraints':null,
+		'StartCondition':null,'EndCondition':null,
+		'Action':null,'Instructions':null,'..." ;
 
 ```
