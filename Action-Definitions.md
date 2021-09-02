@@ -2,7 +2,7 @@ In AJAN, MMUs are executed using the action nodes described in chapter [AJAN Act
 
 To be able to execute a MMU in MOSIM, so-called **MInstructions** are required. To be able to execute an MInstruction three data are needed in general: a name and a generated ID of this instruction; and to know which MMU is to be executed, the motion type or the ID of the MMU to be used. 
 
-But in most cases a MMU needs more context information to create an animation. For this a MInstruction has two more fields or lists. The **MInstruction.Properties** list contains string-based key-value pairs with required or optional properties. The second list **MInstruction.Constraints** contains **MConstraints**. Below is an example shown of the of *Locomotion/Walk* MMU with its listed properties or parameters and how to create an MInstruction for that MMU in C# and execute it:
+But in most cases a MMU needs more context information to create an animation. For this a MInstruction has two more fields or lists. The **MInstruction.Properties** list contains string-based key-value pairs with required or optional properties. The second list **MInstruction.Constraints** contains **MConstraints**. Below is an example shown of the of *Locomotion/Walk* MMU with its listed properties or parameters and how to create and execute an MInstruction for that MMU in C#:
 
 #### MMU Input needed to run a *Locomotion/Walk* MMU
 
