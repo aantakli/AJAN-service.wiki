@@ -288,10 +288,14 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 		a bt:SelectQuery ;
 		bt:originBase ajan:AgentKnowledge ;
 		bt:sparql """
-			SELECT ?host ?port
+			PREFIX mosim: <http://www.dfki.de/mosim-ns#>
+			PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+			SELECT ?host ?port 
 			WHERE {
-				VALUES (?host ?port) { ("http://localhost", 9000) }
-		}"""^^xsd:string ;
+				?scene rdf:type mosim:Scene .
+				?scene mosim:host ?host .
+				?scene mosim:port ?port .
+			}"""^^xsd:string ;
 	] ;
 	bt:targetBase ajan:AgentKnowledge .
 ```
@@ -330,13 +334,29 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 :GetAvatarTransformX # Instance URI
 	a bt-mosim:GetAvatarTransform;
 	rdfs:label "GetAvatarTransformX"^^xsd:string ;
+	bt-mosim:avatarID [
+		a bt:SelectQuery ;
+		bt:originBase ajan:AgentKnowledge ;
+		bt:sparql """
+			PREFIX mosim: <http://www.dfki.de/mosim-ns#>
+			PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+			SELECT ?uri ?avatarID 
+			WHERE {
+				?uri rdf:type mosim:Avatar .
+				?uri mosim:id ?avatarID .
+			}"""^^xsd:string ;
+	] ;
 	bt-mosim:host [
 		a bt:SelectQuery ;
 		bt:originBase ajan:AgentKnowledge ;
 		bt:sparql """
-			SELECT ?host ?port
+			PREFIX mosim: <http://www.dfki.de/mosim-ns#>
+			PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+			SELECT ?host ?port 
 			WHERE {
-				VALUES (?host ?port) { ("http://localhost", 9099) }
+				?cosim rdf:type mosim:SkeletonAccess .
+				?cosim mosim:host ?host .
+				?cosim mosim:port ?port .
 		}"""^^xsd:string ;
 	] ;
 	bt:targetBase ajan:AgentKnowledge .
