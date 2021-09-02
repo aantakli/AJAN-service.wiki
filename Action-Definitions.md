@@ -69,6 +69,8 @@ Basically, the needed **CoSimulator** resource (represented in the example with 
 * `mosim:host` \<xsd:string\> (e.g. "http://localhost")
 * `mosim:port` \<xsd:integer\> (e.g. 9009)
 
+<br>
+
 #### Instruction Resource:
 Basically, the needed **MInstruction** resource (represented in the example with `?instruction`) from RDF type `mosim:MInstruction` (where `mosim:` is the @prefix of http://www.ajan.de/mosim-ns#) has the following parameters: 
 
