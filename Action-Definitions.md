@@ -21,7 +21,7 @@ this.CoSimulator.AssignInstruction(walkInstruction, currentState);
 
 As can be seen, the *Locomotion/Walk* MMU needs a defined TargetID or TargetName as property to know to which target the avatar should walk through this MMU. In the shown C# example a MSceneObject with the name "WalkTarget" is read and its ID is passed to the MMU.
 
-In order for AJAN to create and execute an MInstruction with said properties and constraints, the required information must be read out via an SBT Action node as *Action Input*.
+In order for AJAN to create and execute an MInstruction with said properties and constraints, the required information must be read out via an SBT Action node as *Action Input* and is used by an *Action Definition* to send the *CoSimulator the Thrift based MInstruction instruction.
 
 <br>
 
