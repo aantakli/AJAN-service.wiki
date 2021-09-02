@@ -178,9 +178,7 @@ _:cosim mosim:port 9011 .
 
 To execute a MMU synchronously in AJAN this *Action Definition* is needed. Here an MMU is executed and then considered as finished without waiting for a corresponding event (e.g. "end") from the *CoSimulator*. But this means that AJAN does not notice if a MMU is not executable. The *Pose/Idle* could be seen as an example for a synchronous execution of a MMU, where AJAN does not have to wait until this is completed, as it must be explicitly terminated.
 
-Since the not waiting for an event is the only difference between the **MMUInstruction** presented here and the **AsyncMMUInstruction** described earlier, this *Action Definition* will not be discussed further below. 
-
-mosim:finalEvent
+Since the not waiting for an event is the only difference between the **MMUInstruction** presented here and the **AsyncMMUInstruction** described earlier, this *Action Definition* will not be discussed further below. The only difference for the *Action Input* to be defined is that the field or property `mosim:finalEvent` is not considered for action execution and thus not considered by Consumable shown below.
 
 ### Consumable
 
