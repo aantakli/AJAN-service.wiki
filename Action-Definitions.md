@@ -86,7 +86,7 @@ Basically, the needed **MInstruction** resource (represented in the example with
 * `rdf:type` \<URI\> (`mosim:MInstruction`)
 * `mosim:mmu` \<xsd:string\> (e.g. "Locomotion/Walk")
 
-Optional **Action Name**:
+Optional **Action Name**: AJAN specific and only used, if a instruction needs to be accessed via its "Name" later in the SBT.
 * `mosim:actionName` \<xsd:string\> (e.g. "WalkX")
 
 Optional **MInstruction.Properties<string,string>**: 
