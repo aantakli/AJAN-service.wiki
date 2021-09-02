@@ -45,9 +45,9 @@
 ### Example Action Input for a *Locomotion/Walk* MMU in [Turtle/RDF] (comments strat with: #)
 
 ```rdf
-PREFIX mosim: <http://www.dfki.de/mosim-ns#>
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-PREFIX test: <http://test/>
+@prefix mosim: <http://www.dfki.de/mosim-ns#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix test: <http://test/> .
 
 test:Instruction mosim:mmu "Locomotion/Walk" .
 test:Instruction mosim:actionName "Walk" .
