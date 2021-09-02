@@ -185,6 +185,7 @@ _:cosim mosim:port 9011 .
 			WHERE {
 				?instruction mosim:mmu ?mmu .
 				OPTIONAL {
+					?instruction mosim:finalEvent ?event .
 					?instruction mosim:mmuProperty ?property .
 					?instruction mosim:actionName ?actionName .
 					?instruction mosim:constraint ?constraint .
