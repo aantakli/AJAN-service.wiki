@@ -47,9 +47,9 @@ To execute an AJAN action, whether *ServiceAction* or *PluginAction* based, with
 				?instruction rdf:type mosim:MInstruction .
 				?instruction mosim:mmu ?mmu .
 				OPTIONAL {
+					?instruction mosim:actionName ?actionName .
 					?instruction mosim:finalEvent ?event .
 					?instruction mosim:mmuProperty ?property .
-					?instruction mosim:actionName ?actionName .
 					?instruction mosim:constraint ?constraint .
 					?instruction mosim:startCondition ?startCond .
 					?instruction mosim:endCondition ?endCond .
