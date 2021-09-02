@@ -29,7 +29,7 @@ In order for AJAN to create and execute an MInstruction with said properties and
 
 **Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/MOSIMPlugin/src/main/java/de/dfki/asr/ajan/pluginsystem/mosimplugin/extensions/instructions/MMUInstruction.java
 
-To execute a MMU synchronously in AJAN this *Action Definition* is needed. The *Pose/Idle* could be seen as an example for a synchronous execution of a MMU.
+To execute a MMU synchronously in AJAN this *Action Definition* is needed. Here an MMU is executed and then considered as finished without waiting for a corresponding event (e.g. "end") from the *CoSimulator*. But this means that AJAN does not notice if a MMU is not executable. The *Pose/Idle* could be seen as an example for a synchronous execution of a MMU, where AJAN does not have to wait until this is completed, as it must be explicitly terminated. 
 
 To execute an AJAN action, whether *ServiceAction* or *PluginAction* based, with an *Action Definition*, an *Action Input* with said information is required. What information is needed is specified with a Consumable. In the case of this action definition, the following Consumable is used:
 
