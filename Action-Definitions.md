@@ -25,9 +25,9 @@ In order for AJAN to create and execute an MInstruction with said properties and
 
 <br>
 
-## SPARQL-BT MOSIM MMU Instruction (synchronous)
+## SPARQL-BT MOSIM Async MMU Instruction (Asynchronous)
 
-**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/MOSIMPlugin/src/main/java/de/dfki/asr/ajan/pluginsystem/mosimplugin/extensions/instructions/MMUInstruction.java
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/MOSIMPlugin/src/main/java/de/dfki/asr/ajan/pluginsystem/mosimplugin/extensions/instructions/AsyncMMUInstruction.java
 
 To execute a MMU synchronously in AJAN this *Action Definition* is needed. Here an MMU is executed and then considered as finished without waiting for a corresponding event (e.g. "end") from the *CoSimulator*. But this means that AJAN does not notice if a MMU is not executable. The *Pose/Idle* could be seen as an example for a synchronous execution of a MMU, where AJAN does not have to wait until this is completed, as it must be explicitly terminated. 
 
@@ -47,6 +47,7 @@ To execute an AJAN action, whether *ServiceAction* or *PluginAction* based, with
 				?instruction rdf:type mosim:MInstruction .
 				?instruction mosim:mmu ?mmu .
 				OPTIONAL {
+					?instruction mosim:finalEvent ?event .
 					?instruction mosim:mmuProperty ?property .
 					?instruction mosim:actionName ?actionName .
 					?instruction mosim:constraint ?constraint .
@@ -91,6 +92,9 @@ Basically, the needed **MInstruction** resource (represented in the example with
 
 Optional **Action Name**: AJAN specific and only used, if a instruction needs to be accessed via its "Name" later in the SBT.
 * `mosim:actionName` \<xsd:string\> (e.g. "WalkX")
+
+Optional **Final Event**: An additional MMU-based event that AJAN listens for to recognize an AsyncMMUInstruction-based action as completed.
+* `mosim:finalEvent` \<xsd:string\> (e.g. "PositioningFinished")
 
 Optional **MInstruction.Properties<string,string>**: 
 * `mosim:mmuProperty` \<URI_Pr\> (single Property<string,string>; multiple properties can be defined)
@@ -168,9 +172,15 @@ _:cosim mosim:port 9011 .
 <hr>
 <br>
 
-## SPARQL-BT MOSIM Async MMU Instruction (Asynchronous)
+## SPARQL-BT MOSIM Async MMU Instruction (Synchronous)
 
-**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/MOSIMPlugin/src/main/java/de/dfki/asr/ajan/pluginsystem/mosimplugin/extensions/instructions/AsyncMMUInstruction.java
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/MOSIMPlugin/src/main/java/de/dfki/asr/ajan/pluginsystem/mosimplugin/extensions/instructions/MMUInstruction.java
+
+To execute a MMU synchronously in AJAN this *Action Definition* is needed. Here an MMU is executed and then considered as finished without waiting for a corresponding event (e.g. "end") from the *CoSimulator*. But this means that AJAN does not notice if a MMU is not executable. The *Pose/Idle* could be seen as an example for a synchronous execution of a MMU, where AJAN does not have to wait until this is completed, as it must be explicitly terminated.
+
+Since the not waiting for an event is the only difference between the **MMUInstruction** presented here and the **AsyncMMUInstruction** described earlier, this *Action Definition* will not be discussed further below. 
+
+mosim:finalEvent
 
 ### Consumable
 
@@ -185,7 +195,6 @@ _:cosim mosim:port 9011 .
 			WHERE {
 				?instruction mosim:mmu ?mmu .
 				OPTIONAL {
-					?instruction mosim:finalEvent ?event .
 					?instruction mosim:mmuProperty ?property .
 					?instruction mosim:actionName ?actionName .
 					?instruction mosim:constraint ?constraint .
