@@ -458,3 +458,116 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 ```
 <hr>
 <br>
+
+## SPARQL-BT MOSIM Get Walk Points
+
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/MOSIMPlugin/src/main/java/de/dfki/asr/ajan/pluginsystem/mosimplugin/extensions/GetWalkPoints.java
+
+**States:** SUCCEEDED || FAILED
+
+**Description:** *A SBT MOSIM MOSIM Get Walk Points node is used to calculate reachable walk points to a MSceneObject. The MOSIM **Walk Point Estimation Service** is used for this purpose. This service needs the target object, and a list of other MSceneObjects in the scene (excluding the target object) as input. The result of this service is said walk points in the form of MTransforms, which are stored by AJAN as RDF data in the agent's knowledge base. These RDF walk points can then be used for path planning to the target object.*
+
+*For this, the address `bt-mosim:host` of the MOSIM **Walk Point Estimation Service** must be specified (via SPARQL 1.1 SELECT query with variables: **?host** <string>, **?port** <integer>), the target object `bt:walkTarget` and the other MSceneObjects `bt:sceneObjects` needs to be selected (each via SPARQL 1.1 SELECT query with variables: **?object** <string>; **?object** is the Base64 representation of said MSceneObjects), as well as the location `bt:targetBase` of the RDF representation of the read **MTransform**. If the result of said queries is empty, the queries themself are incorrect, no connection can be made to the **Walk Point Estimation Service**, or no walk points couald be found, this node is failing and has the status FAILED, otherwise SUCCEEDED. Usually the needed MSceneObjects are already available to the agent and can be queried via `mosim:MSceneObject` as shown in the following example. The structure of a **Walk Point** in AJAN is shown in the chapter [MWalkPoint RDF](https://github.com/aantakli/AJAN-service/wiki/MWalkPoint-RDF).*
+
+### Properties
+
+| Property (RDF)          | Value (RDF) |
+|-------------------------|-------------|
+| Namespace (@prefix bt-mosim:) | URL (<http://www.ajan.de/behavior/mosim-ns#>) |
+| Type (rdf:type)         | Register Listener Node (bt-mosim:GetWalkPoints) |
+| Class (rdfs:subClassOf) | Leaf Node (bt:Leaf) |
+| Label (rdfs:label)      | \<string\> (\"some label\"^^xsd:string) |
+| Host (bt-mosim:host) | SELECT Query (bt:SelectQuery); Variables: ?host ?port |
+| Scene Objects (bt-mosim:sceneObjects) | SELECT Query (bt:SelectQuery); Variables: ?object |
+| Walk Target (bt-mosim:walkTarget) | Construct Query (bt:ConstructQuery) |
+| Avatar (bt-mosim:avatar) | Construct Query (bt:ConstructQuery) |
+| Target Base (bt:targetBase) | \<URI\> (\"http://...\"^^xsd:anyUri) |
+
+### Example in [Turtle/RDF] (comments strat with: #)
+
+```rdf
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bt: <http://www.ajan.de/behavior/bt-ns#> .
+@prefix ajan: <http://www.ajan.de/ajan-ns#> .
+@prefix bt-mosim: <http://www.ajan.de/behavior/mosim-ns#> .
+
+:GetWalkPointsX # Instance URI
+	a bt-mosim:GetWalkPoints;
+	rdfs:label "GetWalkPointsX"^^xsd:string ;
+	bt-mosim:host [
+		a bt:SelectQuery ;
+		bt:originBase ajan:AgentKnowledge ;
+		bt:sparql """
+			PREFIX mosim: <http://www.dfki.de/mosim-ns#>
+			PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+			SELECT ?host ?port 
+			WHERE {
+				VALUES ?host { "127.0.0.1" }
+				VALUES ?port { 8902 }
+			}"""^^xsd:string ;
+	] ;
+	bt-mosim:sceneObjects [
+		a bt:SelectQuery ;
+		bt:originBase ajan:AgentKnowledge ;
+		bt:sparql """
+			PREFIX mosim: <http://www.dfki.de/mosim-ns#>
+			PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+			SELECT ?object
+			WHERE {
+				?scObj rdf:type mosim:MSceneObject .
+				?scObj rdfs:label  ?label .
+				?scObj mosim:object ?object .
+			        MINUS {
+			               ?scObj rdf:type mosim:Part .
+			        }
+			}"""^^xsd:string ;
+	] ;
+	bt-mosim:walkTarget [
+		a bt:ConstructQuery ;
+		bt:originBase ajan:AgentKnowledge ;
+		bt:sparql """
+			PREFIX mosim: <http://www.dfki.de/mosim-ns#>
+			PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+			CONSTRUCT {
+			        ?uri rdf:type mosim:MWalkPoint .
+				?uri mosim:transform ?transform .
+				?transform mosim:object ?object .
+			}
+			WHERE {
+				?uri rdf:type mosim:MWalkPoint .
+				?uri mosim:transform ?transform .
+				?transform mosim:object ?object .
+				{ 	SELECT ?uri 
+					WHERE {
+						?uri rdf:type mosim:MWalkPoint .
+						MINUS {
+							?uri rdf:type mosim:MWalkPoint .
+							?uri mosim:pathLength ?length .
+						}
+					} LIMIT 1
+				}
+			}"""^^xsd:string ;
+	] ;
+bt-mosim:walkTarget [
+		a bt:ConstructQuery ;
+		bt:originBase ajan:AgentKnowledge ;
+		bt:sparql """
+			PREFIX mosim: <http://www.dfki.de/mosim-ns#>
+			PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+			CONSTRUCT {
+			        ?uri rdf:type mosim:Avatar .
+				?uri mosim:transform ?transform .
+				?transform mosim:object ?object .
+			}
+			WHERE {
+				?uri rdf:type mosim:Avatar .
+				?uri mosim:transform ?transform .
+				?transform mosim:object ?object .
+			}"""^^xsd:string ;
+	] ;
+	bt:targetBase ajan:AgentKnowledge .
+```
+<hr>
+<br>
