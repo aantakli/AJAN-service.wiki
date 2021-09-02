@@ -62,6 +62,8 @@ To execute an AJAN action, whether *ServiceAction* or *PluginAction* based, with
 
 As shown in the *Consumable*, basically two pieces of information are needed to execute an MMU with AJAN: (1) a instruction resource `?instruction` with a the *Motion Type* `mosim:mmu` (<xsd:sting>); (2) information about the *CoSimulator* `mosim:CoSimulator` with its host address `mosim:host` (\<xsd:sting\>) and port `mosim:port` (\<xsd:integer\>) to be used. Optionally, MInstruction properties `mosim:mmuProperty` (\<URI\> whith whole resource description), constraints `mosim:constraint` (\<URI\> whith whole resource description), start `mosim:startCondition` (\<xsd:sting\>) and end `mosim:endCondition` (\<xsd:sting\>) conditions, and an action name `mosim:actionName` (\<xsd:sting\>) can be specified. If and which of these data must be defined depends on the MMU to be used.
 
+<br>
+
 #### CoSimulator Resource:
 Basically, the needed **CoSimulator** resource (represented in the example with `?cosim`) from RDF type `mosim:CoSimulator` (where `mosim:` is the @prefix of http://www.ajan.de/mosim-ns#) has the following parameters: 
 
