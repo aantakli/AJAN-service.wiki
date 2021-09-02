@@ -94,7 +94,7 @@ Optional **MInstruction.Properties<string,string>**:
 * `mosim:mmuProperty` \<URI_Pr\> (single Property<string,string>; multiple properties can be defined)
 * \<URI_Pr\> `rdf:type` \<URI\> (`mosim:MProperty`)
 * \<URI_Pr\> `mosim:key` \<xsd:string\> (e.g. "TargetID")
-* \<URI_Pr\> `mosim:value` \<xsd:string\> (e.g. "1")
+* \<URI_Pr\> `mosim:value` \<xsd:string\> (e.g. "12")
 
 Optional **MInstruction.Constraints<MConstraint>**: 
 * `mosim:constraint` \<URI_Cs\> (single MConstraint; multiple constraints can be defined)
@@ -112,13 +112,13 @@ Optional **Conditions**:
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 
 test:Instruction mosim:mmu "Locomotion/Walk" .
-test:Instruction mosim:actionName "Walk" .
+test:Instruction mosim:actionName "WalkX" .
 test:Instruction mosim:mmuProperty test:TargetProperty .
 test:Instruction mosim:constraint test:Constraint .
 
 test:TargetProperty rdf:type mosim:MProperty .
 test:TargetProperty mosim:key "TargetID" .
-test:TargetProperty mosim:value 12 .
+test:TargetProperty mosim:value "12" .
 
 test:Constraint rdf:type mosim:MConstraint .
 test:Constraint mosim:object ?object .
@@ -139,7 +139,7 @@ test:Constraint mosim:object ?object .
 	] ;
 ```
 
-### Example Action Input for a *Locomotion/Walk* MMU in [Turtle/RDF] (comments strat with: #)
+### Action Input example for a *Locomotion/Walk* MMU in [Turtle/RDF] (comments strat with: #)
 
 ```rdf
 @prefix mosim: <http://www.dfki.de/mosim-ns#> .
@@ -147,11 +147,12 @@ test:Constraint mosim:object ?object .
 @prefix test: <http://test/> .
 
 test:Instruction mosim:mmu "Locomotion/Walk" .
-test:Instruction mosim:actionName "Walk" .
+test:Instruction mosim:actionName "WalkX" .
 test:Instruction mosim:mmuProperty test:TargetProperty .
 	
+test:TargetProperty rdf:type mosim:MProperty .
 test:TargetProperty mosim:key "TargetID" .
-test:TargetProperty mosim:value 12 .
+test:TargetProperty mosim:value "12" .
 
 _:cosim rdf:type mosim:CoSimulator .
 _:cosim mosim:host "http://localhost" .
