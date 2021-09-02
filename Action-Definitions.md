@@ -59,7 +59,7 @@ To execute an AJAN action, whether *ServiceAction* or *PluginAction* based, with
 	] ;
 ```
 
-
+As shown in the *Consumable*, basically two pieces of information are needed to execute an MMU with AJAN: (1) the *Motion Type* `mosim:mmu` (<xsd:sting>); (2) information about the *CoSimulator* `mosim:CoSimulator` with the needed host address `mosim:host` (<xsd:sting>) and port `mosim:port` (<xsd:integer>) to be used.
 
 ### Producible
 
