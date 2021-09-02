@@ -2,6 +2,23 @@
 
 **Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/MOSIMPlugin/src/main/java/de/dfki/asr/ajan/pluginsystem/mosimplugin/extensions/instructions/MMUInstruction.java
 
+To be able to execute a MMU in MOSIM, so-called **MInstructions** are required. To be able to execute an MInstruction three data are needed in general: a name and a generated ID of this instruction; and to know which MMU is to be executed, the motion type or the ID of the MMU to be used. But in most cases a MMU needs more context information to create an animation. For this a MInstruction has two more fields or lists. The **MInstruction.Properties** list contains string-based key-value pairs with required or optional properties. The second list **MInstruction.Constraints** contains **MConstraints**. Below is an example of how to create an MInstruction in C# and execute an MMU:
+
+#### MMU Input needed to run a *Locomotion/Walk* MMU
+
+![](https://github.com/aantakli/AJAN-service/blob/master/images/WalkMMU.png)
+
+#### Example execution example in C# for a *Locomotion/Walk* MMU
+
+```c#
+MInstruction walkInstruction = new MInstruction(MInstructionFactory.GenerateID(), "Walk", "Locomotion/Walk")
+{
+     Properties = PropertiesCreator.Create("TargetID", UnitySceneAccess.Instance.GetSceneObjectByName("WalkTarget").ID)
+};
+
+this.CoSimulator.AssignInstruction(walkInstruction, currentState);
+```
+
 ### Consumable
 
 ```rdf
@@ -39,19 +56,6 @@
 				?s ?p ?o .
 			}"""^^xsd:string ;
 	] ;
-```
-
-### MMU Input needed to run a *Locomotion/Walk* MMU
-
-![](https://github.com/aantakli/AJAN-service/blob/master/images/WalkMMU.png)
-
-### Example execution example in C# for a *Locomotion/Walk* MMU
-
-```c#
-MInstruction walkInstruction = new MInstruction(MInstructionFactory.GenerateID(), "Walk", "Locomotion/Walk")
-{
-     Properties = PropertiesCreator.Create("TargetID", UnitySceneAccess.Instance.GetSceneObjectByName("WalkTarget").ID)
-};
 ```
 
 ### Example Action Input for a *Locomotion/Walk* MMU in [Turtle/RDF] (comments strat with: #)
