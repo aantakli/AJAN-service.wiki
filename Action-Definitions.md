@@ -139,6 +139,8 @@ test:Constraint mosim:object ?object .
 	] ;
 ```
 
+Since MMUs strictly speaking do not have a return value and only emit an event, this PluginAction independently generates an ActionResult and stores it in the agent's knowledge base. For this reason, this Producible only checks whether an RDF record was created. The structure of the output or the ActionResult is explained in the chapter [MOSIM Plugin *Instruction*](https://github.com/aantakli/AJAN-service/wiki/Instruction-RDF).
+
 <br>
 
 ### Action Input example for a *Locomotion/Walk* MMU in [Turtle/RDF] (comments strat with: #)
