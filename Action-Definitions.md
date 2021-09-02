@@ -1,6 +1,4 @@
-## SPARQL-BT MOSIM MMU Instruction (synchronous)
-
-**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/MOSIMPlugin/src/main/java/de/dfki/asr/ajan/pluginsystem/mosimplugin/extensions/instructions/MMUInstruction.java
+In AJAN, MMUs are executed using the action nodes described in chapter [SBT Action Node]. For this purpose, two **Action Definitions** were created as **PluginActions** and presented below. 
 
 To be able to execute a MMU in MOSIM, so-called **MInstructions** are required. To be able to execute an MInstruction three data are needed in general: a name and a generated ID of this instruction; and to know which MMU is to be executed, the motion type or the ID of the MMU to be used. But in most cases a MMU needs more context information to create an animation. For this a MInstruction has two more fields or lists. The **MInstruction.Properties** list contains string-based key-value pairs with required or optional properties. The second list **MInstruction.Constraints** contains **MConstraints**. Below is an example shown of the of *Locomotion/Walk* MMU with its listed properties or parameters and how to create an MInstruction for that MMU in C# and execute it:
 
@@ -18,6 +16,16 @@ MInstruction walkInstruction = new MInstruction(MInstructionFactory.GenerateID()
 
 this.CoSimulator.AssignInstruction(walkInstruction, currentState);
 ```
+
+As you can see, the *Locomotion/Walk* MMU needs a defined TargetID or TargetName as property to know to which target the avatar should walk through this MMU. In the shown C# example a MSceneObject with the name "WalkTarget" is read and its ID is passed to the MMU.
+
+In order for AJAN to create and execute an MInstruction with said properties and constraints, the required information must be read out via an SBT Action node as *Action Input*.
+
+<br>
+
+## SPARQL-BT MOSIM MMU Instruction (synchronous)
+
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/MOSIMPlugin/src/main/java/de/dfki/asr/ajan/pluginsystem/mosimplugin/extensions/instructions/MMUInstruction.java
 
 ### Consumable
 
