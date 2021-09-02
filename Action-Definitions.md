@@ -101,7 +101,7 @@ Optional **MInstruction.Constraints<MConstraint>**:
 * \<URI_Cs\> `rdf:type` \<URI\> (`mosim:MConstraint`)
 * \<URI_Cs\> `mosim:object` \<xsd:string\> (Base64 data, e.g. "fsdfsdf845njksnfi2348hjsdv...")
 
-Optional **Conditions**:
+Optional **Start/End Conditions**:
 * `mosim:startCondition` \<xsd:string\>
 * `mosim:endCondition` \<xsd:string\>
 
