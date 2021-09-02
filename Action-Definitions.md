@@ -67,7 +67,7 @@ Basically, the needed **CoSimulator** resource (represented in the example with 
 
 * `rdf:type` \<URI\> (`mosim:CoSimulator`)
 * `mosim:host` \<xsd:string\> (e.g. "http://localhost")
-* `mosim:port` \<xsd:integer\> (e.g. 9009)
+* `mosim:port` \<xsd:integer\> (e.g. 9011)
 
 ```rdf
 @prefix mosim: <http://www.dfki.de/mosim-ns#> .
@@ -111,9 +111,14 @@ Optional **Conditions**:
 test:Instruction mosim:mmu "Locomotion/Walk" .
 test:Instruction mosim:actionName "Walk" .
 test:Instruction mosim:mmuProperty test:TargetProperty .
-	
+test:Instruction mosim:constraint test:Constraint .
+
+test:TargetProperty rdf:type mosim:MProperty .
 test:TargetProperty mosim:key "TargetID" .
 test:TargetProperty mosim:value 12 .
+
+test:Constraint rdf:type mosim:MConstraint .
+test:Constraint mosim:object ?object .
 ```
 
 <br>
