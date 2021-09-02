@@ -14,4 +14,5 @@
         * [CoSimulator RDF](https://github.com/aantakli/AJAN-service/wiki/CoSimulator-RDF)
         * [MMUDescription RDF](https://github.com/aantakli/AJAN-service/wiki/MMUDescription-RDF)
         * [MSceneObject RDF](https://github.com/aantakli/AJAN-service/wiki/MSceneObject-RDF)
+        * [MWalkPoint RDF](https://github.com/aantakli/AJAN-service/wiki/MWalkPoint-RDF)
 * [AJAN Actions](https://github.com/aantakli/AJAN-service/wiki/AJAN-Actions)
