@@ -459,9 +459,9 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 <hr>
 <br>
 
-## SPARQL-BT MOSIM Get Walk Points
+## SPARQL-BT MOSIM Path Available
 
-**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/MOSIMPlugin/src/main/java/de/dfki/asr/ajan/pluginsystem/mosimplugin/extensions/GetWalkPoints.java
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/MOSIMPlugin/src/main/java/de/dfki/asr/ajan/pluginsystem/mosimplugin/extensions/PathAvailable.java
 
 **States:** SUCCEEDED || FAILED
 
@@ -474,7 +474,7 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 | Property (RDF)          | Value (RDF) |
 |-------------------------|-------------|
 | Namespace (@prefix bt-mosim:) | URL (<http://www.ajan.de/behavior/mosim-ns#>) |
-| Type (rdf:type)         | Register Listener Node (bt-mosim:GetWalkPoints) |
+| Type (rdf:type)         | Path Available Node (bt-mosim:PathAvailable) |
 | Class (rdfs:subClassOf) | Leaf Node (bt:Leaf) |
 | Label (rdfs:label)      | \<string\> (\"some label\"^^xsd:string) |
 | Host (bt-mosim:host) | SELECT Query (bt:SelectQuery); Variables: ?host ?port |
@@ -482,6 +482,32 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 | Walk Target (bt-mosim:walkTarget) | Construct Query (bt:ConstructQuery) |
 | Avatar (bt-mosim:avatar) | Construct Query (bt:ConstructQuery) |
 | Target Base (bt:targetBase) | \<URI\> (\"http://...\"^^xsd:anyUri) |
+
+### Expected Construct Inputs [Turtle/RDF] (comments strat with: #)
+
+**Walk Target:**
+```SPARQL
+PREFIX mosim: <http://www.dfki.de/mosim-ns#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+CONSTRUCT {
+	?uri rdf:type mosim:MWalkPoint .
+	?uri mosim:transform ?transform .
+	?transform mosim:object ?object .
+}
+WHERE {...}"""^^xsd:string ;
+```
+
+**Avatar:**
+```SPARQL
+PREFIX mosim: <http://www.dfki.de/mosim-ns#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+CONSTRUCT {
+	?uri rdf:type mosim:Avatar .
+	?uri mosim:transform ?transform .
+	?transform mosim:object ?object .
+}
+WHERE {...}"""^^xsd:string ;
+```
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
@@ -493,9 +519,9 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 @prefix ajan: <http://www.ajan.de/ajan-ns#> .
 @prefix bt-mosim: <http://www.ajan.de/behavior/mosim-ns#> .
 
-:GetWalkPointsX # Instance URI
-	a bt-mosim:GetWalkPoints;
-	rdfs:label "GetWalkPointsX"^^xsd:string ;
+:PathAvailableX # Instance URI
+	a bt-mosim:PathAvailable;
+	rdfs:label "PathAvailableX"^^xsd:string ;
 	bt-mosim:host [
 		a bt:SelectQuery ;
 		bt:originBase ajan:AgentKnowledge ;
@@ -550,7 +576,7 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 				}
 			}"""^^xsd:string ;
 	] ;
-bt-mosim:walkTarget [
+	bt-mosim:walkTarget [
 		a bt:ConstructQuery ;
 		bt:originBase ajan:AgentKnowledge ;
 		bt:sparql """
