@@ -75,8 +75,18 @@ Basically, the needed **CoSimulator** resource from RDF type `mosim:CoSimulator`
 Basically, the needed **MInstruction** resource from RDF type `mosim:MInstruction` (where `mosim:` is the @prefix of http://www.ajan.de/mosim-ns#) has the following parameters: 
 
 * `rdf:type` \<URI\> (`mosim:MInstruction`)
-* `mosim:host` \<xsd:string\> (e.g. "http://localhost")
-* `mosim:port` \<xsd:integer\> (e.g. 9009)
+* `mosim:mmu` \<xsd:string\> (e.g. "Locomotion/Walk")
+
+Optional **MInstruction.Properties<string,string>**:
+* `mosim:mmuProperty` \<URI_Pr\> (single Property<string,string>; multiple properties can be defined)
+* \<URI_Pr\> `rdf:type` \<URI\> (`mosim:MProperty`)
+* \<URI_Pr\> `mosim:key` \<xsd:string\> (e.g. "TargetID")
+* \<URI_Pr\> `mosim:value` \<xsd:string\> (e.g. "1")
+
+Optional **MInstruction.Constraints<MConstraint>**:
+* `mosim:constraint` \<URI_Cs\> (single MConstraint; multiple constraints can be defined)
+* \<URI_Cs\> `rdf:type` \<URI\> (`mosim:MConstraint`)
+* \<URI_Cs\> `mosim:object` \<xsd:string\> (Base64 data, e.g. "fsdfsdf845njksnfi2348hjsdv...")
 
 ### Producible
 
