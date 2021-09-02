@@ -2,7 +2,7 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 
 # Action Definitions
 
-Two *Action Definitions* (see chapter [AJAN Action](https://github.com/aantakli/AJAN-service/wiki/AJAN-Actions)) have been implemented for MOSIM as *PlauginActions*. These *Action Definitions* are used to execute MInstructions in the CoSimulator. These definitions are introduced in this chapter [MOSIM *Action Definitions*](https://github.com/aantakli/AJAN-service/wiki/Action-Definitions).
+Two *Action Definitions* (see chapter [AJAN Action](https://github.com/aantakli/AJAN-service/wiki/AJAN-Actions)) have been implemented for MOSIM as *PlauginActions*. These *Action Definitions* are used to execute MInstructions in the CoSimulator. These definitions are introduced in this chapter [MOSIM Plugin *Action Definitions*](https://github.com/aantakli/AJAN-service/wiki/Action-Definitions).
 
 # Leaf Nodes
 
