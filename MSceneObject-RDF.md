@@ -15,22 +15,22 @@ Optional **MSceneObject.Properties**:
 * \<URI\> \<Literal\> (Properties["RDF"]: additional RDF statements about this `http://www.dfki.de/mosim-ns#This` MSceneObject)
 
 Optional **MSceneObject.Transfrom**:
-* `mosim:transfrom` \<BLANK\> (RDF Blank Node)
-* \<BLANK\> `rdf:type` \<URI\> (`mosim:MTransform`)
-* \<BLANK\> `mosim:id` \<xsd:string\> (MTransform.ID)
-* \<BLANK\> `mosim:object` \<xsd:string\> (Base64 encoded MTransform Representation)
+* `mosim:transfrom` \<BLANK_Tr\> (RDF Blank Node)
+* \<BLANK_Tr\> `rdf:type` \<URI\> (`mosim:MTransform`)
+* \<BLANK_Tr\> `mosim:id` \<xsd:string\> (MTransform.ID)
+* \<BLANK_Tr\> `mosim:object` \<xsd:string\> (Base64 encoded MTransform Representation)
 
 Optional **MSceneObject.Collider**:
-* `mosim:collider` \<BLANK\> (RDF Blank Node)
-* \<BLANK\> `rdf:type` \<URI\> (`bt-mosim:MCollider`)
-* \<BLANK\> `mosim:id` \<xsd:string\> (MCollider.ID)
-* \<BLANK\> `mosim:object` \<xsd:string\> (Base64 encoded MCollider Representation)
+* `mosim:collider` \<BLANK_Cl\> (RDF Blank Node)
+* \<BLANK_Cl\> `rdf:type` \<URI\> (`bt-mosim:MCollider`)
+* \<BLANK_Cl\> `mosim:id` \<xsd:string\> (MCollider.ID)
+* \<BLANK_Cl\> `mosim:object` \<xsd:string\> (Base64 encoded MCollider Representation)
 
 Optional **MSceneObject.Constraints**:
-* `mosim:constraint` \<BLANK\> (RDF Blank Node)
-* \<BLANK\> `rdf:type` \<URI\> (`bt-mosim:MConstraint`)
-* \<BLANK\> `mosim:id` \<xsd:string\> (MConstraint.ID)
-* \<BLANK\> `mosim:object` \<xsd:string\> (Base64 encoded MConstraint Representation)
+* `mosim:constraint` \<BLANK_Cs\> (RDF Blank Node)
+* \<BLANK_Cs\> `rdf:type` \<URI\> (`bt-mosim:MConstraint`)
+* \<BLANK_Cs\> `mosim:id` \<xsd:string\> (MConstraint.ID)
+* \<BLANK_Cs\> `mosim:object` \<xsd:string\> (Base64 encoded MConstraint Representation)
 
 #### MSceneObject resource example stored in the Agent Knowledge
 
