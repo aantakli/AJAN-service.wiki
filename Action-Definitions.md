@@ -93,7 +93,7 @@ Basically, the needed **MInstruction** resource (represented in the example with
 Optional **Action Name**: AJAN specific and only used, if a instruction needs to be accessed via its "Name" later in the SBT.
 * `mosim:actionName` \<xsd:string\> (e.g. "WalkX")
 
-Optional **Final Event**: An additional MMU-based event that AJAN listens for to recognize an AsyncMMUInstruction-based action as completed.
+Optional **Final Event**: An additional MMU-based event that AJAN listens for, to recognize an AsyncMMUInstruction-based action as completed. This event overwrites the standard CoSimulator based event "end".
 * `mosim:finalEvent` \<xsd:string\> (e.g. "PositioningFinished")
 
 Optional **MInstruction.Properties<string,string>**: 
