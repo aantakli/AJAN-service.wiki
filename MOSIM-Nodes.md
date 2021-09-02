@@ -485,7 +485,7 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 
 ### Expected Construct Inputs [Turtle/RDF] (comments strat with: #)
 
-**Walk Target:**
+**Walk Target (bt-mosim:walkTarget):**
 ```SPARQL
 PREFIX mosim: <http://www.dfki.de/mosim-ns#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -497,7 +497,7 @@ CONSTRUCT {
 WHERE {...}"""^^xsd:string ;
 ```
 
-**Avatar:**
+**Avatar (bt-mosim:avatar):**
 ```SPARQL
 PREFIX mosim: <http://www.dfki.de/mosim-ns#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
