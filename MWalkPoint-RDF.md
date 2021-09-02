@@ -19,6 +19,7 @@ _:abce # MWalkPoint Instance URI
 	mosim:transfrom [
 		rdf:type mosim:MTransform ;
 		mosim:id "1" ;
-		mosim:object "asfafasffe4bl33333jnfoipn8824eo1oiri8035351..." ] .
+		mosim:object "asfafasffe4bl33333jnfoipn8824eo1oiri8035351..." ] ;
+	mosim:pathLength "2.0"^^xsd:double . # Optional
 
 ```
