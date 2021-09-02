@@ -131,7 +131,7 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 		bt:sparql """
 			SELECT ?host ?port
 			WHERE {
-				VALUES (?host ?port) { ("http://localhost", 9090) }
+				VALUES (?host ?port) { ("http://localhost", 9011) }
 		}"""^^xsd:string ;
 	] ;
 	bt-mosim:callback [
@@ -189,7 +189,7 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 		bt:sparql """
 			SELECT ?host ?port
 			WHERE {
-				VALUES (?host ?port) { ("http://localhost", 9090) }
+				VALUES (?host ?port) { ("http://localhost", 9011) }
 		}"""^^xsd:string ;
 	] ;
 	bt-mosim:callback [
@@ -212,7 +212,7 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 
 **States:** SUCCEEDED || FAILED
 
-**Description:** *A SBT MOSIM Get Available MMUs node This node reads available MMUs from a specified MOSIM **Register Service** (Launcher) and stores their description in the form of RDF into the agent's knowledge base (bt:targetBase). For this, the address `bt-mosim:host` of the MOSIM **Register Service** must be specified (via SPARQL 1.1 SELECT query with variables: **?host** <string>, **?port** <integer>), as well as the location `bt:targetBase` of the read **MMU Descriptions**. If the result of said query is empty, the query itself is incorrect, or no connection can be made to the **Register Service**, this node is missing and has the status FAILED, otherwise SUCCEEDED. The structure of an **MMU Description** in AJAN is shown the chapter [MMUDescription RDF](https://github.com/aantakli/AJAN-service/wiki/MMUDescription-RDF) using the **UnityLocomotionMMU**.*
+**Description:** *A SBT MOSIM Get Available MMUs node reads available MMUs from a specified MOSIM **Register Service** (Launcher) and stores their description in the form of RDF into the agent's knowledge base (bt:targetBase). For this, the address `bt-mosim:host` of the MOSIM **Register Service** must be specified (via SPARQL 1.1 SELECT query with variables: **?host** <string>, **?port** <integer>), as well as the location `bt:targetBase` of the read **MMU Descriptions**. If the result of said query is empty, the query itself is incorrect, or no connection can be made to the **Register Service**, this node is missing and has the status FAILED, otherwise SUCCEEDED. The structure of an **MMU Description** in AJAN is shown the chapter [MMUDescription RDF](https://github.com/aantakli/AJAN-service/wiki/MMUDescription-RDF) using the **UnityLocomotionMMU**.*
 
 ### Properties
 
@@ -244,7 +244,7 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 		bt:sparql """
 			SELECT ?host ?port
 			WHERE {
-				VALUES (?host ?port) { ("http://localhost", 9090) }
+				VALUES (?host ?port) { ("http://localhost", 9009) }
 		}"""^^xsd:string ;
 	] ;
 	bt:targetBase ajan:AgentKnowledge .
@@ -258,7 +258,7 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 
 **States:** SUCCEEDED || FAILED
 
-**Description:** *A SBT MOSIM Get Scene node reads available MSceneObjects from a specified MOSIM **Scene Service** and stores their description in the form of RDF into the agent's knowledge base (bt:targetBase). For this, the address `bt-mosim:host` of the MOSIM **Scene Service** must be specified (via SPARQL 1.1 SELECT query with variables: **?host** <string>, **?port** <integer>), as well as the location `bt:targetBase` of the read **MSceneObjects**. If the result of said query is empty, the query itself is incorrect, or no connection can be made to the **Scene Service**, this node is missing and has the status FAILED, otherwise SUCCEEDED. The structure of an **MSceneObject** in AJAN is shown in the chapter [MSceneObject RDF](https://github.com/aantakli/AJAN-service/wiki/MSceneObject-RDF).*
+**Description:** *A SBT MOSIM Get Scene node reads available MSceneObjects from a specified MOSIM **Scene Service** and stores their description in the form of RDF into the agent's knowledge base (bt:targetBase). For this, the address `bt-mosim:host` of the MOSIM **Scene Service** must be specified (via SPARQL 1.1 SELECT query with variables: **?host** <string>, **?port** <integer>), as well as the location `bt:targetBase` of the read **MSceneObjects**. If the result of said query is empty, the query itself is incorrect, or no connection can be made to the **Scene Service**, this node is failing and has the status FAILED, otherwise SUCCEEDED. The structure of an **MSceneObject** in AJAN is shown in the chapter [MSceneObject RDF](https://github.com/aantakli/AJAN-service/wiki/MSceneObject-RDF).*
 
 ### Properties
 
@@ -290,7 +290,53 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 		bt:sparql """
 			SELECT ?host ?port
 			WHERE {
-				VALUES (?host ?port) { ("http://localhost", 9090) }
+				VALUES (?host ?port) { ("http://localhost", 9000) }
+		}"""^^xsd:string ;
+	] ;
+	bt:targetBase ajan:AgentKnowledge .
+```
+<hr>
+
+## SPARQL-BT MOSIM Get Avatar Transform
+
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/MOSIMPlugin/src/main/java/de/dfki/asr/ajan/pluginsystem/mosimplugin/extensions/GetAvatarTransform.java
+
+**States:** SUCCEEDED || FAILED
+
+**Description:** *A SBT MOSIM MOSIM Get Avatar Transform node reads the current Avatar Transform which is relevant for path planning. For this, a connection to the MOSIM **Skeleton Service** (`bt-mosim:host`) is established via MSkeletonAccess and the MTransform is queried via the Avatar ID (bt-mosim:avatarID). The received MTransform is then translated as an RDF dataset and the agent's knowledge base (bt:targetBase) is updated with this dataset. For this, the Avatar ID `bt-mosim:avatarID` must be selected (via SPARQL 1.1 SELECT query with variables: **?uri** <string>, **?avatarID** <integer>), and the address `bt-mosim:host` of the MOSIM **Skeleton Service** must be specified (via SPARQL 1.1 SELECT query with variables: **?host** <string>, **?port** <integer>), as well as the location `bt:targetBase` of the RDF representation of the read **MTransform**. If the result of said queries is empty, the query itself is incorrect, no connection can be made to the **Skelleton service** or the Avatar ID is incorrect, this node is failing and has the status FAILED, otherwise SUCCEEDED. The structure of an **MTransform** in AJAN is shown in the chapter [MSceneObject RDF](https://github.com/aantakli/AJAN-service/wiki/MSceneObject-RDF).*
+
+### Properties
+
+| Property (RDF)          | Value (RDF) |
+|-------------------------|-------------|
+| Namespace (@prefix bt-mosim:) | URL (<http://www.ajan.de/behavior/mosim-ns#>) |
+| Type (rdf:type)         | Register Listener Node (bt-mosim:GetScene) |
+| Class (rdfs:subClassOf) | Leaf Node (bt:Leaf) |
+| Label (rdfs:label)      | \<string\> (\"some label\"^^xsd:string) |
+| Avatar ID (bt-mosim:avatarID) | SELECT Query (bt:SelectQuery); Variables: ?uri ?avatarID |
+| Host (bt-mosim:host) | SELECT Query (bt:SelectQuery); Variables: ?host ?port |
+| Target Base (bt:targetBase) | \<URI\> (\"http://...\"^^xsd:anyUri) |
+
+### Example in [Turtle/RDF] (comments strat with: #)
+
+```rdf
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bt: <http://www.ajan.de/behavior/bt-ns#> .
+@prefix ajan: <http://www.ajan.de/ajan-ns#> .
+@prefix bt-mosim: <http://www.ajan.de/behavior/mosim-ns#> .
+
+:GetAvatarTransformX # Instance URI
+	a bt-mosim:GetAvatarTransform;
+	rdfs:label "GetAvatarTransformX"^^xsd:string ;
+	bt-mosim:host [
+		a bt:SelectQuery ;
+		bt:originBase ajan:AgentKnowledge ;
+		bt:sparql """
+			SELECT ?host ?port
+			WHERE {
+				VALUES (?host ?port) { ("http://localhost", 9099) }
 		}"""^^xsd:string ;
 	] ;
 	bt:targetBase ajan:AgentKnowledge .
