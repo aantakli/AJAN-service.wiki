@@ -41,6 +41,26 @@
 	] ;
 ```
 
+
+### Example Action Input for a *Locomotion/Walk* MMU in [Turtle/RDF] (comments strat with: #)
+
+```rdf
+PREFIX mosim: <http://www.dfki.de/mosim-ns#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX test: <http://test/>
+
+test:Instruction mosim:mmu "Locomotion/Walk" .
+test:Instruction mosim:actionName "Walk" .
+test:Instruction mosim:mmuProperty test:TargetProperty .
+	
+test:TargetProperty mosim:key "TargetID" .
+test:TargetProperty mosim:value 12 .
+
+_:cosim rdf:type mosim:CoSimulator .
+_:cosim mosim:host "http://localhost" .
+_:cosim mosim:port 9011 .
+```
+
 <hr>
 <br>
 
