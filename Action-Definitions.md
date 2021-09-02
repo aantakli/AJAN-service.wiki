@@ -69,6 +69,7 @@ Basically, the needed **CoSimulator** resource (represented in the example with 
 * `mosim:host` \<xsd:string\> (e.g. "http://localhost")
 * `mosim:port` \<xsd:integer\> (e.g. 9011)
 
+**RDF Example**
 ```rdf
 @prefix mosim: <http://www.dfki.de/mosim-ns#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -103,6 +104,8 @@ Optional **MInstruction.Constraints<MConstraint>**:
 Optional **Conditions**:
 * `mosim:startCondition` \<xsd:string\>
 * `mosim:endCondition` \<xsd:string\>
+
+**RDF Example**
 
 ```rdf
 @prefix mosim: <http://www.dfki.de/mosim-ns#> .
