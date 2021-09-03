@@ -1,12 +1,25 @@
 Basically, an **MMU Description** resource from RDF type `mosim:MMUDescription` (where `mosim:` is the @prefix of http://www.dfki.de/mosim-ns#) has the following parameters: 
 
-* `rdf:type` \<URI\> (`bt-mosim:MMUDescription`)
-* `mosim:order` \<xsd:integer\> (MMUDescription.Order)
-* `mosim:id` \<xsd:string\> (MMUDescription.ID)
-* `mosim:name` \<xsd:string\> (MMUDescription.Name)
-* `mosim:motionType` \<xsd:string\> (MMUDescription.MotionType)
-* `mosim:parameter` \<xsd:string\> (MParameter.Name --> MParameter.Required true)
-* `mosim:optionalParameter` \<xsd:string\> (MParameter.Name --> MParameter.Required false)
+**Subjects:**
+
+* \<MMUDescription\> is a RDF Blank Node or a URI representing a **MMU Description** Resource
+
+**Namspaces:**
+
+* `@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>`
+* `@prefix mosim: <http://www.ajan.de/mosim-ns#>`
+
+**RDF Structure: CoSimulator**
+
+| Subject | Predicate | Object  | Literal Description |
+|---------|-----------|---------|--------------------|
+| \<MMUDescription\> | rdf:type  | mosim:CoSimulator |  |
+| \<MMUDescription\> | mosim:order | \<xsd:integer\> | from MMUDescription.Order |
+| \<MMUDescription\> | mosim:id | \<xsd:string\> | from MMUDescription.ID |
+| \<MMUDescription\> | mosim:name | \<xsd:string\> | from MMUDescription.Name |
+| \<MMUDescription\> | mosim:motionType | \<xsd:string\> | from MMUDescription.MotionType |
+| \<MMUDescription\> | mosim:parameter | \<xsd:string\> | from MParameter.Name IFF MParameter.Required true |
+| \<MMUDescription\> | mosim:optionalParameter | \<xsd:string\> | from MParameter.Name IFF MParameter.Required false |
 
 #### MMU Description of the UnityLocomotionMMU MMU visualized in the MOSIM Launcher
 
