@@ -20,7 +20,7 @@ Basically, an **MWalkPoint Description** resource from RDF type `mosim:MWalkPoin
 | \<Transform\> | mosim:id | \<xsd:string\> | from **MTransform.ID** |
 | \<Transform\> | mosim:object | \<xsd:string\> | Base64 encoded **MTransform** Representation |
 
-Optional **Path Length** property, created by the [MOSIM Path Available Node](https://github.com/aantakli/AJAN-service/wiki/MOSIM-Nodes):
+Optional **RDF Predicate: Path Length**, created by the [MOSIM Path Available Node](https://github.com/aantakli/AJAN-service/wiki/MOSIM-Nodes):
 
 | Subject | Predicate | Object  | Literal Description |
 |---------|-----------|---------|--------------------|
