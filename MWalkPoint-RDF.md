@@ -1,10 +1,24 @@
 Basically, an **MWalkPoint Description** resource from RDF type `mosim:MWalkPoint` (where `mosim:` is the @prefix of http://www.ajan.de/mosim-ns#) has the following parameters: 
 
-* `rdf:type` \<URI\> (`mosim:MWalkPoint`)
-* `mosim:transfrom` \<BLANK_Tr\> (RDF Blank Node)
-* \<BLANK_Tr\> `rdf:type` \<URI\> (`mosim:MTransform`)
-* \<BLANK_Tr\> `mosim:id` \<xsd:string\> (MTransform.ID)
-* \<BLANK_Tr\> `mosim:object` \<xsd:string\> (Base64 encoded MTransform Representation)
+**Subjects:**
+
+* \<MWalkPoint\> is a RDF Blank Node or a URI representing a **MWalkPoint** Resource
+* \<Transform\> is a RDF Blank Node representing a **MTransform** Resource
+
+**Namspaces:**
+
+* `@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>`
+* `@prefix mosim: <http://www.ajan.de/mosim-ns#>`
+
+**RDF Structure: MWalkPoint**
+
+| Subject | Predicate | Object  | Literal Description |
+|---------|-----------|---------|--------------------|
+| \<MWalkPoint\> | rdf:type  | mosim:MWalkPoint |  |
+| \<MWalkPoint\> | mosim:transfrom | \<Transform\> | RDF Blank Node representing **MTransform** resource |
+| \<Transform\> | rdf:type | mosim:MTransform | |
+| \<Transform\> | mosim:id | \<xsd:string\> | from **MTransform.ID** |
+| \<Transform\> | mosim:object | \<xsd:string\> | Base64 encoded **MTransform** Representation |
 
 Optional **Path Length**, created by the [MOSIM Path Available Node](https://github.com/aantakli/AJAN-service/wiki/MOSIM-Nodes):
 * `mosim:pathLength` \<xsd:double\> (Length of the Path to that MWalkPoint)
