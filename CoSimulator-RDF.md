@@ -1,15 +1,15 @@
 Basically, an **CoSimulator** instance from RDF type `mosim:CoSimulator` (where `mosim:` is the @prefix of http://www.ajan.de/mosim-ns#) has the following parameters: 
 
-**Subject:**
+**Subjects:**
 
 * \<CoSimulator\> is a RDF Blank Node or a URI representing a **CoSimulator** Resource
 
 **Namspaces:**
 
 * `@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>`
-* `@prefix bt-mosim: <http://www.ajan.de/behavior/mosim-ns#>`
+* `@prefix mosim: <http://www.ajan.de/mosim-ns#>`
 
-**RDF Structure:**
+**RDF Structure: CoSimulator**
 
 | Subject | Predicate | Object  | Literal Description |
 |---------|-----------|---------|--------------------|
