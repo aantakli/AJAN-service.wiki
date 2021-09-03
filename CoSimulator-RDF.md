@@ -11,13 +11,13 @@ Basically, an **CoSimulator** resource from RDF type `mosim:CoSimulator` (where 
 
 **RDF Structure:**
 
-| Subject | Predicate | Object  | Object Description |
+| Subject | Predicate | Object  | Literal Description |
 |---------|-----------|---------|--------------------|
-| \<URI\> | rdf:type  | \<URI\> | mosim:CoSimulator |
-| \<URI\> | mosim:host | \<xsd:string\> | e.g. "http://localhost" |
-| \<URI\> | mosim:port | \<xsd:integer\> | e.g. 9011 |
-| \<URI\> | mosim:eventType | \<xsd:string\> | e.g. "end" |
-| \<URI\> | mosim:callback | \<xsd:integer\> | e.g. 8093 |
+| \<CoSimulator\> | rdf:type  | mosim:CoSimulator |  |
+| \<CoSimulator\> | mosim:host | \<xsd:string\> | e.g. "http://localhost" |
+| \<CoSimulator\> | mosim:port | \<xsd:integer\> | e.g. 9011 |
+| \<CoSimulator\> | mosim:eventType | \<xsd:string\> | e.g. "end" |
+| \<CoSimulator\> | mosim:callback | \<xsd:integer\> | e.g. 8093 |
 
 * `rdf:type` \<URI\> (`mosim:CoSimulator`)
 * `mosim:host` \<xsd:string\>
