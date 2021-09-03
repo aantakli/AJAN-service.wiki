@@ -68,9 +68,22 @@ As shown in the *Consumable*, basically two pieces of information are needed to 
 #### CoSimulator Resource:
 Basically, the needed **CoSimulator** resource (represented in the example with `?cosim`) from RDF type `mosim:CoSimulator` (where `mosim:` is the @prefix of http://www.ajan.de/mosim-ns#) has the following parameters: 
 
-* `rdf:type` \<URI\> (`mosim:CoSimulator`)
-* `mosim:host` \<xsd:string\> (e.g. "http://localhost")
-* `mosim:port` \<xsd:integer\> (e.g. 9011)
+**Subjects:**
+
+* \<CoSimulator\> is a RDF Blank Node or a URI representing a **CoSimulator** Resource
+
+**Namspaces:**
+
+* `@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>`
+* `@prefix mosim: <http://www.ajan.de/mosim-ns#>`
+
+**RDF Structure: CoSimulator**
+
+| Subject | Predicate | Object  | Literal Description |
+|---------|-----------|---------|--------------------|
+| \<CoSimulator\> | rdf:type  | mosim:CoSimulator |  |
+| \<CoSimulator\> | mosim:host | \<xsd:string\> | e.g. "http://localhost" |
+| \<CoSimulator\> | mosim:port | \<xsd:integer\> | e.g. 9011 |
 
 **RDF Example**
 ```rdf
@@ -87,29 +100,59 @@ _:cosim mosim:port 9011 .
 #### Instruction Resource:
 Basically, the needed **MInstruction** resource (represented in the example with `?instruction`) from RDF type `mosim:MInstruction` (where `mosim:` is the @prefix of http://www.ajan.de/mosim-ns#) has the following parameters: 
 
-* `rdf:type` \<URI\> (`mosim:MInstruction`)
-* `mosim:mmu` \<xsd:string\> (e.g. "Locomotion/Walk")
+**Subjects:**
 
-Optional **Action Name**: AJAN specific and only used, if a instruction needs to be accessed via its "Name" later in the SBT.
-* `mosim:actionName` \<xsd:string\> (e.g. "WalkX")
+* \<MInstruction\> is a RDF Blank Node or URI representing a **MInstruction** Resource
+* \<Property\> is a RDF Blank Node representing a **Property** Resource
+* \<Constraint\> is a RDF Blank Node representing a **MConstraint** Resource
 
-Optional **Final Event**: An additional MMU-based event that AJAN listens for, to recognize an AsyncMMUInstruction-based action as completed. This event overwrites the standard CoSimulator based event "end".
-* `mosim:finalEvent` \<xsd:string\> (e.g. "PositioningFinished")
+**Namspaces:**
 
-Optional **MInstruction.Properties<string,string>**: 
-* `mosim:mmuProperty` \<URI_Pr\> (single Property<string,string>; multiple properties can be defined)
-* \<URI_Pr\> `rdf:type` \<URI\> (`mosim:MProperty`)
-* \<URI_Pr\> `mosim:key` \<xsd:string\> (e.g. "TargetID")
-* \<URI_Pr\> `mosim:value` \<xsd:string\> (e.g. "12")
+* `@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>`
+* `@prefix mosim: <http://www.ajan.de/mosim-ns#>`
 
-Optional **MInstruction.Constraints<MConstraint>**: 
-* `mosim:constraint` \<URI_Cs\> (single MConstraint; multiple constraints can be defined)
-* \<URI_Cs\> `rdf:type` \<URI\> (`mosim:MConstraint`)
-* \<URI_Cs\> `mosim:object` \<xsd:string\> (Base64 data, e.g. "fsdfsdf845njksnfi2348hjsdv...")
+**RDF Structure: MWalkPoint**
 
-Optional **Start/End Conditions**:
-* `mosim:startCondition` \<xsd:string\>
-* `mosim:endCondition` \<xsd:string\>
+| Subject | Predicate | Object  | Literal Description |
+|---------|-----------|---------|--------------------|
+| \<MInstruction\> | rdf:type  | mosim:MInstruction |  |
+| \<MInstruction\> | mosim:mmu | \<xsd:string\> | Motion Type; e.g. "Locomotion/Walk" |
+
+Optional **RDF Predicate: Action Name**, AJAN specific and only used, if a instruction needs to be accessed via its "Name" later in the SBT:
+
+| Subject | Predicate | Object  | Literal Description |
+|---------|-----------|---------|--------------------|
+| \<MInstruction\> | mosim:actionName | \<xsd:string\> | e.g. "WalkX" |
+
+Optional **RDF Predicate: Final Event**, An additional MMU-based event that AJAN listens for, to recognize an AsyncMMUInstruction-based action as completed. This event overwrites the standard CoSimulator based event "end":
+
+| Subject | Predicate | Object  | Literal Description |
+|---------|-----------|---------|--------------------|
+| \<MInstruction\> | mosim:finalEvent | \<xsd:string\> | e.g. "PositioningFinished" |
+
+Optional **RDF Resource: Propery**, MInstruction.Properties<string,string>:
+
+| Subject | Predicate | Object  | Literal Description |
+|---------|-----------|---------|--------------------|
+| \<MInstruction\> | mosim:mmuProperty | \<Property\> | single Property<string,string>; multiple properties can be defined |
+| \<Property\> | rdf:type | mosim:MProperty |  |
+| \<Property\> | mosim:key | \<xsd:string\> | e.g. "TargetID" |
+| \<Property\> | mosim:value | \<xsd:string\> | e.g. "12" |
+
+Optional **RDF Resource: Constraint**, MInstruction.Constraints<MConstraint>:
+
+| Subject | Predicate | Object  | Literal Description |
+|---------|-----------|---------|--------------------|
+| \<MInstruction\> | mosim:mmuProperty | \<Constraint\> | single MConstraint; multiple constraints can be defined |
+| \<Constraint\> | rdf:type | mosim:MConstraint |  |
+| \<Constraint\> | mosim:object | \<xsd:string\> | Base64 data, e.g. "fsdfsdf845njksnfi2348hjsdv..." |
+
+Optional **RDF Predicate: Start/End Conditions**:
+
+| Subject | Predicate | Object  | Literal Description |
+|---------|-----------|---------|--------------------|
+| \<MInstruction\> | mosim:startCondition | \<xsd:string\> | |
+| \<MInstruction\> | mosim:endCondition | \<xsd:string\> | |
 
 **RDF Example**
 
