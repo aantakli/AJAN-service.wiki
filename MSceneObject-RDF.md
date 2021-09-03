@@ -26,11 +26,11 @@ Optional **RDF Structure: MSceneObject.Properties**:
 | Subject | Predicate | Object  | Literal Description |
 |---------|-----------|---------|--------------------|
 | \<MSceneObject\> | rdf:type  | \<URI\> | Properties["type"]: http://www.dfki.de/mosim-ns + "type"-value |
-| \<MSceneObject\> | mosim:contains | \<URI\> | Properties["contains"]: tcp://host:port/{MSceneObject.ID} |
-| \<MSceneObject\> | mosim:initialLocation | \<URI\> | Properties["initialLocation"]: tcp://host:port/{MSceneObject.ID} |
-| \<MSceneObject\> | mosim:finalLocation | \<URI\> | Properties["finalLocation"]: tcp://host:port/{MSceneObject.ID} |
-| \<MSceneObject\> | mosim:isLocatedAt | \<URI\> | Properties["isLocatedAt"]: tcp://host:port/{MSceneObject.ID} |
-| \<MSceneObject\> | mosim:hasChild | \<URI\> | Properties["hasChildren"]: tcp://host:port/{MSceneObject.ID} |
+| \<MSceneObject\> | mosim:contains | \<URI\> | Properties["contains"]: <tcp://host:port/{MSceneObject.ID}> |
+| \<MSceneObject\> | mosim:initialLocation | \<URI\> | Properties["initialLocation"]: <tcp://host:port/{MSceneObject.ID}> |
+| \<MSceneObject\> | mosim:finalLocation | \<URI\> | Properties["finalLocation"]: <tcp://host:port/{MSceneObject.ID}> |
+| \<MSceneObject\> | mosim:isLocatedAt | \<URI\> | Properties["isLocatedAt"]: <tcp://host:port/{MSceneObject.ID}> |
+| \<MSceneObject\> | mosim:hasChild | \<URI\> | Properties["hasChildren"]: <tcp://host:port/{MSceneObject.ID}> |
 | \<MSceneObject\> | \<URI\> | \<Literal\> | Properties["RDF"]: additional RDF statements about this `http://www.dfki.de/mosim-ns#This` MSceneObject |
 
 Optional **RDF Structure: MSceneObject.Transfrom**:
