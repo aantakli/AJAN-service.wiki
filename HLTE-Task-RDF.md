@@ -2,24 +2,43 @@ Basically, an **HLTE Task** resource (the RDF representation of a High Level Tas
 
 The reference to the selected task instance in the HLTLE JSON file is: `$.workers.[\*].tasks.[\*]` and represented below as **task**.
 
-* `rdf:type` \<URI\> (`mosim:Task`)
-* `mosim:taskId` \<xsd:int\> (JSON: {task.taskid})
-* `mosim:step` \<xsd:int\> (JSON: {task.step})
-* `mosim:operation` \<xsd:string\> (task.operation})
-* `mosim:part` \<URI\> (URI: `http://www.ajan.de/ajan-mapping-ns#Part/{task.part.type}/{task.part.id}`)
-* `mosim:tool` \<URI\> (URI: `http://www.ajan.de/ajan-mapping-ns#Tool/{task.tool.type}/{task.tool.id}`)
+**Subjects:**
 
-**Part** description with URI `http://www.ajan.de/ajan-mapping-ns#Part/{task.part.type}/{task.part.id}` of Task:
+* \<Task\> is a URI representing a **Task** Resource: `http://www.ajan.de/ajan-mapping-ns#Task/{task.taskid}`
+* \<Part\> is a URI representing a **Part** Resource: `http://www.ajan.de/ajan-mapping-ns#Part/{task.part.type}/{task.part.id}`
+* \<Tool\> is a URI representing a **Tool** Resource: `http://www.ajan.de/ajan-mapping-ns#Tool/{task.tool.type}/{task.tool.id}`
 
-* `rdf:type` \<URI\> (`mosim:Part`)
-* `mosim:type` \<xsd:int\> (JSON: {task.part.type})
-* `mosim:id` \<xsd:int\> (JSON: {task.part.id})
+**Namspaces:**
 
-**Tool** description with URI `http://www.ajan.de/ajan-mapping-ns#Tool/{task.tool.type}/{task.tool.id}` of Task:
+* `@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>`
+* `@prefix bt-mosim: <http://www.ajan.de/behavior/mosim-ns#>`
 
-* `rdf:type` \<URI\> (`mosim:Tool`)
-* `mosim:type` \<xsd:int\> (JSON: {task.tool.type})
-* `mosim:id` \<xsd:int\> (JSON: {task.tool.id})
+**RDF Structure: Task**
+
+| Subject | Predicate | Object  | Literal Description |
+|---------|-----------|---------|--------------------|
+| \<Task\> | rdf:type  | mosim:Task |  |
+| \<Task\> | mosim:taskId | \<xsd:int\> | from JSON: {task.taskid} |
+| \<Task\> | mosim:step | \<xsd:int\> | from JSON: {task.step} |
+| \<Task\> | mosim:operation | \<xsd:string\> | from JSON: {task.operation} |
+| \<Task\> | mosim:part | \<Part\> | e.g. <http://www.ajan.de/ajan-mapping-ns#Part/DrillPoint/12> |
+| \<Task\> | mosim:tool | \<Tool\> | e.g. <http://www.ajan.de/ajan-mapping-ns#Tool/Wrench/12> |
+
+**RDF Structure: Part**
+
+| Subject | Predicate | Object  | Literal Description |
+|---------|-----------|---------|--------------------|
+| \<Part\> | rdf:type  | mosim:Part |  |
+| \<Part\> | mosim:type | \<xsd:string\> | from JSON: {task.part.type} |
+| \<Part\> | mosim:id | \<xsd:string\> | from JSON: {task.part.id} |
+
+**RDF Structure: Tool**
+
+| Subject | Predicate | Object  | Literal Description |
+|---------|-----------|---------|--------------------|
+| \<Tool\> | rdf:type  | mosim:Tool |  |
+| \<Tool\> | mosim:type | \<xsd:string\> | from JSON: {task.tool.type} |
+| \<Tool\> | mosim:id | \<xsd:string\> | from JSON: {task.tool.id} |
 
 #### Task 2 (Tighten Loose) representation in the HLTE
 
