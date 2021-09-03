@@ -1,5 +1,24 @@
 Basically, an **CoSimulator** resource from RDF type `mosim:CoSimulator` (where `mosim:` is the @prefix of http://www.ajan.de/mosim-ns#) has the following parameters: 
 
+**Subject:**
+
+* \<CoSimulator\> is a RDF Blank Node or a URI
+
+**Namspaces:**
+
+* `@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>`
+* `@prefix bt-mosim: <http://www.ajan.de/behavior/mosim-ns#>`
+
+**RDF Structure:**
+
+| Subject | Predicate | Object  | Object Description |
+|---------|-----------|---------|--------------------|
+| \<URI\> | rdf:type  | \<URI\> | mosim:CoSimulator |
+| \<URI\> | mosim:host | \<xsd:string\> | e.g. "http://localhost" |
+| \<URI\> | mosim:port | \<xsd:integer\> | e.g. 9011 |
+| \<URI\> | mosim:eventType | \<xsd:string\> | e.g. "end" |
+| \<URI\> | mosim:callback | \<xsd:integer\> | e.g. 8093 |
+
 * `rdf:type` \<URI\> (`mosim:CoSimulator`)
 * `mosim:host` \<xsd:string\>
 * `mosim:port` \<xsd:integer\>
