@@ -12,7 +12,7 @@ Two *Action Definitions* (see chapter [AJAN Action](https://github.com/aantakli/
 
 **States:** SUCCEEDED || FAILED
 
-**Description:** *A SBT MOSIM Abort Instruction is a BT leaf node aborts one or all running **MMU Instructions** at the **CoSimulator**. For this the CoSimulator needs the ID of the MMU Instruction to be aborted. If no ID is specified, all MMU Instructions are aborted with this SBT node. For this, the address `bt-mosim:host` of the MOSIM **CoSimulator** must be specified (via SPARQL 1.1 SELECT query with variables: **?host** \<string\>, **?port** \<integer\>), the target MMU Instructions `bt-mosim:instructionID` needs to be selected (each via SPARQL 1.1 SELECT query with variables: **?id** \<string\>), as well as the location `bt:targetBase` of the RDF representation of the read **MInstruction** needs to be known to update its state in the Agent Knowledge. If the result of said queries is empty, the queries themself are incorrect, no connection can be made to the **CoSimulator**, or no refered running MMU Instruction could be found, this node is failing and has the status FAILED, otherwise SUCCEEDED. Usually the needed Instruction are already available to the agent and can be queried via `mosim:Instruction` as shown in the following example. The structure of a **Instruction** in AJAN is shown in the chapter [Instruction RDF](https://github.com/aantakli/AJAN-service/wiki/Instruction-RDF).*
+**Description:** *A SBT MOSIM Abort Instruction is a BT leaf node aborts one or all running **MMU Instructions** at the **CoSimulator**. For this the CoSimulator needs the ID of the MMU Instruction to be aborted. If no ID is specified (the result of the used SPARQL 1.1 SELECT query is empty), all MMU Instructions are aborted with this SBT node. For this, the address `bt-mosim:host` of the MOSIM **CoSimulator** must be specified (via SPARQL 1.1 SELECT query with variables: **?host** \<string\>, **?port** \<integer\>), the target MMU Instructions `bt-mosim:instructionID` needs to be selected (each via SPARQL 1.1 SELECT query with variables: **?id** \<string\>), as well as the location `bt:targetBase` of the RDF representation of the read **MInstruction** needs to be known to update its state in the Agent Knowledge. If the queries are incorrect, no connection can be made to the **CoSimulator**, or no refered running MMU Instruction could be found, this node is failing and has the status FAILED, otherwise SUCCEEDED. Usually the needed Instruction are already available to the agent and can be queried via `mosim:Instruction` as shown in the following example. The structure of a **Instruction** in AJAN is shown in the chapter [Instruction RDF](https://github.com/aantakli/AJAN-service/wiki/Instruction-RDF).*
 
 ### Properties
 
@@ -70,6 +70,60 @@ Two *Action Definitions* (see chapter [AJAN Action](https://github.com/aantakli/
 ```
 <hr>
 <br>
+
+## SPARQL-BT MOSIM Send HTLE Logs
+
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/MOSIMPlugin/src/main/java/de/dfki/asr/ajan/pluginsystem/mosimplugin/extensions/AbortInstruction.java
+
+**States:** SUCCEEDED || FAILED
+
+**Description:** *A SBT MOSIM This node sends recorded **Instructions Descriptions** of **Minstructions**s executed by an agent to the **High Level Task List Editor (HTLE)**. For this, this node needs the HTTP/POST endpoint of the HTLE and credentials to receive such instruction descriptions. Furthermore, the location of these instruction descriptions is required. For this, the address `bt-mosim:endpointHTLE` of the HTLE (\<xsd:anyURI\>) and the needed credentials `bt-mosim:infoHTLE` (via SPARQL 1.1 SELECT query with variables: **?id** \<string\>) needs to be specified, as well as the location `bt:originBase` of the RDF representation of the recorded Instruction Descriptions needs to be known to collect. If the query is incorrect or empty, no connection can be made to the HTLE, or no refered Instruction Description could be found, this node is failing and has the status FAILED, otherwise SUCCEEDED. Usually the needed Instruction Descriptions are already available to the agent and are queried automatically by that node. The structure of a **Instruction** in AJAN is shown in the chapter [Instruction RDF](https://github.com/aantakli/AJAN-service/wiki/Instruction-RDF).*
+
+### Properties
+
+| Property (RDF)          | Value (RDF) |
+|-------------------------|-------------|
+| Namespace (@prefix bt-mosim:) | URL (<http://www.ajan.de/behavior/mosim-ns#>) |
+| Type (rdf:type)         | Send HTLE Logs Node (bt-mosim:SendHTLELogs) |
+| Class (rdfs:subClassOf) | Leaf Node (bt:Leaf) |
+| Label (rdfs:label)      | \<string\> (\"some label\"^^xsd:string) |
+| HTLE URI (bt-mosim:endpointHTLE) | \<xsd:anyURI\> (URI of the High Level Task List Editor) |
+| HTLE Information (bt-mosim:infoHTLE) | SELECT Query (bt:SelectQuery); Variables: ?token ?resultSet |
+| Origin Base (bt:originBase) | \<URI\> (\"http://...\"^^xsd:anyUri) |
+
+
+### Example in [Turtle/RDF] (comments strat with: #)
+
+```rdf
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bt: <http://www.ajan.de/behavior/bt-ns#> .
+@prefix ajan: <http://www.ajan.de/ajan-ns#> .
+@prefix bt-mosim: <http://www.ajan.de/behavior/mosim-ns#> .
+
+:SendHTLELogsX # Instance URI
+	a bt-mosim:SendHTLELogs;
+	rdfs:label "SendHTLELogsX"^^xsd:string ;
+	bt-mosim:endpointHTLE "https://taskeditor.mosim.eu/api-test.php?action=saveMMUTask"^^xsd:anyURI ;
+	bt-mosim:infoHTLE [
+		a bt:SelectQuery ;
+		bt:originBase ajan:AgentKnowledge ;
+		bt:sparql """
+			PREFIX test: <http://test/>
+			PREFIX mosim: <http://www.dfki.de/mosim-ns#>
+			SELECT ?token ?resultSet
+			WHERE {
+				?avatar rdf:type mosim:Avatar .
+			        ?avatar mosim:tokenHLTE ?token .
+			        VALUES ?resultSet { 1 } .
+			}"""^^xsd:string ;
+	] ;
+	bt:targetBase <http://localhost:8090/rdf4j/repositories/dummy_knowledge> .
+```
+<hr>
+<br>
+
 
 ## SPARQL-BT MOSIM Create Callback Server
 
