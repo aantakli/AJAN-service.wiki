@@ -6,6 +6,71 @@ Two *Action Definitions* (see chapter [AJAN Action](https://github.com/aantakli/
 
 # Leaf Nodes
 
+## SPARQL-BT MOSIM Abort Instruction
+
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/MOSIMPlugin/src/main/java/de/dfki/asr/ajan/pluginsystem/mosimplugin/extensions/AbortInstruction.java
+
+**States:** SUCCEEDED || FAILED
+
+**Description:** *A SBT MOSIM Abort Instruction is a BT leaf node aborts one or all running **MMU Instructions** at the **CoSimulator**. For this the CoSimulator needs the ID of the MMU Instruction to be aborted. If no ID is specified, all MMU Instructions are aborted with this SBT node. For this, the address `bt-mosim:host` of the MOSIM **CoSimulator** must be specified (via SPARQL 1.1 SELECT query with variables: **?host** \<string\>, **?port** \<integer\>), the target MMU Instructions `bt-mosim:instructionID` needs to be selected (each via SPARQL 1.1 SELECT query with variables: **?id** \<string\>), as well as the location `bt:targetBase` of the RDF representation of the read **MInstruction** needs to be known to update its state in the Agent Knowledge. If the result of said queries is empty, the queries themself are incorrect, no connection can be made to the **CoSimulator**, or no refered running MMU Instruction could be found, this node is failing and has the status FAILED, otherwise SUCCEEDED. Usually the needed Instruction are already available to the agent and can be queried via `mosim:Instruction` as shown in the following example. The structure of a **Instruction** in AJAN is shown in the chapter [Instruction RDF](https://github.com/aantakli/AJAN-service/wiki/Instruction-RDF).*
+
+### Properties
+
+| Property (RDF)          | Value (RDF) |
+|-------------------------|-------------|
+| Namespace (@prefix bt-mosim:) | URL (<http://www.ajan.de/behavior/mosim-ns#>) |
+| Type (rdf:type)         | Abort Instruction Node (bt-mosim:AbortInstruction) |
+| Class (rdfs:subClassOf) | Leaf Node (bt:Leaf) |
+| Label (rdfs:label)      | \<string\> (\"some label\"^^xsd:string) |
+| Host (bt-mosim:host) | SELECT Query (bt:SelectQuery); Variables: ?host ?port |
+| Instruction ID (bt-mosim:instructionID) | SELECT Query (bt:SelectQuery); Variables: ?id |
+| Target Base (bt:targetBase) | \<URI\> (\"http://...\"^^xsd:anyUri) |
+
+
+### Example in [Turtle/RDF] (comments strat with: #)
+
+```rdf
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bt: <http://www.ajan.de/behavior/bt-ns#> .
+@prefix ajan: <http://www.ajan.de/ajan-ns#> .
+@prefix bt-mosim: <http://www.ajan.de/behavior/mosim-ns#> .
+
+:AbortInstructionX # Instance URI
+	a bt-mosim:AbortInstruction;
+	rdfs:label "AbortInstructionX"^^xsd:string ;
+	bt-mosim:host [
+		a bt:SelectQuery ;
+		bt:originBase ajan:AgentKnowledge ;
+		bt:sparql """
+			PREFIX mosim: <http://www.dfki.de/mosim-ns#>
+			PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+			SELECT ?host ?port 
+			WHERE {
+				?cosim rdf:type mosim:CoSimulator .
+				?cosim mosim:host ?host .
+				?cosim mosim:port ?port .
+			}"""^^xsd:string ;
+	] ;
+	bt-mosim:instructionID [
+		a bt:SelectQuery ;
+		bt:originBase ajan:AgentKnowledge ;
+		bt:sparql """
+			PREFIX mosim: <http://www.dfki.de/mosim-ns#>
+			PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+			SELECT ?id 
+			WHERE {
+				?instruction rdf:type mosim:Instruction .
+				?instruction mosim:mmu "IdleX" .
+				?instruction mosim:instructionID ?id .
+			}"""^^xsd:string ;
+	] ;
+	bt:targetBase ajan:AgentKnowledge .
+```
+<hr>
+<br>
+
 ## SPARQL-BT MOSIM Create Callback Server
 
 **Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/MOSIMPlugin/src/main/java/de/dfki/asr/ajan/pluginsystem/mosimplugin/extensions/CreateCallbackServer.java
