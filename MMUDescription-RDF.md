@@ -14,12 +14,12 @@ Basically, an **MMU Description** resource from RDF type `mosim:MMUDescription` 
 | Subject | Predicate | Object  | Literal Description |
 |---------|-----------|---------|--------------------|
 | \<MMUDescription\> | rdf:type  | mosim:CoSimulator |  |
-| \<MMUDescription\> | mosim:order | \<xsd:integer\> | from MMUDescription.Order |
-| \<MMUDescription\> | mosim:id | \<xsd:string\> | from MMUDescription.ID |
-| \<MMUDescription\> | mosim:name | \<xsd:string\> | from MMUDescription.Name |
-| \<MMUDescription\> | mosim:motionType | \<xsd:string\> | from MMUDescription.MotionType |
-| \<MMUDescription\> | mosim:parameter | \<xsd:string\> | from MParameter.Name IFF MParameter.Required true |
-| \<MMUDescription\> | mosim:optionalParameter | \<xsd:string\> | from MParameter.Name IFF MParameter.Required false |
+| \<MMUDescription\> | mosim:order | \<xsd:integer\> | from **MMUDescription.Order** |
+| \<MMUDescription\> | mosim:id | \<xsd:string\> | from **MMUDescription.ID** |
+| \<MMUDescription\> | mosim:name | \<xsd:string\> | from **MMUDescription.Name** |
+| \<MMUDescription\> | mosim:motionType | \<xsd:string\> | from **MMUDescription.MotionType** |
+| \<MMUDescription\> | mosim:parameter | \<xsd:string\> | from **MParameter.Name** IFF MParameter.Required true |
+| \<MMUDescription\> | mosim:optionalParameter | \<xsd:string\> | from **MParameter.Name** IFF MParameter.Required false |
 
 #### MMU Description of the UnityLocomotionMMU MMU visualized in the MOSIM Launcher
 
