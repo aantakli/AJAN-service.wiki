@@ -67,7 +67,7 @@ The reference to the selected task instance in the HLTLE JSON file is: `$.worker
 ```rdf
 @prefix mosim: <http://www.ajan.de/mosim-ns#> .
 
-<http://www.ajan.de/ajan-mapping-ns#Task/1> # Instance URI
+<http://www.ajan.de/ajan-mapping-ns#Task/458> # Instance URI
 	a mosim:Task ;
 	mosim:taskId 458 ;
 	mosim:step 1 ;
