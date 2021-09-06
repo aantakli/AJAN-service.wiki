@@ -21,7 +21,7 @@ The reference to the selected task instance in the HLTLE JSON file is: `$.worker
 | \<Task\> | mosim:taskId | \<xsd:int\> | from JSON: {task.taskid} |
 | \<Task\> | mosim:step | \<xsd:int\> | from JSON: {task.step} |
 | \<Task\> | mosim:operation | \<xsd:string\> | from JSON: {task.operation} |
-| \<Task\> | mosim:part | \<Part\> | e.g. <http://www.ajan.de/ajan-mapping-ns#Part/DrillPoint/12> |
+| \<Task\> | mosim:part | \<Part\> | e.g. <http://www.ajan.de/ajan-mapping-ns#Part/DrillPoint/11> |
 | \<Task\> | mosim:tool | \<Tool\> | e.g. <http://www.ajan.de/ajan-mapping-ns#Tool/Wrench/12> |
 
 **RDF Structure: Part**
