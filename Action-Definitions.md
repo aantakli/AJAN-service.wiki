@@ -85,7 +85,7 @@ Basically, the needed **CoSimulator** resource (represented in the example with 
 | \<CoSimulator\> | mosim:host | \<xsd:string\> | e.g. "http://localhost" |
 | \<CoSimulator\> | mosim:port | \<xsd:integer\> | e.g. 9011 |
 
-**RDF Example**
+**RDF Example: CosIMulator**
 ```rdf
 @prefix mosim: <http://www.dfki.de/mosim-ns#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -154,15 +154,7 @@ Optional **RDF Predicate: Start/End Conditions**:
 | \<MInstruction\> | mosim:startCondition | \<xsd:string\> | |
 | \<MInstruction\> | mosim:endCondition | \<xsd:string\> | |
 
-Examples of a SPARQL query and its result are presented below. The shown SPARQL query is used in an Action Node to create the **Action Input** for the presented **Action Definition**.
-
-**Action Input SPARQL CONSTRUCT Example**
-
-```rdf
-
-```
-
-**Action Input RDF Example**
+**RDF Example: Instruction**
 
 ```rdf
 @prefix mosim: <http://www.dfki.de/mosim-ns#> .
