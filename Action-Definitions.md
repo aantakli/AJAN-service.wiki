@@ -154,7 +154,15 @@ Optional **RDF Predicate: Start/End Conditions**:
 | \<MInstruction\> | mosim:startCondition | \<xsd:string\> | |
 | \<MInstruction\> | mosim:endCondition | \<xsd:string\> | |
 
-**RDF Example**
+Examples of a SPARQL query and its result are presented below. The shown SPARQL query is used in an Action Node to create the **Action Input** for the presented **Action Definition**.
+
+**Action Input SPARQL CONSTRUCT Example**
+
+```rdf
+
+```
+
+**Action Input RDF Example**
 
 ```rdf
 @prefix mosim: <http://www.dfki.de/mosim-ns#> .
