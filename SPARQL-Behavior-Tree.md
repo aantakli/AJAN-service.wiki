@@ -16,8 +16,6 @@ Basically, BTs are used in AJAN to perform contextual SPARQL queries for state c
 
 ## SPARQL BT Root
 
-<img width="200" alt="SBT_Root" src="uploads/3629f95687a488840f78b70dc8aeec1b/Root.PNG">
-
 **Description:** *The root node is the entry point of a BT and has only one child. If this child is successful, the entire BT is successful.*
 
 ###Properties##
