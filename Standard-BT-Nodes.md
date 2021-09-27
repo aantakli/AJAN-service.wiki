@@ -7,7 +7,7 @@
 
 **States:** SUCCEEDED || RUNNING || FAILED depending on child state.
 
-**Description:** Please visit for an node description: [https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#sequence]
+**Description:** Please visit for an node description: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees#sequence
 
 ### Properties
 
