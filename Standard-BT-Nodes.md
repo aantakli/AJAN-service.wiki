@@ -440,7 +440,7 @@ _:FailX # Instance URI
 | Type (rdf:type)           | Will wait node (bt:Wait) |
 | Class (rdfs:subClassOf)   | Leaf Node (bt:Leaf) |
 | Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
-| Time (bt:milliseconds)   | \<integer\> (\"123\"^^xsd:integer) |
+| Time (bt:milliseconds)   | \<integer\> (\"123\"^^xsd:int) |
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
