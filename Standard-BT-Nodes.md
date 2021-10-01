@@ -452,7 +452,7 @@ _:FailX # Instance URI
 _:WaitX # Instance URI
 	a bt:Wait ;
 	rdfs:label "some Wait"^^xsd:string ;
-	bt:milliseconds "12345"^^xsd:integer .
+	bt:milliseconds "12345"^^xsd:int .
 ```
 
 [1]: https://github.com/libgdx/gdx-ai/wiki/Behavior-Trees
