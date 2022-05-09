@@ -18,4 +18,6 @@
         * [MSceneObject RDF](https://github.com/aantakli/AJAN-service/wiki/MSceneObject-RDF)
         * [MWalkPoint RDF](https://github.com/aantakli/AJAN-service/wiki/MWalkPoint-RDF)
         * [Instruction RDF](https://github.com/aantakli/AJAN-service/wiki/Instruction-RDF)
+    * [MQTT Plugin](https://github.com/aantakli/AJAN-service/wiki/MQTT-Plugin)
+      * 
 * [AJAN Actions](https://github.com/aantakli/AJAN-service/wiki/AJAN-Actions)
