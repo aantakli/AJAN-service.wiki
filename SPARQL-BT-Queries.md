@@ -20,7 +20,7 @@ All SPARQL 1.1 query types ASK, SELECT, CONSTRUCT and UPDATE are used in AJAN an
 
 **Result:** boolean
 
-###Properties###
+### Properties
 
 | Property (RDF)            | Value (RDF) |
 |---------------------------|-------------|
@@ -65,7 +65,7 @@ _:query
 <> <> <> .
  }`
 
-###Properties###
+### Properties
 
 | Property (RDF)            | Value (RDF) |
 |---------------------------|-------------|
@@ -137,7 +137,7 @@ test:Graph {
 
 **Result:** Table
 
-###Properties###
+### Properties
 
 | Property (RDF)            | Value (RDF) |
 |---------------------------|-------------|
@@ -155,7 +155,7 @@ test:Graph {
 
 **Result:** updated Repository
 
-###Properties###
+### Properties
 
 | Property (RDF)            | Value (RDF) |
 |---------------------------|-------------|
