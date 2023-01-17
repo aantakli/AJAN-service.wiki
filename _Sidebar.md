@@ -1,7 +1,6 @@
 * [Home](https://github.com/aantakli/AJAN-service/wiki)
 * [AJAN Overview](https://github.com/aantakli/AJAN-service/wiki/AJAN-Overview)
 * [Project Overview](https://github.com/aantakli/AJAN-service/wiki/Project-Overview)
-* [Docker](https://github.com/aantakli/AJAN-service/wiki/Docker)
 * [Agent Templates](https://github.com/aantakli/AJAN-service/wiki/AJAN-Agent-Template)
 * [SPARQL BT](https://github.com/aantakli/AJAN-service/wiki/SPARQL-Behavior-Tree)
   * [Queries](https://github.com/aantakli/AJAN-service/wiki/SPARQL-BT-Queries)
@@ -19,3 +18,5 @@
         * [MWalkPoint RDF](https://github.com/aantakli/AJAN-service/wiki/MWalkPoint-RDF)
         * [Instruction RDF](https://github.com/aantakli/AJAN-service/wiki/Instruction-RDF)
 * [AJAN Actions](https://github.com/aantakli/AJAN-service/wiki/AJAN-Actions)
+
+* [Docker](https://github.com/aantakli/AJAN-service/wiki/Docker)
