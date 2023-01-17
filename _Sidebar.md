@@ -18,5 +18,4 @@
         * [MWalkPoint RDF](https://github.com/aantakli/AJAN-service/wiki/MWalkPoint-RDF)
         * [Instruction RDF](https://github.com/aantakli/AJAN-service/wiki/Instruction-RDF)
 * [AJAN Actions](https://github.com/aantakli/AJAN-service/wiki/AJAN-Actions)
-
 * [Docker](https://github.com/aantakli/AJAN-service/wiki/Docker)
