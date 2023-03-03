@@ -18,7 +18,7 @@ Quick startup:
 This will start the container for the AJAN-service on ports 8080 and 8090
 ### AJAN Editor
 Quick startup:
-`docker run -d --name ajan-editor -p 4200:4200 aantakli/ajan-editor:latest`
+`docker run -d --name ajan-editor -p 4200:4200 -p 4201:4201 -p 4202:4202 aantakli/ajan-editor:latest`
 
 This will start the container for the AJAN-editor on port 4200
  
