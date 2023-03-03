@@ -59,6 +59,7 @@ Available environment variables:
 | ------------- | ----------- |
 | url           | HTTP Endpoint of the rdf repository |
 | DloadTTLFiles | Loading of predefined models with start of AJAN service, this overwrites the existing models in the Triplestore        |
+| DpublicHostName | Setting base URL for agents |
 
 Available volumes:
 
