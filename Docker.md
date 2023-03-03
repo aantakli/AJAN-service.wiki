@@ -95,6 +95,7 @@ services:
       - repoURL=http://localhost:8090/rdf4j/repositories/
       - Dpf4j_mode=development
       - DloadTTLFiles=true
+      - DpublicHostName=localhost
   ajan_editor:
     image: aantakli/ajan-editor:latest
     ports:
