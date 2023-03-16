@@ -25,7 +25,7 @@ Basically, BTs are used in AJAN to perform contextual SPARQL queries for state c
 | Namespace (@prefix bt:)   | URL (<http://www.ajan.de/behavior/bt-ns#>) |
 | Type (rdf:type)           | Behavior Tree (bt:BehaviorTree) |
 | Type (rdf:type)           | Root Node (bt:Root) |
-| Class (rdfs:subClassOf)   | Composite Node (bt:Task) |
+| Class (rdfs:subClassOf)   | Task Node (bt:Task) |
 | Label (rdfs:label)        | \<string\> (\"some label\"^^xsd:string) |
 | Child (bt:hasChild)       | URI of a SPARQL-BT node (URI of rdf:type bt:Task) |
 
