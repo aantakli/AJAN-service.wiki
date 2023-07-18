@@ -2,7 +2,7 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 
 ![](https://github.com/aantakli/AJAN-service/blob/master/images/ASP-Plugin.png)
 
-![](https://github.com/aantakli/AJAN-service/blob/master/images/ASP-Tanslation.png)
+![](https://github.com/aantakli/AJAN-service/blob/master/images/ASP-Translation.png)
 
 # Leaf Nodes
 
