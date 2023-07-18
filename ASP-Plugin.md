@@ -28,7 +28,19 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 ### Example in [Turtle/RDF] (comments strat with: #)
 
 ```rdf
-
+asp:config [
+   a clingo:Config ;
+   clingo:time-limit "10"^^xsd:int ;
+   clingo:execution-limit "1"^^xsd:int ;
+   clingo:models "3"^^xsd:int ;
+   clingo:parallel-mode "2"^^xsd:int ;
+   clingo:const (
+      [ a clingo:Constant ;
+        clingo:name "steps" ;
+        clingo:value "4"^^xsd:string ;
+      ]
+   )
+]
 ```
 
 
@@ -36,9 +48,75 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 
 ## ASP Configuration
 
+### Example in [Turtle/RDF] (comments strat with: #)
+
+```rdf
+asp:ruleSets (
+   domain:MoveTo_Rules
+   domain:Domain_Rules
+)
+```
+
 ## ASP Domain Information
 
+**Description:** *The property `asp:domain` is used to reference an SBT CONSTRUCT query (`bt:ConstructQuery`), which is used to read the desired RDF statements from a defined repository and translate them into ASP facts. This domain information is passed to the solver together with the rule sets described below to determine possible stable models.*
+
+### Properties
+
+| Property (RDF)          | Value (RDF) |
+|-------------------------|-------------|
+| Namespace (@prefix asp:) | URL (<http://www.ajan.de/behavior/asp-ns#>) |
+| Type (rdf:type)         | Rule Set Location (asp:RuleSetLocation) |
+| Rule Set (asp:ruleSet) | Rule Set (asp:RuleSet) |
+| Origin Base (bt:originBase) | \<URI\> (\"some URI\"^^xsd:anyURI) |
+
+### Example in [Turtle/RDF] (comments strat with: #)
+
+```rdf
+asp:ruleSets (
+   [ a asp:RuleSetLocation ;
+     asp:ruleSet <http://localhost:8090/rdf4j/repositories/domain#Plugin_Planning_LP> ;
+     bt:originBase ajan:DomainKnowledge ;
+   ]
+)
+```
+
 ## ASP Rule Set Location
+
+**Description:** *This configuration object is used to specify the location of a rule set. The URI of the desired rule set must be specified with `asp:ruleSet` and its location with `bt:OriginBase`. A single Rule Set is of type `asp:RuleSet` and holds native ASP rules via `asp:asRules`.*
+
+### Properties
+
+| Property (RDF)          | Value (RDF) |
+|-------------------------|-------------|
+| Namespace (@prefix asp:) | URL (<http://www.ajan.de/behavior/asp-ns#>) |
+| Type (rdf:type)         | Rule Set Location (asp:RuleSetLocation) |
+| Rule Set (asp:ruleSet) | Rule Set (asp:RuleSet) |
+| Origin Base (bt:originBase) | \<URI\> (\"some URI\"^^xsd:anyURI) |
+
+### Example in [Turtle/RDF] (comments strat with: #)
+
+```rdf
+asp:ruleSets (
+   [ a asp:RuleSetLocation ;
+     asp:ruleSet <http://localhost:8090/rdf4j/repositories/domain#Plugin_Planning_LP> ;
+     bt:originBase ajan:DomainKnowledge ;
+   ]
+)
+```
+
+```rdf
+:Plugin_Planning_LP
+   a asp:RuleSet ;
+   asp:asRules """
+      % -----------------------------------
+      % Plug-in Rules
+      % -----------------------------------
+
+      plugin_connection_start(CONN,END + 1) :- plugin_connection(CONN), END = 0 .
+      plugin_connection_end(CONN,END) :- plugin_position_end(CONN,END) .
+   """^^xsd:string .
+```
 
 ## ASP Write
 
@@ -51,6 +129,18 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 | Namespace (@prefix asp:) | URL (<http://www.ajan.de/behavior/asp-ns#>) |
 | Type (rdf:type)         | Problem Node (asp:Write) |
 | Save as String (asp:saveString) | \<boolean\> (\"true/false\"^^xsd:boolean) |
-| Result Graph Name (asp:contextBase) | \<URI\> (\"some URI\"^^xsd:anyUri) |
+| Result Graph Name (asp:contextBase) | \<URI\> (\"some URI\"^^xsd:anyURI) |
 | Save Random Result (asp:random) | \<boolean\> (\"true/false\"^^xsd:boolean) |
-| Target Base (bt:targetBase) | \<URI\> (\"some URI\"^^xsd:anyUri) |
+| Target Base (bt:targetBase) | \<URI\> (\"some URI\"^^xsd:anyURI) |
+
+### Example in [Turtle/RDF] (comments strat with: #)
+
+```rdf
+asp:write [
+   a asp:Write ;
+   asp:saveString "true"^^xsd:boolean ;
+   asp:random "false"^^xsd:boolean ;
+   asp:contextBase "http://www.ajan.de/asp/MoveToASP/stableModel/"^^xsd:anyURI ;
+   bt:targetBase ajan:AgentKnowledge ;
+]
+```
