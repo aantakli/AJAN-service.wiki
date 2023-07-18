@@ -8,6 +8,8 @@ The figure above shows how ASP Solving is integrated into AJAN. The solving itse
 
 ![](https://github.com/aantakli/AJAN-service/blob/master/images/ASP-Translation-new.png)
 
+When translating from RDF to ASP and vice versa, we refer to the previous figure. Basically, RDF triples are translated into ASP facts with three literals. Such a translated ASP triple has the predicate _t, whereas RDF literals are marked with ASP predicate _l and RDF blank nodes with _b. URIs, floats and other RDF literals that have special characters are converted to ASP strings in this translation, whereas integers remain as integers.
+
 ![](https://github.com/aantakli/AJAN-service/blob/master/images/ASP-Result.png)
 
 # Leaf Nodes
