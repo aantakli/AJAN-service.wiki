@@ -1,4 +1,4 @@
-The AJAN SBT node extensions described in this section (https://github.com/aantakli/AJAN-service/tree/master/pluginsystem/plugins/ASPPlugin) were developed and funded in the German Federal Ministry of Education and Research (BMBF) project REACT and the EU funded AIToC.
+The AJAN Extension described in this section (https://github.com/aantakli/AJAN-service/tree/master/pluginsystem/plugins/ASPPlugin) were developed and funded in the German Federal Ministry of Education and Research (BMBF) project REACT and the EU funded AIToC. This plugin extends the AJAN agent and behavior model with [Answer Set Programming](https://en.wikipedia.org/wiki/Answer_set_programming) (ASP). Accordingly, RDF-based agent knowledge and rules can be translated into an ASP-based problem and then solved for AJAN reasoning via an integrated ASP solver.
 
 In the following, we will briefly discuss the functionality of this plugin and then present the configuration of the plugin and its RDF representation.
 
@@ -19,6 +19,8 @@ When translating from RDF to ASP and vice versa, we refer to the previous figure
 ### Result Handling Overview
 
 ![](https://github.com/aantakli/AJAN-service/blob/master/images/ASP-Result.png)
+
+The previous graphic demonstrates how two Stable models are each translated into RDF Named Graphs and how these models are accessed with a SPARQL CONSTRUCT query. 
 
 <br>
 
