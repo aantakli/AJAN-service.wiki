@@ -28,7 +28,32 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 ### Example in [Turtle/RDF] (comments strat with: #)
 
 ```rdf
-asp:config [
+
+```
+
+
+# ASP Plugin Object Definitions
+
+## ASP Configuration
+
+**Description:** *The configuration object `asp:Config` is used to configure the used ASP solver. In the following example this configuration applies to clingo [Potassco Clingo](https://potassco.org/clingo/). With `clingo:time-limit` the maximum solving time in seconds can be specified. `clingo:execution-limit` specifies how many times the solver should be executed to get a result. `clingo:models` specifies the maximum number of models to be output. `clingo:parallel-mode` specifies on how many threads the solution should be found. This can massively influence the execution time. Finally, `clingo:const` refers to a `clingo:Const` definition with which ASP constants can be specified.*
+
+### Properties
+
+| Property (RDF)          | Value (RDF) |
+|-------------------------|-------------|
+| Namespace (@prefix clingo:) | URL (<http://www.ajan.de/behavior/clingo-ns#>) |
+| Type (rdf:type)         | Clingo Config (clingo:Config) |
+| Time Limit (clingo:time-limit) | \<INT\> (\"10\"^^xsd:int) |
+| Execution Limit (clingo:execution-limit) | \<INT\> (\"1\"^^xsd:int) |
+| Models (clingo:models) | \<INT\> (\"3\"^^xsd:int) |
+| Parallel Mode (clingo:parallel-mode) | \<INT\> (\"2\"^^xsd:int) |
+| Constant (clingo:const) | Constant (clingo:Constant) |
+
+### Example in [Turtle/RDF] (comments strat with: #)
+
+```rdf
+[
    a clingo:Config ;
    clingo:time-limit "10"^^xsd:int ;
    clingo:execution-limit "1"^^xsd:int ;
@@ -43,20 +68,6 @@ asp:config [
 ]
 ```
 
-
-# ASP Plugin Object Definitions
-
-## ASP Configuration
-
-### Example in [Turtle/RDF] (comments strat with: #)
-
-```rdf
-asp:ruleSets (
-   domain:MoveTo_Rules
-   domain:Domain_Rules
-)
-```
-
 ## ASP Domain Information
 
 **Description:** *The property `asp:domain` is used to reference an SBT CONSTRUCT query (`bt:ConstructQuery`), which is used to read the desired RDF statements from a defined repository and translate them into ASP facts. This domain information is passed to the solver together with the rule sets described below to determine possible stable models.*
@@ -66,19 +77,12 @@ asp:ruleSets (
 | Property (RDF)          | Value (RDF) |
 |-------------------------|-------------|
 | Namespace (@prefix asp:) | URL (<http://www.ajan.de/behavior/asp-ns#>) |
-| Type (rdf:type)         | Rule Set Location (asp:RuleSetLocation) |
-| Rule Set (asp:ruleSet) | Rule Set (asp:RuleSet) |
-| Origin Base (bt:originBase) | \<URI\> (\"some URI\"^^xsd:anyURI) |
+| Object Pointer (asp:domain)         | SBT CONSTRUCT query (bt:ConstructQuery) |
 
 ### Example in [Turtle/RDF] (comments strat with: #)
 
 ```rdf
-asp:ruleSets (
-   [ a asp:RuleSetLocation ;
-     asp:ruleSet <http://localhost:8090/rdf4j/repositories/domain#Plugin_Planning_LP> ;
-     bt:originBase ajan:DomainKnowledge ;
-   ]
-)
+asp:domain [ # bt:ConstructQuery ... ]
 ```
 
 ## ASP Rule Set Location
@@ -97,12 +101,11 @@ asp:ruleSets (
 ### Example in [Turtle/RDF] (comments strat with: #)
 
 ```rdf
-asp:ruleSets (
-   [ a asp:RuleSetLocation ;
-     asp:ruleSet <http://localhost:8090/rdf4j/repositories/domain#Plugin_Planning_LP> ;
-     bt:originBase ajan:DomainKnowledge ;
-   ]
-)
+[ 
+   a asp:RuleSetLocation ;
+   asp:ruleSet <http://localhost:8090/rdf4j/repositories/domain#Plugin_Planning_LP> ;
+   bt:originBase ajan:DomainKnowledge ;
+]
 ```
 
 ```rdf
@@ -136,7 +139,7 @@ asp:ruleSets (
 ### Example in [Turtle/RDF] (comments strat with: #)
 
 ```rdf
-asp:write [
+[
    a asp:Write ;
    asp:saveString "true"^^xsd:boolean ;
    asp:random "false"^^xsd:boolean ;
