@@ -1,6 +1,6 @@
 The AJAN SBT node extensions described in this section (https://github.com/aantakli/AJAN-service/tree/master/pluginsystem/plugins/ASPPlugin) were developed and funded in the German Federal Ministry of Education and Research (BMBF) project REACT and the EU funded AIToC.
 
-![](https://github.com/aantakli/AJAN-service/blob/master/images/ASP-Plugin.png)
+![](https://github.com/aantakli/AJAN-service/blob/master/images/ASP-Plugin-new.png)
 
 ![](https://github.com/aantakli/AJAN-service/blob/master/images/ASP-Translation.png)
 
