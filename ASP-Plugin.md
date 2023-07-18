@@ -2,15 +2,21 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 
 In the following, we will briefly discuss the functionality of this plugin and then present the configuration of the plugin and its RDF representation.
 
+<br>
+
 ![](https://github.com/aantakli/AJAN-service/blob/master/images/ASP-Plugin-new.png)
 
 The figure above shows how ASP Solving is integrated into AJAN. The solving itself involves three steps: 1) Defining and selecting and translating RDF data into ASP rules. These are passed in 2) to the integrated ASP solver, which finds 0 to n possible stable models. In 3) these stable models are translated back into RDF named graphs, one named graph per stable model, and then stored in a selected repository.
+
+<br>
 
 ![](https://github.com/aantakli/AJAN-service/blob/master/images/ASP-Translation-new.png)
 
 When translating from RDF to ASP and vice versa, we refer to the previous figure. Basically, RDF triples are translated into ASP facts with three literals. Such a translated ASP triple has the predicate _t, whereas RDF literals are marked with ASP predicate _l and RDF blank nodes with _b. URIs, floats and other RDF literals that have special characters are converted to ASP strings in this translation, whereas integers remain as integers.
 
 ![](https://github.com/aantakli/AJAN-service/blob/master/images/ASP-Result.png)
+
+<br>
 
 # Leaf Nodes
 
@@ -43,6 +49,7 @@ When translating from RDF to ASP and vice versa, we refer to the previous figure
 
 ```
 
+<br>
 
 # ASP Plugin Object Definitions
 
@@ -82,6 +89,8 @@ When translating from RDF to ASP and vice versa, we refer to the previous figure
 ]
 ```
 
+<br>
+
 ## ASP Domain Information
 
 **Implementation:** https://github.com/aantakli/AJAN-service/blob/master/behaviour/src/main/java/de/dfki/asr/ajan/behaviour/nodes/query/BehaviorConstructQuery.java
@@ -100,6 +109,8 @@ When translating from RDF to ASP and vice versa, we refer to the previous figure
 ```rdf
 asp:domain [ # bt:ConstructQuery ... ]
 ```
+
+<br>
 
 ## ASP Rule Set Location
 
@@ -140,6 +151,8 @@ https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/ASPPlu
       plugin_connection_end(CONN,END) :- plugin_position_end(CONN,END) .
    """^^xsd:string .
 ```
+
+<br>
 
 ## ASP Write
 
