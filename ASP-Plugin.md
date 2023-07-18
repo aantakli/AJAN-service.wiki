@@ -30,7 +30,7 @@ The previous graphic demonstrates how two Stable models are each translated into
 
 **States:** SUCCEEDED || FAILED
 
-**Description:** *A SBT Problem node is a BT leaf node *
+**Description:** *A SBT Problem node is a BT leaf node, that can be used to define an ASP problem and solve it using an ASP solver. For this purpose, in addition to the definition for solving itself, via `asp:config`, the domain knowledge or the agent knowledge to be used must be defined via `asp:domain`. These RDF statements are translated into ASP and are available to the solver for problem solving. For additional ASP rules to be included, `asp:ruleSets` can be used, which references various predefined ASP rules (native or in RDF). On the other hand, `asp:write` is used to specify how the result of the solver should be stored. If stable models are found by the ASP solver or its result is Satisfiable, this node returns SUCCEEDED, otherwise FAILED (solver outputs: Error or Unsatisfiable; or problems while reading and saving RDF data).*
 
 ### Properties
 
