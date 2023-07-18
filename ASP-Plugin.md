@@ -1,5 +1,9 @@
 The AJAN SBT node extensions described in this section (https://github.com/aantakli/AJAN-service/tree/master/pluginsystem/plugins/ASPPlugin) were developed and funded in the German Federal Ministry of Education and Research (BMBF) project REACT and the EU funded AIToC.
 
+![](https://github.com/aantakli/AJAN-service/blob/master/images/ASP-Plugin.png)
+
+![](https://github.com/aantakli/AJAN-service/blob/master/images/ASP-Tanslation.png)
+
 # Leaf Nodes
 
 ## SPARQL-BT ASP Problem node
@@ -8,7 +12,7 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 
 **States:** SUCCEEDED || FAILED
 
-**Description:** *A SBT MOSIM Abort Instruction is a BT leaf node aborts one or all running **MMU Instructions** at the **CoSimulator**. For this the CoSimulator needs the ID of the MMU Instruction to be aborted. If no ID is specified (the result of the used SPARQL 1.1 SELECT query is empty), all MMU Instructions are aborted with this SBT node. For this, the address `bt-mosim:host` of the MOSIM **CoSimulator** must be specified (via SPARQL 1.1 SELECT query with variables: **?host** \<string\>, **?port** \<integer\>), the target MMU Instructions `bt-mosim:instructionID` needs to be selected (each via SPARQL 1.1 SELECT query with variables: **?id** \<string\>), as well as the location `bt:targetBase` of the RDF representation of the read **MInstruction** needs to be known to update its state in the Agent Knowledge. If the queries are incorrect, no connection can be made to the **CoSimulator**, or no refered running MMU Instruction could be found, this node is failing and has the status FAILED, otherwise SUCCEEDED. Usually the needed Instruction are already available to the agent and can be queried via `mosim:Instruction` as shown in the following example. The structure of a **Instruction** in AJAN is shown in the chapter [Instruction RDF](https://github.com/aantakli/AJAN-service/wiki/Instruction-RDF).*
+**Description:** *A SBT Problem node is a BT leaf node *
 
 ### Properties
 
