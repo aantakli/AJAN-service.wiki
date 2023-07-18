@@ -9,6 +9,8 @@
     * [Events](https://github.com/aantakli/AJAN-service/wiki/SPARQL-BT-Events)
   * [Plugin Nodes](https://github.com/aantakli/AJAN-service/wiki/SPARQL-BT-Plugin-Nodes)
     * [Standard BT Nodes](https://github.com/aantakli/AJAN-service/wiki/Standard-BT-Nodes)
+    * [Mapping Plugin](https://github.com/aantakli/AJAN-service/wiki/Mapping-Plugin)
+    * [ASP Plugin](https://github.com/aantakli/AJAN-service/wiki/ASP-Plugin)
     * [MOSIM Plugin](https://github.com/aantakli/AJAN-service/wiki/MOSIM-Plugin)
         * [Action Definitions](https://github.com/aantakli/AJAN-service/wiki/Action-Definitions)
         * [HLTE Task RDF](https://github.com/aantakli/AJAN-service/wiki/HLTE-Task-RDF)
