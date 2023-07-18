@@ -36,7 +36,9 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 
 ## ASP Configuration
 
-**Description:** *The configuration object `asp:Config` is used to configure the used ASP solver. In the following example this configuration applies to clingo [Potassco Clingo](https://potassco.org/clingo/). With `clingo:time-limit` the maximum solving time in seconds can be specified. `clingo:execution-limit` specifies how many times the solver should be executed to get a result. `clingo:models` specifies the maximum number of models to be output. `clingo:parallel-mode` specifies on how many threads the solution should be found. This can massively influence the execution time. Finally, `clingo:const` refers to a `clingo:Const` definition with which ASP constants can be specified.*
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/ASPPlugin/src/main/java/de/dfki/asr/ajan/pluginsystem/aspplugin/extensions/ClingoConfig.java
+
+**Description:** *The configuration object `asp:Config` is used to configure the used ASP solver. In the following example this configuration applies to to the used [Potassco Clingo](https://potassco.org/clingo/) solver. With `clingo:time-limit` the maximum solving time in seconds can be specified. `clingo:execution-limit` specifies how many times the solver should be executed to get a result. `clingo:models` specifies the maximum number of models to be output. `clingo:parallel-mode` specifies on how many threads the solution should be found. This can massively influence the execution time. Finally, `clingo:const` refers to a `clingo:Const` definition with which ASP constants can be specified.*
 
 ### Properties
 
@@ -70,6 +72,8 @@ The AJAN SBT node extensions described in this section (https://github.com/aanta
 
 ## ASP Domain Information
 
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/behaviour/src/main/java/de/dfki/asr/ajan/behaviour/nodes/query/BehaviorConstructQuery.java
+
 **Description:** *The property `asp:domain` is used to reference an SBT CONSTRUCT query (`bt:ConstructQuery`), which is used to read the desired RDF statements from a defined repository and translate them into ASP facts. This domain information is passed to the solver together with the rule sets described below to determine possible stable models.*
 
 ### Properties
@@ -86,6 +90,10 @@ asp:domain [ # bt:ConstructQuery ... ]
 ```
 
 ## ASP Rule Set Location
+
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/ASPPlugin/src/main/java/de/dfki/asr/ajan/pluginsystem/aspplugin/extensions/RuleSetLocation.java
+
+https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/ASPPlugin/src/main/java/de/dfki/asr/ajan/pluginsystem/aspplugin/extensions/ASPRules.java
 
 **Description:** *This configuration object is used to specify the location of a rule set. The URI of the desired rule set must be specified with `asp:ruleSet` and its location with `bt:OriginBase`. A single Rule Set is of type `asp:RuleSet` and holds native ASP rules via `asp:asRules`.*
 
@@ -122,6 +130,8 @@ asp:domain [ # bt:ConstructQuery ... ]
 ```
 
 ## ASP Write
+
+**Implementation:** https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/ASPPlugin/src/main/java/de/dfki/asr/ajan/pluginsystem/aspplugin/extensions/ASPWrite.java
 
 **Description:** *This configuration object defines where and how the result of the used solver should be stored in the agent knowledge base. For example, `asp:saveString` can be used to specify whether the result should be saved as a string in addition to an RDF-based representation. With `asp:contextBase` you have to specify under which URIs the respective stable models (in form of a named graph) are stored. With `asp:random` you can specify whether only one stable model should be selected and stored randomly. Finally, the storage location must be specified with `bt:targetBase`.*
 
