@@ -6,8 +6,6 @@ In the following, we will briefly discuss the functionality of this plugin and t
 
 The figure above shows how ASP Solving is integrated into AJAN. The solving itself involves three steps: 1) Defining and selecting and translating RDF data into ASP rules. These are passed in 2) to the integrated ASP solver, which finds 0 to n possible stable models. In 3) these stable models are translated back into RDF named graphs, one named graph per stable model, and then stored in a selected repository.
 
-Translated with www.DeepL.com/Translator (free version)
-
 ![](https://github.com/aantakli/AJAN-service/blob/master/images/ASP-Translation-new.png)
 
 ![](https://github.com/aantakli/AJAN-service/blob/master/images/ASP-Result.png)
