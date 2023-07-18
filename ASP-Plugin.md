@@ -4,15 +4,23 @@ In the following, we will briefly discuss the functionality of this plugin and t
 
 <br>
 
+## ASP Plugin Integration Overview
+
 ![](https://github.com/aantakli/AJAN-service/blob/master/images/ASP-Plugin-new.png)
 
 The figure above shows how ASP Solving is integrated into AJAN. The solving itself involves three steps: 1) Defining and selecting and translating RDF data into ASP rules. These are passed in 2) to the integrated ASP solver, which finds 0 to n possible stable models. In 3) these stable models are translated back into RDF named graphs, one named graph per stable model, and then stored in a selected repository.
 
 <br>
 
+## RDF -> ASP Translation Overview
+
 ![](https://github.com/aantakli/AJAN-service/blob/master/images/ASP-Translation-new.png)
 
 When translating from RDF to ASP and vice versa, we refer to the previous figure. Basically, RDF triples are translated into ASP facts with three literals. Such a translated ASP triple has the predicate _t, whereas RDF literals are marked with ASP predicate _l and RDF blank nodes with _b. URIs, floats and other RDF literals that have special characters are converted to ASP strings in this translation, whereas integers remain as integers.
+
+<br>
+
+## Result Handling Overview
 
 ![](https://github.com/aantakli/AJAN-service/blob/master/images/ASP-Result.png)
 
