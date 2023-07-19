@@ -117,7 +117,7 @@ The previous graphic demonstrates how two Stable models are each translated into
 ### Example in [Turtle/RDF] (comments strat with: #)
 
 ```rdf
-asp:domain [ a bt:ConstructQuery ; # ... ]
+asp:domain [ a bt:ConstructQuery ; # ... ] ;
 ```
 
 <br>
