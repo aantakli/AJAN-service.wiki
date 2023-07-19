@@ -47,7 +47,7 @@ The previous graphic demonstrates how two Stable models are each translated into
 | Result Configuration (asp:write) | ASP Write Definition (asp:Write) |
 
 
-### Example in [Turtle/RDF] (comments strat with: #)
+### Example in [Turtle/RDF] (comments start with: #)
 
 ```rdf
 [ 
@@ -114,7 +114,7 @@ The previous graphic demonstrates how two Stable models are each translated into
 | Namespace (@prefix asp:) | URL (<http://www.ajan.de/behavior/asp-ns#>) |
 | Object Pointer (asp:domain)         | SBT CONSTRUCT query (bt:ConstructQuery) |
 
-### Example in [Turtle/RDF] (comments strat with: #)
+### Example in [Turtle/RDF] (comments start with: #)
 
 ```rdf
 asp:domain [ a bt:ConstructQuery ; # ... ] ;
@@ -139,7 +139,7 @@ https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/ASPPlu
 | Rule Set (asp:ruleSet) | Rule Set (asp:RuleSet) |
 | Origin Base (bt:originBase) | \<URI\> (\"some URI\"^^xsd:anyURI) |
 
-### Example in [Turtle/RDF] (comments strat with: #)
+### Example in [Turtle/RDF] (comments start with: #)
 
 ```rdf
 :SomeRuleSetLocation 
@@ -180,7 +180,7 @@ https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/ASPPlu
 | Save Random Result (asp:random) | \<boolean\> (\"true/false\"^^xsd:boolean) |
 | Target Base (bt:targetBase) | \<URI\> (\"some URI\"^^xsd:anyURI) |
 
-### Example in [Turtle/RDF] (comments strat with: #)
+### Example in [Turtle/RDF] (comments start with: #)
 
 ```rdf
 :SomeWriteInfo
