@@ -1,20 +1,20 @@
 The AJAN Extension described in this section (https://github.com/aantakli/AJAN-service/tree/master/pluginsystem/plugins/ASPPlugin) was developed as part of the REACT project funded by the German Federal Ministry of Education and Research (BMBF) and the [AIToC](https://aitoc.eu/) project funded by the EU. This plugin extends the AJAN agent and behavior model with [Answer Set Programming](https://en.wikipedia.org/wiki/Answer_set_programming) (ASP). Accordingly, RDF-based agent knowledge and rules can be translated into an ASP-based problem and then solved for AJAN reasoning via an integrated ASP solver. In the following, we will briefly discuss the functionality of this plugin and then present the configuration of the plugin and its RDF representation.
 
 
-### ASP Plugin Integration Overview
+## ASP Plugin Integration Overview
 
 ![](https://github.com/aantakli/AJAN-service/blob/master/images/ASP-Plugin-new.png)
 
 The figure above shows how ASP Solving is integrated into AJAN. The solving itself involves three steps: 1) Defining and selecting and translating RDF data into ASP rules. These are passed in 2) to the integrated ASP solver, which finds 0 to n possible stable models. In 3) these stable models are translated back into RDF named graphs, one named graph per stable model, and then stored in a selected repository.
 
 
-### RDF -> ASP Translation Overview
+## RDF -> ASP Translation Overview
 
 ![](https://github.com/aantakli/AJAN-service/blob/master/images/ASP-Translation-new.png)
 
 When translating from RDF to ASP and vice versa, we refer to the previous figure. Basically, RDF triples are translated into ASP facts with three literals. Such a translated ASP triple has the predicate _t, whereas RDF literals are marked with ASP predicate _l and RDF blank nodes with _b. URIs, floats and other RDF literals that have special characters are converted to ASP strings in this translation, whereas integers remain as integers.
 
-### Result Handling Overview
+## Result Handling Overview
 
 ![](https://github.com/aantakli/AJAN-service/blob/master/images/ASP-Result.png)
 
