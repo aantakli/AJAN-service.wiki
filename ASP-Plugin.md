@@ -50,7 +50,14 @@ The previous graphic demonstrates how two Stable models are each translated into
 ### Example in [Turtle/RDF] (comments strat with: #)
 
 ```rdf
-
+[ 
+   a asp:Problem ;
+   rdfs:label "Some ASP Problem" ;
+   asp:config :SomeConfig ;
+   asp:domain [ a bt:ConstructQuery ; # ... ] ;
+   asp:ruleSets ( :SomeRuleSetLocation ) ;
+   asp:write :SomeWriteInfo .
+]
 ```
 
 <br>
@@ -78,7 +85,7 @@ The previous graphic demonstrates how two Stable models are each translated into
 ### Example in [Turtle/RDF] (comments strat with: #)
 
 ```rdf
-[
+:SomeConfig
    a clingo:Config ;
    clingo:time-limit "10"^^xsd:int ;
    clingo:execution-limit "1"^^xsd:int ;
@@ -89,8 +96,7 @@ The previous graphic demonstrates how two Stable models are each translated into
         clingo:name "steps" ;
         clingo:value "4"^^xsd:string ;
       ]
-   )
-]
+   ) .
 ```
 
 <br>
@@ -111,7 +117,7 @@ The previous graphic demonstrates how two Stable models are each translated into
 ### Example in [Turtle/RDF] (comments strat with: #)
 
 ```rdf
-asp:domain [ # bt:ConstructQuery ... ]
+asp:domain [ a bt:ConstructQuery ; # ... ]
 ```
 
 <br>
@@ -136,11 +142,10 @@ https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/ASPPlu
 ### Example in [Turtle/RDF] (comments strat with: #)
 
 ```rdf
-[ 
+:SomeRuleSetLocation 
    a asp:RuleSetLocation ;
    asp:ruleSet <http://localhost:8090/rdf4j/repositories/domain#Plugin_Planning_LP> ;
-   bt:originBase ajan:DomainKnowledge ;
-]
+   bt:originBase ajan:DomainKnowledge .
 ```
 
 ```rdf
@@ -178,11 +183,10 @@ https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/ASPPlu
 ### Example in [Turtle/RDF] (comments strat with: #)
 
 ```rdf
-[
+:SomeWriteInfo
    a asp:Write ;
    asp:saveString "true"^^xsd:boolean ;
    asp:random "false"^^xsd:boolean ;
    asp:contextBase "http://www.ajan.de/asp/MoveToASP/stableModel/"^^xsd:anyURI ;
-   bt:targetBase ajan:AgentKnowledge ;
-]
+   bt:targetBase ajan:AgentKnowledge .
 ```
