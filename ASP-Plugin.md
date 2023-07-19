@@ -50,6 +50,10 @@ The previous graphic demonstrates how two Stable models are each translated into
 ### Example in [Turtle/RDF] (comments start with: #)
 
 ```rdf
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix asp: <http://www.ajan.de/behavior/asp-ns#> .
+
 [ 
    a asp:Problem ;
    rdfs:label "Some ASP Problem" ;
@@ -85,6 +89,9 @@ The previous graphic demonstrates how two Stable models are each translated into
 ### Example in [Turtle/RDF] (comments strat with: #)
 
 ```rdf
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix clingo: <http://www.ajan.de/behavior/clingo-ns#> .
+
 :SomeConfig
    a clingo:Config ;
    clingo:time-limit "10"^^xsd:int ;
@@ -117,6 +124,10 @@ The previous graphic demonstrates how two Stable models are each translated into
 ### Example in [Turtle/RDF] (comments start with: #)
 
 ```rdf
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix bt: <http://www.ajan.de/behavior/bt-ns#> .
+@prefix asp: <http://www.ajan.de/behavior/asp-ns#> .
+
 asp:domain [ a bt:ConstructQuery ; # ... ] ;
 ```
 
@@ -142,6 +153,10 @@ https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/ASPPlu
 ### Example in [Turtle/RDF] (comments start with: #)
 
 ```rdf
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix bt: <http://www.ajan.de/behavior/bt-ns#> .
+@prefix asp: <http://www.ajan.de/behavior/asp-ns#> .
+
 :SomeRuleSetLocation 
    a asp:RuleSetLocation ;
    asp:ruleSet <http://localhost:8090/rdf4j/repositories/domain#Plugin_Planning_LP> ;
@@ -149,6 +164,10 @@ https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/ASPPlu
 ```
 
 ```rdf
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix asp: <http://www.ajan.de/behavior/asp-ns#> .
+
 :Plugin_Planning_LP
    a asp:RuleSet ;
    asp:asRules """
@@ -183,6 +202,11 @@ https://github.com/aantakli/AJAN-service/blob/master/pluginsystem/plugins/ASPPlu
 ### Example in [Turtle/RDF] (comments start with: #)
 
 ```rdf
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix bt: <http://www.ajan.de/behavior/bt-ns#> .
+@prefix asp: <http://www.ajan.de/behavior/asp-ns#> .
+
 :SomeWriteInfo
    a asp:Write ;
    asp:saveString "true"^^xsd:boolean ;
