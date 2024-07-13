@@ -19,5 +19,6 @@
         * [MSceneObject RDF](https://github.com/aantakli/AJAN-service/wiki/MSceneObject-RDF)
         * [MWalkPoint RDF](https://github.com/aantakli/AJAN-service/wiki/MWalkPoint-RDF)
         * [Instruction RDF](https://github.com/aantakli/AJAN-service/wiki/Instruction-RDF)
+    * [Vision NLP Plugin](Vision-NLP-Plugin.md)
 * [AJAN Actions](https://github.com/aantakli/AJAN-service/wiki/AJAN-Actions)
 * [Docker](https://github.com/aantakli/AJAN-service/wiki/Docker)
