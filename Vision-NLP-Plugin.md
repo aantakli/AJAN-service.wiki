@@ -68,3 +68,11 @@ So, it is recommended to download the platform specific version of the tool.
 | User Question (vision-nlp:userQuestion) | \<string\> (\"some image question\"^^xsd:string)                                   |
 | Mapping (bt:mapping)                    | \<URI\> (\"domain mapping URI\"^^xsd:anyUri)                                       |
 
+# Usage
+
+1. Initialize the required models using the InitializeVisionLanguageModels Node
+   - We recommend using Llava for the vision model (understanding the image and answering questions) and Llama3 for tha language model (converting to RDF).
+2. Receive the image as Base64 String from the Knowledge Base and answer the questions about it using the previously initialized models.
+   - Use the Image Data field to SELECT the image in the base64String
+   - The user question can be filled with any question the user asks about the image
+   - The Mapping URI field specifies domain specific mappings that can be used for mapping the response of the model to an RDF Graph
