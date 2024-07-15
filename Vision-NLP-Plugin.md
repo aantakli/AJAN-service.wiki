@@ -69,10 +69,19 @@ So, it is recommended to download the platform specific version of the tool.
 | Mapping (bt:mapping)                    | \<URI\> (\"domain mapping URI\"^^xsd:anyUri)                                       |
 
 # Usage
-
+## Behavior Tree Creation
 1. Initialize the required models using the InitializeVisionLanguageModels Node
    - We recommend using Llava for the vision model (understanding the image and answering questions) and Llama3 for tha language model (converting to RDF).
 2. Receive the image as Base64 String from the Knowledge Base and answer the questions about it using the previously initialized models.
    - Use the Image Data field to SELECT the image in the base64String
    - The user question can be filled with any question the user asks about the image
    - The Mapping URI field specifies domain specific mappings that can be used for mapping the response of the model to an RDF Graph
+
+## Agent Creation
+1. Create an agent template from the behavior tree that is just created (For ease of access, use Create -> Generate Agent)
+2. Create an agent instance from the created template (Navigate to the Agents Tab -> Instances -> +)
+3. Once the agent is created, send the Base64 image string (as an RDF Triple in trig format) as message to the agent. 
+   - Use the [AJAN-Perception Service](https://github.com/buvnswrn/AJAN-Perception-Service) to convert any image to base64 string
+     - Follow the instructions mentioned in the tool repository to launch it and select an image to convert which is automatically copied to the clipboard as an RDF Triple
+4. Click Execute button to execute the agent.
+5. Now the image is perceived and the corresponding response will be stored as an RDF Triple according to the domain mapping.
