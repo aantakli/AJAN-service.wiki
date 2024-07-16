@@ -93,7 +93,7 @@ For example, consider the following image
 
 ![Warehouse Box Image](./images/warehousebox.jpg "Warehouse Boxes")
 
-To represent it as an RDF with base64 string, the [AJAN-Perception Service](https://github.com/buvnswrn/AJAN-Perception-Service) tool gives the following output
+To represent it as an RDF with base64 string, the [AJAN-Perception Service](https://github.com/buvnswrn/AJAN-Perception-Service) tool gives the following RDF as output
 
 ```
 PREFIX ajan-ns:<http://www.dfki.de/ajan-ns#>
@@ -108,3 +108,39 @@ ajan-ns:base64String rdfs:Value "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwc
 ```
 
 This can then be added as a message to the Agent instance.
+
+Following the instructions mentioned above, a behavior tree can be created as depicted below.
+
+![Vision NLP Behavior Tree](./images/vnlp-behavior-tree.png "Vision-NLP Behavior Tree")
+
+With the following properties:
+
+**GetImageData (Handle Event):**
+
+| Property (RDF)                          | Value (RDF)                                      |
+|-----------------------------------------|--------------------------------------------------|
+| Label (rdfs:label)                      | "getImageData"                                   |
+| Event/Goal                              | VisionNLPTest Event                              |
+| Target Base                             | Execution Knowledge                              |                                   |
+| Construct Query                         | CONSTRUCT WHERE {?s ?p ?o}                       |
+
+**InitializeVisionLanguageModels:**
+
+
+| Property (RDF)                                     | Value (RDF)                    |
+|----------------------------------------------------|--------------------------------|
+| Label (rdfs:label)                                 | InitializeVisionLanguageModels |
+| Language Model Name (vision-nlp:languageModelName) | llama3                         |
+| Vision Model Name (vision-nlp:visionModelName)     | llava                          |
+| Model Base URL (vision-nlp:modelBaseUrl)           | http://localhost:11434         |
+
+
+**PerceiveImage:**
+
+
+| Property (RDF)                          | Value (RDF)                                                                                   |
+|-----------------------------------------|-----------------------------------------------------------------------------------------------|
+| Label (rdfs:label)                      | PerceiveImage (Count)                                                                         |
+| Image Data (vision-nlp:imageData)       | SELECT ?imageData WHERE {ajan-ns:base64String ?p ?imageData}                                  |
+| User Question (vision-nlp:userQuestion) | How many boxes are present in the image? If you are unsure, use the default value which is 0. |
+| Mapping (bt:mapping)                    | http://localhost:8090/rdf4j/repositories/domain#CountMapping                                  |
