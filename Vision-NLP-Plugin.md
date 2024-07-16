@@ -16,6 +16,7 @@ So, it is recommended to download the platform specific version of the tool.
 2. Depending on your platform, download the tool and install it.
 3. Ensure the 'OLLAMA_MODELS' environment variable is set if you would like to change the default path.
     - We recommend to set the path to the models folder (<AJAN-Service Path>/pluginsystem/plugins/VisionNLPPlugin/ollama/models).
+    - Restart ollama for the environment variable to get reflected 
 ### Docker Version
 1. Ensure that the Docker Engine is installed on your system and running.
 2. Ensure that the port number `11434` is free to use.
@@ -25,7 +26,8 @@ So, it is recommended to download the platform specific version of the tool.
 ## Download Models
 1. Download the models according to the [Ollama Library page](https://ollama.com/library).
     - We recommend downloading the [Llama3](https://ollama.com/library/llama3) and [Llava](https://ollama.com/library/llava) Models
-    - For example, to run llama3 the command `ollama run llama3` can be used. This automatically downloads the model to the models directory (mentioned in OLLAMA_MODELS environment variable) and runs the model.
+      - For example, to run llama3 the command `ollama run llama3` can be used and `ollama run llava` for running llava.
+      - The above step automatically downloads the model to the models directory (mentioned in OLLAMA_MODELS environment variable) and runs the model.
 2. Ensure the models are downloaded and the Ollama tool is installed properly before using the plugin.
 
 # Leaf Nodes
@@ -86,7 +88,7 @@ So, it is recommended to download the platform specific version of the tool.
      - Follow the instructions mentioned in the tool repository to launch it and select an image to convert which is automatically copied to the clipboard as an RDF Triple
    - Select the content type to be 'application/trig' if not selected automatically
 4. Click Execute button to execute the agent.
-5. Now the image is perceived and the corresponding response will be stored as an RDF Triple according to the domain mapping.
+5. Now the image is perceived and the corresponding response will be stored as an RDF Triple according to the domain mapping in the Agent Knowledge.
 
 ### Example
 For example, consider the following image
