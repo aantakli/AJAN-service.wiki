@@ -146,3 +146,6 @@ With the following properties:
 | Image Data (vision-nlp:imageData)       | SELECT ?imageData WHERE {ajan-ns:base64String ?p ?imageData}                                  |
 | User Question (vision-nlp:userQuestion) | How many boxes are present in the image? If you are unsure, use the default value which is 0. |
 | Mapping (bt:mapping)                    | http://localhost:8090/rdf4j/repositories/domain#CountMapping                                  |
+
+
+For Examples, Please see pluginsystem/plugins/VisionNLPPlugin/examples.
